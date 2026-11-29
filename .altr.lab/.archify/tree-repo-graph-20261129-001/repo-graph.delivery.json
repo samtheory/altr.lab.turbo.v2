@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "22a61050-dad7-4749-bd2e-e7834ffea382",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\tree-repo-graph-20261129-001\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\tree-repo-graph-20261129-001\\repo-graph.html",
+  "specification": {
+    "sha256": "54072d6f67a4f10c85bcf00cc46f9d2e055f4af370944bfc1ccc42e4303d9f53",
+    "bytes": 9108
+  },
+  "artifact": {
+    "sha256": "c581365025580e31ccfa60b05f6049456877d96d35e723b02d230b5cc299a11e",
+    "bytes": 1053370
+  }
+}

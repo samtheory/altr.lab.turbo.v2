@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "906a7c1f-b2f1-402d-8bb4-fc1a58bdc52b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\architecture-repo-20261129-001\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\architecture-repo-20261129-001\\repo-architecture.html",
+  "specification": {
+    "sha256": "4c5021adf75f9407602cf5b58bab39fae1e08d7f6a8fd609b30f47c39f89722e",
+    "bytes": 4773
+  },
+  "artifact": {
+    "sha256": "51c7860f3ca689fc57fd9f6cf1912ab116a0e544dc5c968f3572d2d314589ec8",
+    "bytes": 970999
+  }
+}

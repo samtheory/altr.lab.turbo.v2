@@ -1,0 +1,136 @@
+---
+export const prerender = true;
+const diagrams = [
+            { title: "Repo graph view — module/package level", href: "/diagram?path=diagrams/repo-graph.html", note: "Module/package containment tree of the repository." },
+            { title: "Whole repo architecture", href: "/diagram?path=diagrams/repo-architecture.html", note: "Apps + elements + docs layout and how the major surfaces connect." },
+            { title: "Jord architecture", href: "/diagram?path=diagrams/jord-architecture.html", note: "Jord library, server, Studio, DB, and runtime surfaces." },
+            { title: "Apolyx components", href: "/diagram?path=diagrams/apolyx-components.html", note: "Kit catalog shape and usage in apps." },
+          { title: "Agents + skills inventory", href: "/diagram?path=diagrams/agents-skills.html", note: "Agent and skill utilities and where they are used." }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>altr.lab diagrams + docs</title>
+    <meta name="description" content="Overview of altr.lab diagrams and docs." />
+    <style>
+      :root {
+        --background: #0b0d11;
+        --surface: #13161c;
+        --border: #222833;
+        --text: #e6e9ef;
+        --muted: #8a93a3;
+        --accent: #2f8bf5;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      header h1 {
+        font-size: 28px;
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      header p {
+        color: var(--muted);
+        margin: 0 0 28px;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: border-color 120ms ease, transform 120ms ease;
+      }
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .card .meta {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .sections {
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+      .sections h2 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      .sections ul {
+        margin: 0 0 0 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .sections li {
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>altr.lab diagrams + docs</h1>
+        <p>Overview index for diagrams and documentation pages.</p>
+      </header>
+
+      <section>
+        <h2>Diagrams</h2>
+        <div class="grid">
+          {diagrams.map((d) => (
+            <a class="card" href={d.href}>
+              <h2>{d.title}</h2>
+              <p>{d.note}</p>
+              <div class="meta">Open diagram</div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="sections">
+        <h2>Docs</h2>
+        <ul>
+          <li><a href="/docs/feature-list.html">Feature list</a></li>
+          <li><a href="/docs/plan.html">Plan</a></li>
+          <li><a href="/docs/report.html">Report / status</a></li>
+          <li><a href="/docs/tech-space.html">Tech space</a></li>
+          <li><a href="/docs/agents.html">Agents</a></li>
+          <li><a href="/docs/brain.html">Docs Brain</a></li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Apolyx components",
+    "subtitle": "Kit catalog shape and usage in apps",
+    "output": ".altr.lab/.archify/tree-apolyx-components-20261129-001/apolyx-components.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "gapX": 16,
+    "gapY": 24,
+    "nodeW": 160,
+    "nodeMaxW": 240
+  },
+  "nodes": [
+    { "id": "apolyx", "label": "Apolyx", "sublabel": "@altr/apolyx — UI kit + docs app + CLI" },
+
+    { "id": "apolyx-kit", "label": "elements/ui-kit", "sublabel": "Kit source (components, primitives, tokens, charts, motion)", "parent": "apolyx" },
+    { "id": "apolyx-foundations", "label": "foundations", "sublabel": "Tokens, theme, globals", "parent": "apolyx-kit" },
+    { "id": "apolyx-theme", "label": "theme", "sublabel": "default / power-blue / power-green × light/dark", "parent": "apolyx-foundations" },
+    { "id": "apolyx-primitives", "label": "primitives", "sublabel": "Slot, useId, controllable state", "parent": "apolyx-kit" },
+    { "id": "apolyx-lib", "label": "lib", "sublabel": "cn, mask utils", "parent": "apolyx-kit" },
+    { "id": "apolyx-motion", "label": "motion", "sublabel": "FadeIn, HoverLift, BlurFade", "parent": "apolyx-kit" },
+    { "id": "apolyx-charts", "label": "charts", "sublabel": "Apolyx SVG + visx charts", "parent": "apolyx-kit" },
+
+    { "id": "apolyx-components", "label": "components", "sublabel": "UI components", "parent": "apolyx-kit" },
+    { "id": "apolyx-button", "label": "Button", "sublabel": "Variants + sizes, Apolyx Slot", "parent": "apolyx-components" },
+    { "id": "apolyx-text", "label": "Text / Heading", "sublabel": "Type scale tied to tokens", "parent": "apolyx-components" },
+    { "id": "apolyx-card", "label": "Card", "sublabel": "Surface layout", "parent": "apolyx-components" },
+    { "id": "apolyx-input", "label": "Input", "sublabel": "Text field", "parent": "apolyx-components" },
+    { "id": "apolyx-textarea", "label": "Textarea", "sublabel": "Multi-line", "parent": "apolyx-components" },
+    { "id": "apolyx-checkbox", "label": "Checkbox", "sublabel": "Own primitive", "parent": "apolyx-components" },
+    { "id": "apolyx-switch", "label": "Switch", "sublabel": "Own primitive", "parent": "apolyx-components" },
+    { "id": "apolyx-badge", "label": "Badge", "sublabel": "Status / meta", "parent": "apolyx-components" },
+    { "id": "apolyx-alert", "label": "Alert", "sublabel": "Inline feedback", "parent": "apolyx-components" },
+    { "id": "apolyx-avatar", "label": "Avatar", "sublabel": "Image + fallback", "parent": "apolyx-components" },
+    { "id": "apolyx-separator", "label": "Separator", "sublabel": "Divider", "parent": "apolyx-components" },
+    { "id": "apolyx-spinner", "label": "Spinner / Skeleton", "sublabel": "Loading", "parent": "apolyx-components" },
+    { "id": "apolyx-label", "label": "Label", "sublabel": "Form pairing", "parent": "apolyx-components" },
+    { "id": "apolyx-kbd", "label": "Kbd", "sublabel": "Docs / shortcut display", "parent": "apolyx-components" },
+
+    { "id": "apolyx-overlays", "label": "overlays / nav", "sublabel": "Dialog, DropdownMenu, Tabs, Tooltip, Toast", "parent": "apolyx-components" },
+
+    { "id": "apolyx-blocks", "label": "blocks", "sublabel": "Composable sample/block content", "parent": "apolyx-kit" },
+
+    { "id": "apolyx-scripts", "label": "scripts", "sublabel": "Registry build", "parent": "apolyx-kit" },
+
+    { "id": "apolyx-docs-app", "label": "apps/apolyx", "sublabel": "Public docs app (Next.js + MDX)", "parent": "apolyx" },
+    { "id": "apolyx-docs-content", "label": "docs", "sublabel": "MDX component docs", "parent": "apolyx-docs-app" },
+    { "id": "apolyx-demos", "label": "demos", "sublabel": "Component demos", "parent": "apolyx-docs-app" },
+    { "id": "apolyx-playground", "label": "playground", "sublabel": "Live component playground", "parent": "apolyx-docs-app" },
+    { "id": "apolyx-catalog", "label": "catalog", "sublabel": "Docs / catalog entries", "parent": "apolyx-docs-app" },
+
+    { "id": "apolyx-cli", "label": "elements/apolyx-cli", "sublabel": "CLI package `apolyx` — init / add / registry", "parent": "apolyx" },
+    { "id": "apolyx-cli-install", "label": "install", "sublabel": "Copies items + deps", "parent": "apolyx-cli" },
+    { "id": "apolyx-cli-registry", "label": "registry", "sublabel": "Reads registry JSON", "parent": "apolyx-cli" },
+    { "id": "apolyx-cli-rewrite", "label": "rewrite", "sublabel": "Rewrites imports", "parent": "apolyx-cli" }
+  ]
+}

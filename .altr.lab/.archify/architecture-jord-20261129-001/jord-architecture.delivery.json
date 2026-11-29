@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e362f5ee-3866-4300-8efc-d92fbe794ed8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\architecture-jord-20261129-001\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\architecture-jord-20261129-001\\jord-architecture.html",
+  "specification": {
+    "sha256": "07de3006f79ab0cc9016204bff1f5794a03e0b22e7e5795a38db75dcfd1ae124",
+    "bytes": 2951
+  },
+  "artifact": {
+    "sha256": "c994baa3800e302a63f5e2e6baaa8150ddacca51ea43cff6e75393b7be249eff",
+    "bytes": 952763
+  }
+}

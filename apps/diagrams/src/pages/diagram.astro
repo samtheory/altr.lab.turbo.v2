@@ -1,0 +1,149 @@
+---
+export const prerender = true;
+const diagrams = [
+  { title: "Repo graph view — module/package level", href: "/diagram?path=diagrams/repo-graph.html", note: "Module/package containment tree of the repository." },
+  { title: "Whole repo architecture", href: "/diagram?path=diagrams/repo-architecture.html", note: "Apps + elements + docs layout and how the major surfaces connect." },
+  { title: "Jord architecture", href: "/diagram?path=diagrams/jord-architecture.html", note: "Jord library, server, Studio, DB, and runtime surfaces." },
+  { title: "Apolyx components", href: "/diagram?path=diagrams/apolyx-components.html", note: "Kit catalog shape and usage in apps." },
+  { title: "Agents + skills inventory", href: "/diagram?path=diagrams/agents-skills.html", note: "Agent and skill utilities and where they are used." }
+];
+const pathParam = Astro.url.searchParams.get("path") ?? "diagrams/repo-graph.html";
+const current = diagrams.find((d) => d.href === "/diagram?path=" + pathParam) ?? diagrams[0];
+const next = (() => {
+  const i = diagrams.findIndex((d) => d.href === "/diagram?path=" + pathParam);
+  return diagrams[(i + 1) % diagrams.length];
+})();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{current.title} — altr.lab diagrams</title>
+    <style>
+      :root {
+        --background: #0b0d11;
+        --surface: #13161c;
+        --border: #222833;
+        --text: #e6e9ef;
+        --muted: #8a93a3;
+        --accent: #2f8bf5;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        
+        background: var(--background);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px 10px 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .bar .overview {
+        margin-left: auto;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .bar .overview:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      .topbar {
+        position: sticky;
+        min-width: 1000px;
+        margin: auto;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        z-index: 10;
+      }
+      .topbar .spacer {
+        flex: 1 1 auto;
+      }
+      .topbar .overview {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .topbar .overview:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      .frame {
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: 0px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #0b0d11;
+      }
+      html, body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+     
+      body {
+        height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+      }
+      .frame {
+        flex: 1 1 auto;
+        height: 100dvh;
+        overflow: hidden;
+        display: flex;
+      }
+      iframe {
+        height: 100%;
+        width: 100%;
+        border: 0;
+        background: #0b0d11;
+      }
+    </style>
+  </head>
+  <body>
+        <div class="topbar">
+      <a class="overview" href="/">⌂ Overview</a>
+      <span class="spacer"></span>
+      <a class="overview" href={current.href}>{current.title}</a>
+      <a class="overview" href={next.href}>Next →</a>
+    </div>
+    <div class="frame">
+      <iframe src={current.href.replace("/diagram?path=", "")} title={current.title}></iframe>
+    </div>
+  </body>
+</html>

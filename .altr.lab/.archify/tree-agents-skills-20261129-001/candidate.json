@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Agents + skills inventory",
+    "subtitle": "Repo agents, Docs skill map, and installed agent skills",
+    "output": ".altr.lab/.archify/tree-agents-skills-20261129-001/agents-skills.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "gapX": 16,
+    "gapY": 24,
+    "nodeW": 180,
+    "nodeMaxW": 280
+  },
+  "nodes": [
+    { "id": "inventory", "label": "Agents + skills inventory", "sublabel": "Repo agents, Docs skill map, installed skills" },
+
+    { "id": "repo-agents", "label": "Repo agents", "sublabel": "Docs/agents — sub-agent definitions", "parent": "inventory" },
+    { "id": "agent-docs-man", "label": "docs_man", "sublabel": "Documentation steward: vault order, frontmatter, wikilinks", "parent": "repo-agents" },
+    { "id": "agent-apollo", "label": "apollo", "sublabel": "Apolyx UI kit builder: elements/ui-kit, apps/apolyx, apolyx-cli", "parent": "repo-agents" },
+    { "id": "agent-mimir", "label": "mimir", "sublabel": "Jord program master: sindri / saga / heimdall, apollo, docs_man", "parent": "repo-agents" },
+
+    { "id": "docs-skill-map", "label": "Docs skill map", "sublabel": "Docs/brain — companion skills for agents", "parent": "inventory" },
+    { "id": "skill-docs-man", "label": "docs-man", "sublabel": "Vault update order, frontmatter, wikilinks", "parent": "docs-skill-map" },
+    { "id": "skill-apollo", "label": "apollo", "sublabel": "Build Apolyx UI kit", "parent": "docs-skill-map" },
+    { "id": "skill-mimir", "label": "mimir", "sublabel": "Build Jord data plane", "parent": "docs-skill-map" },
+    { "id": "skill-docs-brain", "label": "docs-brain", "sublabel": "Keep Docs Brain living map honest", "parent": "docs-skill-map" },
+    { "id": "skill-pdf", "label": "pdf", "sublabel": "Read/create/merge PDFs", "parent": "docs-skill-map" },
+    { "id": "skill-doc-coauthoring", "label": "doc-coauthoring", "sublabel": "Large new specs with guided loop", "parent": "docs-skill-map" },
+    { "id": "skill-graft", "label": "graft", "sublabel": "Codebase graph before blind grep", "parent": "docs-skill-map" },
+    { "id": "skill-design-taste", "label": "design-taste-frontend", "sublabel": "Anti-slop frontend taste", "parent": "docs-skill-map" },
+    { "id": "skill-impeccable", "label": "impeccable", "sublabel": "Critique / polish / design commands", "parent": "docs-skill-map" },
+    { "id": "skill-playwright", "label": "playwright-cli", "sublabel": "Browser automation via Playwright CLI", "parent": "docs-skill-map" },
+    { "id": "skill-context7", "label": "context7-* / find-docs", "sublabel": "Up-to-date library docs", "parent": "docs-skill-map" },
+    { "id": "skill-ui-skills", "label": "ui-skills-* / baseline-ui", "sublabel": "UI routing + polish / a11y", "parent": "docs-skill-map" },
+    { "id": "skill-img2threejs", "label": "img2threejs", "sublabel": "Image → procedural Three.js", "parent": "docs-skill-map" },
+    { "id": "skill-strix", "label": "Strix pack", "sublabel": "Authorized AppSec only", "parent": "docs-skill-map" },
+    { "id": "skill-aesthetics", "label": "awesome-design aesthetics", "sublabel": "One named visual language", "parent": "docs-skill-map" },
+    { "id": "skill-find-skills", "label": "find-skills", "sublabel": "Find and install more from skills.sh", "parent": "docs-skill-map" },
+
+    { "id": "installed-global", "label": "Installed (global, ~/.agents/skills/)", "sublabel": "Agent skills installed in this environment", "parent": "inventory" },
+    { "id": "installed-archify", "label": "archify", "sublabel": "Architecture / workflow / sequence / ERD / class / tree / timeline / waterfall diagrams + explainer", "parent": "installed-global" },
+    { "id": "installed-arch-blueprint", "label": "architecture-blueprint-generator", "sublabel": "Project architecture blueprint generation", "parent": "installed-global" },
+    { "id": "installed-arch-adr", "label": "architecture-decision-records", "sublabel": "Write and maintain ADRs", "parent": "installed-global" },
+    { "id": "installed-arch-patterns", "label": "architecture-patterns", "sublabel": "Clean / hexagonal / DDD architecture", "parent": "installed-global" },
+    { "id": "installed-c4", "label": "c4-architecture", "sublabel": "C4 model Mermaid diagrams", "parent": "installed-global" },
+    { "id": "installed-clean-arch", "label": "clean-architecture", "sublabel": "Dependency Rule, ports and adapters", "parent": "installed-global" },
+    { "id": "installed-codebase-design", "label": "codebase-design", "sublabel": "Deep module interface design", "parent": "installed-global" },
+    { "id": "installed-design-doc-mermaid", "label": "design-doc-mermaid", "sublabel": "Mermaid diagrams from text/code", "parent": "installed-global" },
+    { "id": "installed-devops", "label": "devops-engineer", "sublabel": "Docker, CI/CD, K8s, Terraform", "parent": "installed-global" },
+    { "id": "installed-docs-and-adrs", "label": "documentation-and-adrs", "sublabel": "Record decisions and documentation", "parent": "installed-global" },
+    { "id": "installed-ddd", "label": "domain-driven-design", "sublabel": "Bounded contexts, aggregates, ubiquitous language", "parent": "installed-global" },
+    { "id": "installed-domain-modeling", "label": "domain-modeling", "sublabel": "Sharpen project domain model", "parent": "installed-global" },
+    { "id": "installed-find-skills", "label": "find-skills", "sublabel": "Discover and install agent skills", "parent": "installed-global" },
+    { "id": "installed-frontend-design", "label": "frontend-design", "sublabel": "Distinctive visual design guidance", "parent": "installed-global" },
+    { "id": "installed-guarding-arch", "label": "guarding-architecture", "sublabel": "Enforce module boundary contracts", "parent": "installed-global" },
+    { "id": "installed-improve-codebase-arch", "label": "improve-codebase-architecture", "sublabel": "Improve repository architecture", "parent": "installed-global" },
+    { "id": "installed-mermaid", "label": "mermaid-diagrams", "sublabel": "Software diagrams using Mermaid", "parent": "installed-global" },
+    { "id": "installed-microservices", "label": "microservices-patterns", "sublabel": "Service boundaries, event-driven, resilience", "parent": "installed-global" },
+    { "id": "installed-nodejs-backend", "label": "nodejs-backend-patterns", "sublabel": "Express/Fastify backend best practices", "parent": "installed-global" },
+    { "id": "installed-supabase", "label": "supabase", "sublabel": "Supabase: DB, Auth, Edge Functions, Realtime", "parent": "installed-global" },
+    { "id": "installed-supabase-pg", "label": "supabase-postgres-best-practices", "sublabel": "Postgres best practices (Supabase)", "parent": "installed-global" },
+    { "id": "installed-system-design", "label": "system-design", "sublabel": "Scalable distributed systems design", "parent": "installed-global" },
+    { "id": "installed-to-spec", "label": "to-spec", "sublabel": "Turn ideas into specs", "parent": "installed-global" },
+    { "id": "installed-write-tech-spec", "label": "write-tech-spec", "sublabel": "Write TECH.md tech specs", "parent": "installed-global" },
+    { "id": "installed-implement-spec", "label": "implement-spec", "sublabel": "Implement spec-driven work", "parent": "installed-global" },
+
+    { "id": "installed-claude", "label": "Installed (Claude, ~/.claude/skills/)", "sublabel": "Agent skills in the Claude skills directory", "parent": "inventory" },
+    { "id": "installed-claude-archify", "label": "archify", "sublabel": "Copy of archify in Claude skills directory", "parent": "installed-claude" },
+    { "id": "installed-claude-find-skills", "label": "find-skills", "sublabel": "Copy of find-skills in Claude skills directory", "parent": "installed-claude" }
+  ]
+}

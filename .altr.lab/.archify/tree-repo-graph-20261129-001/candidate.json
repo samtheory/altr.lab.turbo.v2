@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Repo graph view — module/package level",
+    "subtitle": "altr.lab monorepo",
+    "output": ".altr.lab/.archify/tree-repo-graph-20261129-001/repo-graph.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "gapX": 16,
+    "gapY": 24,
+    "nodeW": 160,
+    "nodeMaxW": 220
+  },
+  "nodes": [
+    { "id": "altr-lab", "label": "altr.lab", "sublabel": "Monorepo root (pnpm + Turborepo)" },
+
+    { "id": "elements", "label": "elements/", "sublabel": "Shared libraries and design-system source", "parent": "altr-lab" },
+    { "id": "elements-base", "label": "base", "sublabel": "@altr/base — framework utilities (leaf, no element deps)", "parent": "elements" },
+    { "id": "base-auth", "label": "auth", "sublabel": "session helpers", "parent": "elements-base" },
+    { "id": "base-db", "label": "db", "sublabel": "database helpers", "parent": "elements-base" },
+    { "id": "base-env", "label": "env", "sublabel": "env reading", "parent": "elements-base" },
+    { "id": "base-errors", "label": "errors", "sublabel": "AltrError / NotFoundError", "parent": "elements-base" },
+    { "id": "base-content", "label": "content", "sublabel": "markdown/content helpers", "parent": "elements-base" },
+    { "id": "base-utils", "label": "utils", "sublabel": "slugify and shared utils", "parent": "elements-base" },
+
+    { "id": "elements-ui-kit", "label": "ui-kit", "sublabel": "@altr/apolyx — Apolyx UI kit source", "parent": "elements" },
+    { "id": "ui-kit-components", "label": "components", "sublabel": "Button, Card, Input, Dialog, etc.", "parent": "elements-ui-kit" },
+    { "id": "ui-kit-blocks", "label": "blocks", "sublabel": "Composable sample/block content", "parent": "elements-ui-kit" },
+    { "id": "ui-kit-primitives", "label": "primitives", "sublabel": "useId, Slot, controllable state", "parent": "elements-ui-kit" },
+    { "id": "ui-kit-charts", "label": "charts", "sublabel": "Apolyx SVG + visx charts", "parent": "elements-ui-kit" },
+    { "id": "ui-kit-motion", "label": "motion", "sublabel": "FadeIn, HoverLift, BlurFade", "parent": "elements-ui-kit" },
+    { "id": "ui-kit-lib", "label": "lib", "sublabel": "cn, mask utils", "parent": "elements-ui-kit" },
+    { "id": "ui-kit-foundations", "label": "foundations", "sublabel": "Tokens, theme, globals", "parent": "elements-ui-kit" },
+    { "id": "ui-kit-scripts", "label": "scripts", "sublabel": "Registry build", "parent": "elements-ui-kit" },
+
+    { "id": "elements-jord", "label": "jord", "sublabel": "@altr/jord — Jord library: schema, adapter, port, blobs, vectors", "parent": "elements" },
+    { "id": "jord-schema", "label": "schema", "sublabel": "DDL / introspect / types", "parent": "elements-jord" },
+    { "id": "jord-adapter", "label": "adapter", "sublabel": "postgres / libsql adapters", "parent": "elements-jord" },
+    { "id": "jord-port", "label": "port", "sublabel": "JordDriverPort query contract", "parent": "elements-jord" },
+    { "id": "jord-control-plane", "label": "control-plane", "sublabel": "master key / secret port", "parent": "elements-jord" },
+    { "id": "jord-vectors", "label": "vectors", "sublabel": "embeddings + cosine", "parent": "elements-jord" },
+    { "id": "jord-blobs", "label": "blobs", "sublabel": "blob bucket validation", "parent": "elements-jord" },
+
+    { "id": "elements-jord-client", "label": "jord-client", "sublabel": "Typed client builder + SSE/realtime helpers", "parent": "elements" },
+    { "id": "jord-client-typed", "label": "typed", "sublabel": "Generated typed hooks/builders", "parent": "elements-jord-client" },
+    { "id": "jord-client-realtime", "label": "realtime", "sublabel": "SSE emit/refresh/lost", "parent": "elements-jord-client" },
+    { "id": "jord-client-cli", "label": "cli", "sublabel": "Type generation CLI", "parent": "elements-jord-client" },
+    { "id": "jord-client-core", "label": "client.ts", "sublabel": "Request/SSE core", "parent": "elements-jord-client" },
+
+    { "id": "elements-jord-react", "label": "jord-react", "sublabel": "React bindings: provider, hooks, cache", "parent": "elements" },
+    { "id": "jord-react-provider", "label": "provider", "sublabel": "JordProvider / context", "parent": "elements-jord-react" },
+    { "id": "jord-react-hooks", "label": "hooks", "sublabel": "useJordQuery / useJordLive", "parent": "elements-jord-react" },
+    { "id": "jord-react-cache", "label": "cache", "sublabel": "Query cache", "parent": "elements-jord-react" },
+
+    { "id": "elements-apolyx-cli", "label": "apolyx-cli", "sublabel": "CLI package `apolyx` — init / add / registry", "parent": "elements" },
+    { "id": "cli-project", "label": "project", "sublabel": "Package manager / CSS injection", "parent": "elements-apolyx-cli" },
+    { "id": "cli-registry", "label": "registry", "sublabel": "Reads registry JSON", "parent": "elements-apolyx-cli" },
+    { "id": "cli-install", "label": "install", "sublabel": "Copies items + deps", "parent": "elements-apolyx-cli" },
+    { "id": "cli-rewrite", "label": "rewrite", "sublabel": "Rewrites imports", "parent": "elements-apolyx-cli" },
+
+    { "id": "apps", "label": "apps/", "sublabel": "Product apps and docs apps", "parent": "altr-lab" },
+    { "id": "apps-jord-studio", "label": "jord-studio", "sublabel": "Studio control-plane UI (Next.js, Apolyx-first)", "parent": "apps" },
+    { "id": "studio-components", "label": "components", "sublabel": "Auth console, tables, shell", "parent": "apps-jord-studio" },
+    { "id": "studio-app", "label": "app", "sublabel": "Next app routes", "parent": "apps-jord-studio" },
+    { "id": "studio-lib", "label": "lib", "sublabel": "Project path, policies, workspace tabs", "parent": "apps-jord-studio" },
+    { "id": "studio-hooks", "label": "hooks", "sublabel": "Project slug hook", "parent": "apps-jord-studio" },
+
+    { "id": "apps-apolyx", "label": "apolyx", "sublabel": "Apolyx public docs app (Next.js + MDX)", "parent": "apps" },
+    { "id": "apolyx-docs", "label": "docs", "sublabel": "MDX component docs", "parent": "apps-apolyx" },
+    { "id": "apolyx-demos", "label": "demos", "sublabel": "Component demos", "parent": "apps-apolyx" },
+    { "id": "apolyx-playground", "label": "playground", "sublabel": "Live component playground", "parent": "apps-apolyx" },
+    { "id": "apolyx-catalog", "label": "catalog", "sublabel": "Docs/catalog entries", "parent": "apps-apolyx" },
+
+    { "id": "cloud", "label": "cloud/", "sublabel": "Server-side services", "parent": "altr-lab" },
+    { "id": "cloud-jord", "label": "jord", "sublabel": "@altr/jord-server — Jord server: app, auth, storage, realtime, jobs", "parent": "cloud" },
+    { "id": "cloud-jord-auth", "label": "auth", "sublabel": "Sessions, JWT, mailer", "parent": "cloud-jord" },
+    { "id": "cloud-jord-storage", "label": "storage", "sublabel": "Buckets, local/S3 adapters", "parent": "cloud-jord" },
+    { "id": "cloud-jord-realtime", "label": "realtime", "sublabel": "SSE / WebSocket bus", "parent": "cloud-jord" },
+    { "id": "cloud-jord-table-api", "label": "table-api", "sublabel": "Generated CRUD + SQL", "parent": "cloud-jord" },
+    { "id": "cloud-jord-projects", "label": "projects", "sublabel": "Project registry", "parent": "cloud-jord" },
+    { "id": "cloud-jord-functions", "label": "functions", "sublabel": "Server function runner", "parent": "cloud-jord" },
+    { "id": "cloud-jord-policies", "label": "policies", "sublabel": "Policy evaluation", "parent": "cloud-jord" },
+    { "id": "cloud-jord-sql", "label": "sql", "sublabel": "Saved queries", "parent": "cloud-jord" },
+    { "id": "cloud-jord-jobs", "label": "jobs", "sublabel": "Scheduler + built-in kinds", "parent": "cloud-jord" },
+    { "id": "cloud-jord-blobs", "label": "blobs", "sublabel": "Disk/blob paths", "parent": "cloud-jord" },
+
+    { "id": "data", "label": "data/", "sublabel": "Repositories and blobs (gitignored)", "parent": "altr-lab" },
+    { "id": "data-jord-db", "label": "jord.db", "sublabel": "Jord primary DB (libSQL/Turso/Postgres)", "parent": "data" },
+    { "id": "data-blobs", "label": "blobs/", "sublabel": "Blob storage root", "parent": "data" },
+
+    { "id": "docs", "label": "Docs/", "sublabel": "Vault: intent, plans, tech_space, agents, brain", "parent": "altr-lab" },
+    { "id": "docs-feature-list", "label": "feature_list/", "sublabel": "Intent (Apolyx, Jord, Tia, …)", "parent": "docs" },
+    { "id": "docs-plan", "label": "plan/", "sublabel": "One-file AI task plans", "parent": "docs" },
+    { "id": "docs-report", "label": "report/", "sublabel": "Status + completed/review reports", "parent": "docs" },
+    { "id": "docs-tech-space", "label": "tech_space/", "sublabel": "Living system manuals", "parent": "docs" },
+    { "id": "docs-agents", "label": "agents/", "sublabel": "docs_man, apollo, mimir", "parent": "docs" },
+    { "id": "docs-brain", "label": "brain/", "sublabel": "Docs Brain living map", "parent": "docs" },
+    { "id": "docs-idea", "label": "idea/", "sublabel": "Raw R&D before promotion", "parent": "docs" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Whole repo architecture — apps + elements + docs",
+    "subtitle": "altr.lab monorepo",
+    "output": ".altr.lab/.archify/architecture-repo-20261129-001/repo-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "repo-root", "type": "backend", "label": "altr.lab", "sublabel": "pnpm + Turborepo monorepo", "emphasis": true },
+    { "id": "docs-vault", "type": "external", "label": "Docs/", "sublabel": "Vault: intent, plans, tech_space, agents", "emphasis": true },
+    { "id": "elements", "type": "backend", "label": "elements/", "sublabel": "Shared libraries and design-system source", "emphasis": true },
+    { "id": "apps", "type": "backend", "label": "apps/", "sublabel": "Product apps and docs apps", "emphasis": true },
+    { "id": "cloud", "type": "backend", "label": "cloud/", "sublabel": "Server-side services", "emphasis": true },
+    { "id": "data", "type": "backend", "label": "data/", "sublabel": "Repositories and blobs (gitignored)" },
+
+    { "id": "base", "type": "backend", "label": "@altr/base", "sublabel": "Framework utilities — leaf, no element deps" },
+    { "id": "apolyx-kit", "type": "backend", "label": "@altr/apolyx", "sublabel": "Apolyx UI kit source" },
+    { "id": "jord-lib", "type": "backend", "label": "@altr/jord", "sublabel": "Jord library: schema, adapter, port, vectors" },
+    { "id": "jord-client", "type": "backend", "label": "jord-client", "sublabel": "Typed client + SSE/realtime" },
+    { "id": "jord-react", "type": "backend", "label": "jord-react", "sublabel": "React bindings: provider, hooks" },
+    { "id": "apolyx-cli", "type": "external", "label": "apolyx-cli", "sublabel": "CLI package apolyx" },
+
+    { "id": "apolyx-docs-app", "type": "frontend", "label": "apps/apolyx", "sublabel": "Apolyx public docs app (Next.js + MDX)" },
+    { "id": "jord-studio", "type": "frontend", "label": "apps/jord-studio", "sublabel": "Studio control-plane UI (Apolyx-first)" },
+
+    { "id": "jord-server", "type": "backend", "label": "cloud/jord", "sublabel": "@altr/jord-server — app, auth, realtime" },
+
+    { "id": "jord-db", "type": "database", "label": "data/jord.db", "sublabel": "Jord primary DB (libSQL/Turso/Postgres)" },
+    { "id": "blobs", "type": "cloud", "label": "data/blobs/", "sublabel": "Blob storage root" },
+
+    { "id": "docs-feature-list", "type": "external", "label": "feature_list/", "sublabel": "Intent: Apolyx, Jord, Tia, …" },
+    { "id": "docs-plan", "type": "external", "label": "plan/", "sublabel": "One-file AI task plans" },
+    { "id": "docs-report", "type": "external", "label": "report/", "sublabel": "Status + completed/review reports" },
+    { "id": "docs-tech-space", "type": "external", "label": "tech_space/", "sublabel": "Living system manuals" },
+    { "id": "docs-agents", "type": "external", "label": "agents/", "sublabel": "docs_man, apollo, mimir" },
+    { "id": "docs-brain", "type": "external", "label": "brain/", "sublabel": "Docs Brain living map" },
+    { "id": "docs-idea", "type": "external", "label": "idea/", "sublabel": "Raw R&D before promotion" }
+  ],
+  "connections": [
+    { "id": "c-docs-to-root", "from": "docs-vault", "to": "repo-root", "label": "documents" },
+    { "id": "c-elements-to-root", "from": "elements", "to": "repo-root", "label": "lives in" },
+    { "id": "c-apps-to-root", "from": "apps", "to": "repo-root", "label": "lives in" },
+    { "id": "c-cloud-to-root", "from": "cloud", "to": "repo-root", "label": "lives in" },
+    { "id": "c-data-to-root", "from": "data", "to": "repo-root", "label": "lives in" },
+    { "id": "c-apolyx-kit-to-docs", "from": "apolyx-kit", "to": "docs-vault", "label": "documented by" },
+    { "id": "c-apolyx-docs-to-kit", "from": "apolyx-docs-app", "to": "apolyx-kit", "label": "imports" },
+    { "id": "c-jord-studio-to-jord-lib", "from": "jord-studio", "to": "jord-lib", "label": "uses" },
+    { "id": "c-jord-studio-to-jord-server", "from": "jord-studio", "to": "jord-server", "label": "calls" },
+    { "id": "c-jord-server-to-jord-db", "from": "jord-server", "to": "jord-db", "label": "writes / reads" },
+    { "id": "c-jord-lib-to-jord-db", "from": "jord-lib", "to": "jord-db", "label": "targets" },
+    { "id": "c-jord-client-to-jord-lib", "from": "jord-client", "to": "jord-lib", "label": "built from" },
+    { "id": "c-jord-react-to-jord-client", "from": "jord-react", "to": "jord-client", "label": "wraps" },
+    { "id": "c-apolyx-cli-to-kit", "from": "apolyx-cli", "to": "apolyx-kit", "label": "copies from registry" },
+    { "id": "c-base-to-root", "from": "base", "to": "repo-root", "label": "leaf lib" }
+  ]
+}

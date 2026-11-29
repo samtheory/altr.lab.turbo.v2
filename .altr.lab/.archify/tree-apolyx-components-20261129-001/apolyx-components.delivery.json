@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2f35710d-190f-4576-bb32-aa62c6633cd4",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\tree-apolyx-components-20261129-001\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\tree-apolyx-components-20261129-001\\apolyx-components.html",
+  "specification": {
+    "sha256": "eed8aa0abbf7390b08ca9cfe20ab24a601a3ed485dc28af58a13994c2f7807ed",
+    "bytes": 4592
+  },
+  "artifact": {
+    "sha256": "5736545a1171587cba0cefd3cdf18b18a4211b15e6f883ef875201c976b5538a",
+    "bytes": 982465
+  }
+}

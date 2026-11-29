@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Jord architecture",
+    "subtitle": "Jord library, server, Studio, DB, and runtime surfaces",
+    "output": ".altr.lab/.archify/architecture-jord-20261129-001/jord-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "jord-lib", "type": "backend", "label": "@altr/jord", "sublabel": "schema, adapter, port" },
+    { "id": "jord-schema", "type": "backend", "label": "schema", "sublabel": "DDL / introspect / types" },
+    { "id": "jord-adapter", "type": "backend", "label": "adapter", "sublabel": "postgres / libsql" },
+    { "id": "jord-port", "type": "backend", "label": "port", "sublabel": "query contract" },
+    { "id": "jord-control", "type": "security", "label": "control-plane", "sublabel": "master key / secrets" },
+    { "id": "jord-server", "type": "backend", "label": "cloud/jord", "sublabel": "@altr/jord-server — app, auth" },
+    { "id": "jord-auth", "type": "security", "label": "auth", "sublabel": "sessions, JWT, mailer" },
+    { "id": "jord-studio", "type": "frontend", "label": "apps/jord-studio", "sublabel": "Studio control-plane UI (Apolyx-first)" },
+    { "id": "jord-client", "type": "backend", "label": "jord-client", "sublabel": "Typed client + SSE/realtime" },
+    { "id": "jord-react", "type": "backend", "label": "jord-react", "sublabel": "React bindings: provider, hooks" },
+    { "id": "jord-db", "type": "database", "label": "data/jord.db", "sublabel": "Jord primary DB" }
+  ],
+  "connections": [
+    { "id": "c-lib-to-schema", "from": "jord-lib", "to": "jord-schema", "label": "uses" },
+    { "id": "c-lib-to-adapter", "from": "jord-lib", "to": "jord-adapter", "label": "uses" },
+    { "id": "c-lib-to-port", "from": "jord-lib", "to": "jord-port", "label": "uses" },
+    { "id": "c-lib-to-control", "from": "jord-lib", "to": "jord-control", "label": "uses" },
+    { "id": "c-lib-to-db", "from": "jord-lib", "to": "jord-db", "label": "targets" },
+    { "id": "c-server-to-lib", "from": "jord-server", "to": "jord-lib", "label": "uses" },
+    { "id": "c-server-to-auth", "from": "jord-server", "to": "jord-auth", "label": "includes" },
+    { "id": "c-server-to-db", "from": "jord-server", "to": "jord-db", "label": "reads/writes" },
+    { "id": "c-studio-to-server", "from": "jord-studio", "to": "jord-server", "label": "calls" },
+    { "id": "c-studio-to-lib", "from": "jord-studio", "to": "jord-lib", "label": "uses" },
+    { "id": "c-client-to-lib", "from": "jord-client", "to": "jord-lib", "label": "built from" },
+    { "id": "c-client-to-server", "from": "jord-client", "to": "jord-server", "label": "calls" },
+    { "id": "c-react-to-client", "from": "jord-react", "to": "jord-client", "label": "wraps" },
+    { "id": "c-react-to-studio", "from": "jord-react", "to": "jord-studio", "label": "used by" }
+  ]
+}

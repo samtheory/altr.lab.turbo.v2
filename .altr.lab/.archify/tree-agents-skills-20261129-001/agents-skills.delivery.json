@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "48851b3e-57e7-4dea-ba12-d31a196fd054",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\tree-agents-skills-20261129-001\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.altr.lab\\.archify\\tree-agents-skills-20261129-001\\agents-skills.html",
+  "specification": {
+    "sha256": "3f6536b9f272722d9ba47d523d2d8fe63296c3ec768e8b91496789d7a2850236",
+    "bytes": 7873
+  },
+  "artifact": {
+    "sha256": "ac32223214aee1c21ef29293091c847e4830a2a95009efb63440b22f5ce084f2",
+    "bytes": 1012051
+  }
+}
