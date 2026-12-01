@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { DocReference } from "@/components/site/doc-reference";
 import { DocStatusBadge } from "@/components/site/doc-status-badge";
 import { TableOfContents } from "@/components/site/toc";
 import { allDocs, docFile, docHref, findDoc, neighbours } from "@/docs-config";
@@ -47,11 +48,14 @@ export default async function DocPage({ params }: Props) {
     <div className="flex gap-4 xl:gap-8">
       <article className="min-w-0 flex-1 py-10">
         <header id="doc-top" className="mb-8 scroll-mt-24 space-y-3">
-          <div className="flex items-center gap-2">
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-balance">
-              {doc.title}
-            </h1>
-            <DocStatusBadge status={doc.status} className="text-xs normal-case tracking-normal" />
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-balance">
+                {doc.title}
+              </h1>
+              <DocStatusBadge status={doc.status} className="text-xs normal-case tracking-normal" />
+            </div>
+            <DocReference reference={doc.reference} className="mt-1.5 shrink-0" />
           </div>
           <p className="text-lg text-muted-foreground text-pretty">{doc.description}</p>
         </header>

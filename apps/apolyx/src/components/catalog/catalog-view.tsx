@@ -12,7 +12,7 @@ import {
 } from "@/catalog/entries";
 import { CatalogCard } from "@/components/catalog/catalog-card";
 
-function useSectionParam(defaultSection: CatalogSection = "components") {
+function useSectionParam(defaultSection: CatalogSection = "base") {
   const [section, setSection] = React.useState<CatalogSection>(defaultSection);
 
   React.useEffect(() => {

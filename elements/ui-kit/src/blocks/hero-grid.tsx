@@ -22,6 +22,8 @@ export type HeroGridAction = {
 };
 
 const GRID_SIZE = 9;
+const EMPTY_SLOTS: HeroGridSlot[] = [];
+const DEFAULT_PRIMARY_ACTION: HeroGridAction = { label: "Explore integrations" };
 
 function GridAction({ action, variant }: { action: HeroGridAction; variant: "default" | "outline" }) {
   if (action.href) {
@@ -55,12 +57,12 @@ export type HeroGridProps = {
 export function HeroGrid({
   title = "Connect your entire stack",
   description = "Drop branded integration tiles into a living grid — swap vendors without rewriting the hero.",
-  slots = [],
+  slots = EMPTY_SLOTS,
   interval = 2200,
   visibleCount = 5,
   columns = GRID_SIZE,
   rows = GRID_SIZE,
-  primaryAction = { label: "Explore integrations" },
+  primaryAction = DEFAULT_PRIMARY_ACTION,
   secondaryAction,
   className,
 }: HeroGridProps) {
@@ -68,13 +70,17 @@ export function HeroGrid({
   const rootRef = React.useRef<HTMLElement>(null);
   const inView = useInView(rootRef, { amount: 0.25, margin: "0px 0px -10% 0px" });
   const [visible, setVisible] = React.useState<Set<number>>(() => new Set());
+  const slotsRef = React.useRef(slots);
+  slotsRef.current = slots;
+  const slotCount = slots.length;
 
   const pickNext = React.useCallback(
     (prev: Set<number>) => {
-      if (slots.length === 0) return prev;
-      const cap = Math.min(visibleCount, slots.length);
+      const current = slotsRef.current;
+      if (current.length === 0) return prev;
+      const cap = Math.min(visibleCount, current.length);
       const next = new Set(prev);
-      const candidates = slots.map((_, i) => i).filter((i) => !next.has(i));
+      const candidates = current.map((_, i) => i).filter((i) => !next.has(i));
       if (next.size < cap && candidates.length > 0) {
         const pick = candidates[Math.floor(Math.random() * candidates.length)]!;
         next.add(pick);
@@ -92,18 +98,27 @@ export function HeroGrid({
       }
       return next;
     },
-    [slots, visibleCount],
+    [visibleCount, slotCount],
   );
 
   React.useEffect(() => {
-    if (reduce || !inView || slots.length === 0) {
-      setVisible(new Set(slots.slice(0, Math.min(visibleCount, slots.length)).map((_, i) => i)));
+    if (reduce || !inView || slotCount === 0) {
+      setVisible((prev) => {
+        const nextIds = Array.from(
+          { length: Math.min(visibleCount, slotCount) },
+          (_, i) => i,
+        );
+        if (prev.size === nextIds.length && nextIds.every((i) => prev.has(i))) {
+          return prev;
+        }
+        return new Set(nextIds);
+      });
       return;
     }
     setVisible(pickNext(new Set()));
     const id = window.setInterval(() => setVisible((v) => pickNext(v)), interval);
     return () => window.clearInterval(id);
-  }, [reduce, inView, interval, pickNext, slots, visibleCount]);
+  }, [reduce, inView, interval, pickNext, slotCount, visibleCount]);
 
   return (
     <section

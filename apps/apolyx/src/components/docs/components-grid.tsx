@@ -10,7 +10,11 @@ import { DocStatusBadge } from "@/components/site/doc-status-badge";
 
 function componentItems(): DocItem[] {
   return docsConfig
-    .filter((group) => group.title === "Components" || group.title === "Forms" || group.title === "Navigation" || group.title === "Data")
+    .filter((group) =>
+      ["Base", "Custom", "Background", "Forms", "Navigation", "Data"].includes(
+        group.title,
+      ),
+    )
     .flatMap((group) =>
       group.items.filter(
         (item) =>

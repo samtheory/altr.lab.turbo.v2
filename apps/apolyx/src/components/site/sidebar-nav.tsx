@@ -43,7 +43,7 @@ function SidebarGroup({
   const [open, setOpen] = useState(true);
   const regionId = useId();
   const groupIndexHref =
-    group.title === "Components" ? "/docs/components" : undefined;
+    group.title === "Base" ? "/docs/components" : undefined;
   const groupIndexActive = groupIndexHref !== undefined && pathname === groupIndexHref;
   const count = kitSurfaceCount(group);
 

@@ -8,7 +8,7 @@ import {
   type DocStatus,
 } from "@/docs-config";
 
-export type CatalogSection = "components" | "blocks" | "pages";
+export type CatalogSection = "base" | "custom" | "background" | "blocks" | "pages";
 
 export type CatalogEntry = {
   id: string;
@@ -76,6 +76,17 @@ const DEMO_ALIASES: Record<string, DemoName> = {
   "button-shiny": "button-shiny-demo",
 };
 
+const GROUP_TO_SECTION: Record<string, CatalogSection> = {
+  Base: "base",
+  Custom: "custom",
+  Background: "background",
+  Forms: "base",
+  Navigation: "base",
+  Data: "base",
+  Motion: "base",
+  Charts: "base",
+};
+
 function asDemo(name: string): DemoName | undefined {
   if (name in demos) return name as DemoName;
   return undefined;
@@ -108,10 +119,15 @@ function fromDoc(item: DocItem, section: CatalogSection): CatalogEntry | null {
   };
 }
 
-function componentEntries(): CatalogEntry[] {
-  return allDocs.filter(isKitSurface).flatMap((item) => {
-    const entry = fromDoc(item, "components");
-    return entry ? [entry] : [];
+function kitEntriesByGroup(): CatalogEntry[] {
+  return docsConfig.flatMap((group) => {
+    const section = GROUP_TO_SECTION[group.title];
+    if (!section) return [];
+    return group.items.flatMap((item) => {
+      if (!isKitSurface(item)) return [];
+      const entry = fromDoc(item, section);
+      return entry ? [entry] : [];
+    });
   });
 }
 
@@ -122,6 +138,39 @@ function blockEntriesFromDocs(): CatalogEntry[] {
     if (!item.slug.startsWith("blocks/")) return [];
     const entry = fromDoc(item, "blocks");
     return entry ? [entry] : [];
+  });
+}
+
+function pageEntriesFromDocs(): CatalogEntry[] {
+  const group = docsConfig.find((g) => g.title === "Pages");
+  if (!group) return [];
+  return group.items.flatMap((item) => {
+    if (!item.slug.startsWith("pages/")) return [];
+    // Pages reuse demos named after the page leaf or a known alias.
+    const PAGE_DEMOS: Record<string, DemoName> = {
+      settings: "form-settings-demo",
+      "multi-step": "form-multi-step-demo",
+      conversation: "conversation-shell-demo",
+      "sign-in": "sign-in-demo",
+      "dashboard-home": "dashboard-home-demo",
+      "creative-home": "creative-home-hero-demo",
+      subscribe: "subscribe-field-demo",
+    };
+    const leaf = leafOf(item.slug);
+    const demo = PAGE_DEMOS[leaf] ?? demoForSlug(item.slug);
+    if (!demo || !(demo in demos)) return [];
+    return [
+      {
+        id: item.slug,
+        title: item.title,
+        description: item.description,
+        section: "pages" as const,
+        demo,
+        href: docHref(item.slug),
+        animated: ANIMATED.has(leaf) || ANIMATED.has(demo.replace(/-demo$/, "")),
+        status: item.status,
+      },
+    ];
   });
 }
 
@@ -200,65 +249,6 @@ const EXTRA_BLOCKS: Omit<CatalogEntry, "section">[] = [
   },
 ];
 
-/** Page-scale layouts — full screens / app shells. */
-const PAGES: Omit<CatalogEntry, "section">[] = [
-  {
-    id: "pages/settings",
-    title: "Settings",
-    description: "Account preferences page composed from Field, Switch, and Card.",
-    demo: "form-settings-demo",
-    href: "/docs/forms/patterns",
-  },
-  {
-    id: "pages/multi-step",
-    title: "Multi-step onboarding",
-    description: "Wizard flow with steps, validation, and progress.",
-    demo: "form-multi-step-demo",
-    href: "/docs/forms/patterns",
-  },
-  {
-    id: "pages/conversation",
-    title: "Agent conversation",
-    description: "Full chat shell with composer, messages, and chrome.",
-    demo: "conversation-shell-demo",
-    href: "/docs/components/conversation-shell",
-    animated: true,
-  },
-  {
-    id: "pages/sign-in",
-    title: "Sign in",
-    description: "Email/password auth screen with OAuth buttons.",
-    demo: "sign-in-demo",
-    href: "/docs/blocks/sign-in",
-    status: "new",
-  },
-  {
-    id: "pages/dashboard-home",
-    title: "Dashboard home",
-    description: "Marketing dashboard preview chrome as a full page.",
-    demo: "dashboard-home-demo",
-    href: "/docs/blocks/dashboard-home",
-    status: "new",
-  },
-  {
-    id: "pages/creative-home",
-    title: "Creative home",
-    description: "Bold creative landing as a full-bleed page.",
-    demo: "creative-home-hero-demo",
-    href: "/docs/blocks/creative-home-hero",
-    status: "new",
-    animated: true,
-  },
-  {
-    id: "pages/subscribe",
-    title: "Subscribe",
-    description: "Email capture with live join counter and avatars.",
-    demo: "subscribe-field-demo",
-    href: "/docs/components/subscribe-field",
-    animated: true,
-  },
-];
-
 function withSection(
   section: CatalogSection,
   items: Omit<CatalogEntry, "section">[],
@@ -268,14 +258,16 @@ function withSection(
     .map((item) => ({ ...item, section }));
 }
 
-/** Docs blocks already cover sign-in / dashboard / creative — skip page dupes in Blocks. */
-const PAGE_DEMO_IDS = new Set(PAGES.map((p) => p.demo));
+/** Docs pages already cover these demos — skip page dupes in Blocks. */
+const PAGE_DEMO_IDS = new Set(
+  pageEntriesFromDocs().map((p) => p.demo),
+);
 
 export const catalogEntries: CatalogEntry[] = [
-  ...componentEntries(),
+  ...kitEntriesByGroup(),
   ...blockEntriesFromDocs().filter((e) => !PAGE_DEMO_IDS.has(e.demo)),
   ...withSection("blocks", EXTRA_BLOCKS),
-  ...withSection("pages", PAGES),
+  ...pageEntriesFromDocs(),
 ];
 
 export const CATALOG_SECTIONS: {
@@ -284,9 +276,19 @@ export const CATALOG_SECTIONS: {
   description: string;
 }[] = [
   {
-    id: "components",
-    label: "Components",
-    description: "Primitives and kit surfaces — open a card for docs and the live demo.",
+    id: "base",
+    label: "Base",
+    description: "Everyday primitives — buttons, fields, surfaces, overlays.",
+  },
+  {
+    id: "background",
+    label: "Background",
+    description: "Atmosphere layers — patterns, fields, and hero washes.",
+  },
+  {
+    id: "custom",
+    label: "Custom",
+    description: "Complex special-case widgets for agent chrome, motion cards, and ornaments.",
   },
   {
     id: "blocks",

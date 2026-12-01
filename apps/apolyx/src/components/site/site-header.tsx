@@ -27,6 +27,11 @@ const NAV = [
     match: (path: string) => path.startsWith("/docs/components"),
   },
   {
+    href: "/use-test",
+    label: "Use test",
+    match: (path: string) => path === "/use-test" || path.startsWith("/use-test/"),
+  },
+  {
     href: "/docs/theming",
     label: "Theming",
     match: (path: string) => path.startsWith("/docs/theming"),

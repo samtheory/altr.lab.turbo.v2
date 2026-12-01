@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 
 export default function CatalogPage() {
   const total = catalogCount();
-  const components = catalogCount("components");
+  const base = catalogCount("base");
+  const custom = catalogCount("custom");
+  const background = catalogCount("background");
   const blocks = catalogCount("blocks");
   const pages = catalogCount("pages");
 
@@ -25,11 +27,12 @@ export default function CatalogPage() {
           See the kit in motion.
         </h1>
         <p className="text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
-          Live previews of every documented component, plus composed blocks and page-scale
-          layouts. Filter by section — animated surfaces keep their motion in the card.
+          Live previews across Base, Custom, and Background, plus composed blocks and
+          page-scale layouts. Filter by section — animated surfaces keep their motion in the card.
         </p>
         <p className="font-mono text-xs tabular-nums text-muted-foreground">
-          {components} components · {blocks} blocks · {pages} pages
+          {base} base · {custom} custom · {background} background · {blocks} blocks · {pages}{" "}
+          pages
         </p>
       </header>
 

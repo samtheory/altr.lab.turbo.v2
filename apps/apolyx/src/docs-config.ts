@@ -1,3 +1,10 @@
+import {
+  referenceForSlug,
+  type DocReferenceMeta,
+} from "@/lib/doc-references";
+
+export type { DocReferenceMeta };
+
 export type DocStatus = "stable" | "beta" | "new";
 
 export type DocItem = {
@@ -6,6 +13,7 @@ export type DocItem = {
   slug: string;
   description: string;
   status?: DocStatus;
+  reference?: DocReferenceMeta;
 };
 
 export type DocGroup = {
@@ -13,22 +21,35 @@ export type DocGroup = {
   items: DocItem[];
 };
 
+function withRef(item: DocItem): DocItem {
+  const reference = item.reference ?? referenceForSlug(item.slug);
+  return reference ? { ...item, reference } : item;
+}
+
 const component = (
   name: string,
   title: string,
   description: string,
   status?: DocStatus,
-): DocItem => ({ slug: `components/${name}`, title, description, status });
+): DocItem =>
+  withRef({ slug: `components/${name}`, title, description, status });
 
 const block = (
   name: string,
   title: string,
   description: string,
   status?: DocStatus,
-): DocItem => ({ slug: `blocks/${name}`, title, description, status });
+): DocItem => withRef({ slug: `blocks/${name}`, title, description, status });
+
+const page = (
+  name: string,
+  title: string,
+  description: string,
+  status?: DocStatus,
+): DocItem => withRef({ slug: `pages/${name}`, title, description, status });
 
 export const docsConfig: DocGroup[] = [
-  {
+{
     title: "Getting started",
     items: [
       { slug: "", title: "Introduction", description: "What Apolyx is and how it is organised." },
@@ -37,19 +58,23 @@ export const docsConfig: DocGroup[] = [
       { slug: "cli", title: "CLI", description: "apolyx init, add, and list." },
     ],
   },
-  {
+{
     title: "Foundations",
     items: [
-      { slug: "primitives", title: "Primitives", description: "Slot, Portal, Presence, FocusScope, DismissableLayer, RovingFocus, and friends." },
+      {
+        slug: "primitives",
+        title: "Primitives",
+        description: "Slot, Portal, Presence, FocusScope, DismissableLayer, RovingFocus, and friends.",
+      },
     ],
   },
-  {
-    title: "Components",
+{
+    title: "Base",
     items: [
       {
         slug: "components",
         title: "All components",
-        description: "Browse the kit by category — open a card for docs, usage, and live playground.",
+        description: "Browse Base, Custom, and Background — open a card for docs and playground.",
       },
       component("accordion", "Accordion", "Single and multiple disclosures with Collapsible."),
       component("alert", "Alert", "Inline status message with semantic variants."),
@@ -60,31 +85,28 @@ export const docsConfig: DocGroup[] = [
       component("button", "Button", "Actions with variants, sizes, loading, shiny, and status tones."),
       component("button-group", "Button Group", "Joined button and any widget, with an optional divider."),
       component("split-button", "Split Button", "Joined button whose icon opens a menu that grows from the trigger."),
-      component("activity-bars", "Activity Bars", "Segmented activity columns with a goal line.", "new"),
-      component("admit-pass", "Admit Pass", "Ticket-style pass with tilt and glare.", "new"),
-      component("aurora-text", "Aurora Text", "Gradient aurora filled headline.", "new"),
-      component("beam-link", "Beam Link", "Animated SVG connector between two points.", "new"),
-      component("bento-grid", "Bento Grid", "Responsive bento layout grid and tiles.", "new"),
-      component("blur-fade", "Blur Fade", "Blur and rise entrance animation.", "new"),
-      component(
-        "clip-video-text",
-        "Clip Video Text",
-        "Headline text masked with looping video.",
-        "new",
-      ),
-      component("border-glow", "Border Glow", "Card with traveling conic border.", "new"),
-      component("attachments", "Attachments", "Composer attachment chips.", "new"),
       component("card", "Card", "Surface with header, content, and footer."),
-      component("card-pack", "Card Pack", "Overlapping pack that fans on hover.", "new"),
-      component("canvas-reveal", "Canvas Reveal", "Dot-matrix canvas that reveals content under the pointer.", "new"),
-      component("cipher-card", "Cipher Card", "Hover matrix cipher overlay card.", "new"),
-      component("cipher-text", "Cipher Text", "Decode-on-view cipher text.", "new"),
+      component("dialog", "Dialog", "Modal dialog with size presets, and AlertDialog."),
+      component("dropdown-menu", "Dropdown Menu", "Menu button with items, checkbox, and radio items."),
+      component("empty-state", "Empty State", "Dashed empty surface with illustration, copy, and actions.", "new"),
+      component("kbd", "Kbd", "Keyboard key hint."),
+      component("popover", "Popover", "Interactive panel anchored to a trigger, with pop, slide, and fade motion."),
+      component("progress", "Progress", "Determinate and indeterminate progress bar."),
+      component("scroll-area", "Scroll Area", "Owned scrollport with token-styled scrollbars."),
+      component("separator", "Separator", "Horizontal or vertical rule."),
+      component("skeleton", "Skeleton", "Loading placeholder."),
+      component("spinner", "Spinner", "Loading indicator with a screen-reader label."),
+      component("tabs", "Tabs", "Tablist with automatic or manual activation."),
+      component("text", "Text", "Text and Heading typography scale."),
+      component("timeline", "Timeline", "Chronological events with progress, tones, and four layouts."),
+      component("toast", "Toast", "toast() API with an accessible Toaster region."),
+      component("tooltip", "Tooltip", "Hover and focus hint with a shared delay."),
+    ],
+  },
+{
+    title: "Background",
+    items: [
       component("cube-field", "Cube Field", "Cursor-ripple isometric cube grid background.", "new"),
-      component("direction-hover", "Direction Hover", "Overlay slides in from the pointer entry edge.", "new"),
-      component("expand-card", "Expand Card", "Click-expand card with layout motion.", "new"),
-      component("expand-grid", "Expand Grid", "Bento grid with click-to-expand cells.", "new"),
-      component("focus-cards", "Focus Cards", "Sibling cards dim while one is focused.", "new"),
-      component("generate-text", "Generate Text", "Word-by-word blur-in generate effect.", "new"),
       component("hover-boxes", "Hover Boxes", "Interactive box field that lights near the pointer.", "new"),
       component("mesh-gradient", "Mesh Gradient", "Soft animated mesh gradient plate.", "new"),
       component("wave-field", "Wave Field", "Layered sine-wave canvas background.", "new"),
@@ -92,32 +114,6 @@ export const docsConfig: DocGroup[] = [
       component("lamp-glow", "Lamp Glow", "Top lamp wash for hero sections.", "new"),
       component("sparkle-field", "Sparkle Field", "Twinkling sparkle canvas background.", "new"),
       component("starfield", "Starfield", "Twinkling stars with shooting meteors.", "new"),
-      component("confetti-card", "Confetti Card", "Celebration count with raining icon pills.", "new"),
-      component("context-meter", "Context Meter", "Context-window usage meter.", "new"),
-      component("conversation-shell", "Conversation Shell", "App frame for an agent chat with composer.", "new"),
-      component("count-up-card", "Count Up Card", "Vertical metrics conveyor that swells at the focus line.", "new"),
-      component("dialog", "Dialog", "Modal dialog with size presets, and AlertDialog."),
-      component("diff-viewer", "Diff Viewer", "Unified diff panel for agent file edits.", "new"),
-      component("doc-stack", "Doc Stack", "Stacked document card with fan-in profiles.", "new"),
-      component("dropdown-menu", "Dropdown Menu", "Menu button with items, checkbox, and radio items."),
-      component("empty-state", "Empty State", "Dashed empty surface with illustration, copy, and actions.", "new"),
-      component("forge-loader", "Forge Loader", "Generative progress loader with cycling status.", "new"),
-      component("float-nav", "Float Nav", "Scroll-hide floating pill navbar.", "new"),
-      component("flip-clock", "Flip Clock", "Split-flap minutes and seconds clock.", "new"),
-      component("flip-text", "Flip Text", "Letters that roll forward like cubes in a wave.", "new"),
-      component("folder-card", "Folder Card", "Folder that opens on hover and fans out sheets.", "new"),
-      component("glow-frame", "Glow Frame", "Soft bloom frame with optional traveling border.", "new"),
-      component("globe-arcs", "Globe Arcs", "Dotted globe with animated city arcs.", "new"),
-      component("hover-border", "Hover Border", "Rotating gradient border on hover.", "new"),
-      component("hover-grid", "Hover Grid", "Linked hover highlight grid of cards.", "new"),
-      component("image-compare", "Image Compare", "Before/after slider with keyboard support.", "new"),
-      component("image-reel", "Image Reel", "Full-bleed image slider with keyboard arrows.", "new"),
-      component("kbd", "Kbd", "Keyboard key hint."),
-      component("layout-flip", "Layout Flip", "Layout-id word flip between phrases.", "new"),
-      component("link-peek", "Link Peek", "Hover/focus link preview card.", "new"),
-      component("marquee", "Marquee", "Infinite horizontal or vertical scroll track.", "new"),
-      component("marquee-card", "Marquee Card", "Alternating marquee tag rows above a short headline.", "new"),
-      component("number-ticker", "Number Ticker", "Animated odometer number.", "new"),
       component("particle-field", "Particle Field", "Lightweight drifting particle canvas.", "new"),
       component(
         "particle-drift",
@@ -133,8 +129,147 @@ export const docsConfig: DocGroup[] = [
       component("pattern-pulse-grid", "Pattern Pulse Grid", "Traveling highlight on a grid.", "new"),
       component("pattern-retro-grid", "Pattern Retro Grid", "Perspective retro floor grid.", "new"),
       component("pattern-ripple", "Pattern Ripple", "Expanding ripple rings.", "new"),
-      component("parallax-gallery", "Parallax Gallery", "Multi-column gallery with scroll parallax.", "new"),
       component("pattern-stripes", "Pattern Stripes", "Diagonal stripe fill.", "new"),
+      component("spotlight-beam", "Spotlight Beam", "Page-scale top spotlight beam wash.", "new"),
+    ],
+  },
+{
+    title: "Forms",
+    items: [
+      component("field", "Field", "Labelled field with top, floating, and inline layouts, FieldSet, and counters."),
+      component("input", "Input", "Single-line text field with sizes, variants, and native types."),
+      component("input-group", "Input Group", "Input or textarea with icons, text, buttons, and toolbars inside one box."),
+      component("password-input", "Password Input", "Password field with a show / hide toggle and a strength meter."),
+      component("password-rules", "Password Rules", "Password field with an animated requirement checklist and meter.", "new"),
+      component("number-input", "Number Input", "Number field with steppers, keyboard stepping, clamping, and Intl formatting."),
+      component("input-otp", "Input OTP", "One-time-code entry with paste, SMS autofill, patterns, PIN masking, and resend chrome.", "new"),
+      component("input-mask", "Input Mask", "Format-as-you-type input for phones, dates, cards, and custom patterns."),
+      component("subscribe-field", "Subscribe Field", "Email signup with a live avatar stack and rolling join counter.", "new"),
+      component("dropzone", "Dropzone", "Drag-and-drop file upload with single or multi file lists and progress.", "new"),
+      component("select", "Select", "Listbox select with keyboard, typeahead, and Field wiring."),
+      component("combobox", "Combobox", "Searchable select with filter input and empty state."),
+      component("textarea", "Textarea", "Multi-line text field with variants and auto-resize."),
+      component("checkbox", "Checkbox", "Tri-state checkbox."),
+      component("radio-group", "Radio Group", "Accessible radio group with roving focus."),
+      component("switch", "Switch", "On / off toggle with a draggable, stretchy thumb, SwitchField, and SwitchCard."),
+      component("label", "Label", "Accessible form label."),
+      {
+        slug: "forms/patterns",
+        title: "Form patterns",
+        description:
+          "Layouts, containers, flows, and feedback composed from native forms and React 19 actions.",
+      },
+    ],
+  },
+{
+    title: "Navigation",
+    items: [
+      component("breadcrumb", "Breadcrumb", "Path to the current page."),
+      component("navigation-menu", "Navigation Menu", "Top navigation with hover-intent panels."),
+      component("nav-list", "Nav List", "Vertical sidebar navigation."),
+      component("pagination", "Pagination", "Accessible pagination chrome and page-range helper."),
+      component("sheet", "Sheet", "Drawer from any edge — left / right sidebars."),
+    ],
+  },
+{
+    title: "Data",
+    items: [
+      component("grid", "Grid", "Responsive CSS grid for cards and tiles."),
+      component("list", "List", "Rows with leading, content, and trailing slots."),
+      component("table", "Table", "Semantic data table with density and sticky header."),
+      component(
+        "data-grid",
+        "DataGrid",
+        "Virtualized grid with column ops, typed filters, and controlled views.",
+      ),
+    ],
+  },
+{
+    title: "Motion",
+    items: [
+      { slug: "motion", title: "Overview", description: "Motion tokens and reduced-motion rules." },
+      withRef({
+        slug: "motion/fade-in",
+        title: "FadeIn",
+        description: "Opacity and rise entrance.",
+      }),
+      withRef({
+        slug: "motion/stagger",
+        title: "Stagger",
+        description: "Staggered list entrance.",
+      }),
+      withRef({
+        slug: "motion/pressable",
+        title: "Pressable",
+        description: "Press scale feedback.",
+      }),
+      withRef({
+        slug: "motion/hover-lift",
+        title: "HoverLift",
+        description: "Lift on hover for fine pointers.",
+      }),
+    ],
+  },
+{
+    title: "Charts",
+    items: [
+      { slug: "charts", title: "Overview", description: "ChartContainer, legend, tooltip, and config." },
+      withRef({
+        slug: "charts/line-chart",
+        title: "Line Chart",
+        description: "Line and area series on visx scales.",
+      }),
+      withRef({
+        slug: "charts/bar-chart",
+        title: "Bar Chart",
+        description: "Grouped and stacked bars.",
+      }),
+    ],
+  },
+{
+    title: "Custom",
+    items: [
+      component("activity-bars", "Activity Bars", "Segmented activity columns with a goal line.", "new"),
+      component("admit-pass", "Admit Pass", "Ticket-style pass with tilt and glare.", "new"),
+      component("aurora-text", "Aurora Text", "Gradient aurora filled headline.", "new"),
+      component("beam-link", "Beam Link", "Animated SVG connector between two points.", "new"),
+      component("bento-grid", "Bento Grid", "Responsive bento layout grid and tiles.", "new"),
+      component("blur-fade", "Blur Fade", "Blur and rise entrance animation.", "new"),
+      component("clip-video-text", "Clip Video Text", "Headline text masked with looping video.", "new"),
+      component("border-glow", "Border Glow", "Card with traveling conic border.", "new"),
+      component("attachments", "Attachments", "Composer attachment chips.", "new"),
+      component("card-pack", "Card Pack", "Overlapping pack that fans on hover.", "new"),
+      component("canvas-reveal", "Canvas Reveal", "Dot-matrix canvas that reveals content under the pointer.", "new"),
+      component("cipher-card", "Cipher Card", "Hover matrix cipher overlay card.", "new"),
+      component("cipher-text", "Cipher Text", "Decode-on-view cipher text.", "new"),
+      component("direction-hover", "Direction Hover", "Overlay slides in from the pointer entry edge.", "new"),
+      component("expand-card", "Expand Card", "Click-expand card with layout motion.", "new"),
+      component("expand-grid", "Expand Grid", "Bento grid with click-to-expand cells.", "new"),
+      component("focus-cards", "Focus Cards", "Sibling cards dim while one is focused.", "new"),
+      component("generate-text", "Generate Text", "Word-by-word blur-in generate effect.", "new"),
+      component("confetti-card", "Confetti Card", "Celebration count with raining icon pills.", "new"),
+      component("context-meter", "Context Meter", "Context-window usage meter.", "new"),
+      component("conversation-shell", "Conversation Shell", "App frame for an agent chat with composer.", "new"),
+      component("count-up-card", "Count Up Card", "Vertical metrics conveyor that swells at the focus line.", "new"),
+      component("diff-viewer", "Diff Viewer", "Unified diff panel for agent file edits.", "new"),
+      component("doc-stack", "Doc Stack", "Stacked document card with fan-in profiles.", "new"),
+      component("forge-loader", "Forge Loader", "Generative progress loader with cycling status.", "new"),
+      component("float-nav", "Float Nav", "Scroll-hide floating pill navbar.", "new"),
+      component("flip-clock", "Flip Clock", "Split-flap minutes and seconds clock.", "new"),
+      component("flip-text", "Flip Text", "Letters that roll forward like cubes in a wave.", "new"),
+      component("folder-card", "Folder Card", "Folder that opens on hover and fans out sheets.", "new"),
+      component("glow-frame", "Glow Frame", "Soft bloom frame with optional traveling border.", "new"),
+      component("globe-arcs", "Globe Arcs", "Dotted globe with animated city arcs.", "new"),
+      component("hover-border", "Hover Border", "Rotating gradient border on hover.", "new"),
+      component("hover-grid", "Hover Grid", "Linked hover highlight grid of cards.", "new"),
+      component("image-compare", "Image Compare", "Before/after slider with keyboard support.", "new"),
+      component("image-reel", "Image Reel", "Full-bleed image slider with keyboard arrows.", "new"),
+      component("layout-flip", "Layout Flip", "Layout-id word flip between phrases.", "new"),
+      component("link-peek", "Link Peek", "Hover/focus link preview card.", "new"),
+      component("marquee", "Marquee", "Infinite horizontal or vertical scroll track.", "new"),
+      component("marquee-card", "Marquee Card", "Alternating marquee tag rows above a short headline.", "new"),
+      component("number-ticker", "Number Ticker", "Animated odometer number.", "new"),
+      component("parallax-gallery", "Parallax Gallery", "Multi-column gallery with scroll parallax.", "new"),
       component("pin-3d", "Pin 3D", "Perspective pin marker that tilts on hover.", "new"),
       component("pixel-canvas", "Pixel Canvas", "Interactive pixel grid under the pointer.", "new"),
       component("ripple-button", "Ripple Button", "Click ripple feedback button.", "new"),
@@ -146,27 +281,20 @@ export const docsConfig: DocGroup[] = [
       component("metric-spark-card", "Metric Spark Card", "Metric tile with an animated SVG sparkline.", "new"),
       component("model-picker", "Model Picker", "Composer model switcher with reasoning effort.", "new"),
       component("pointer-follow", "Pointer Follow", "Labeled chip that follows the pointer.", "new"),
-      component("popover", "Popover", "Interactive panel anchored to a trigger, with pop, slide, and fade motion."),
       component("price-badge", "Price Badge", "Price pill with glyph-by-glyph rolling animation and optional compare-at.", "new"),
-      component("progress", "Progress", "Determinate and indeterminate progress bar."),
       component("pulse-card", "Pulse Card", "Heart-rate summary with animated ECG.", "new"),
       component("qr-badge", "QR Badge", "QR matrix that dissolves into a scan badge and grows back.", "new"),
       component("rag-sources", "RAG Sources", "Retrieved RAG chunks with scores.", "new"),
       component("reasoning-block", "Reasoning Block", "Collapsible chain-of-thought panel.", "new"),
       component("receipt-card", "Receipt Card", "Service receipt that prints line-by-line.", "new"),
-      component("scroll-area", "Scroll Area", "Owned scrollport with token-styled scrollbars."),
       component("scroll-hero", "Scroll Hero", "Device/hero frame that scales with scroll.", "new"),
       component("scroll-progress", "Scroll Progress", "Fixed viewport scroll progress bar.", "new"),
       component("shimmer-button", "Shimmer Button", "CTA with sliding highlight.", "new"),
       component("shimmer-text", "Shimmer Text", "Shimmering text sheen.", "new"),
-      component("separator", "Separator", "Horizontal or vertical rule."),
-      component("skeleton", "Skeleton", "Loading placeholder."),
       component("slash-menu", "Slash Menu", "Slash-command palette for a chat composer.", "new"),
       component("sound-ring", "Sound Ring", "Canvas ring of bars that pulses like an audio meter.", "new"),
       component("sources-list", "Sources List", "Cited sources under an assistant reply.", "new"),
-      component("spinner", "Spinner", "Loading indicator with a screen-reader label."),
       component("stack-cards", "Stack Cards", "Cycling stack — front card drops and tucks behind.", "new"),
-      component("spotlight-beam", "Spotlight Beam", "Page-scale top spotlight beam wash.", "new"),
       component("stamp", "Stamp", "Circle or square seal with orbiting caption and tick ring.", "new"),
       component("step-loader", "Step Loader", "Multi-step loading checklist with auto-advance.", "new"),
       component("sticky-scroll", "Sticky Scroll", "Sticky panel that updates through scroll sections.", "new"),
@@ -174,11 +302,9 @@ export const docsConfig: DocGroup[] = [
       component("streaming-message", "Streaming Message", "Assistant message that streams word by word.", "new"),
       component("svg-mask", "Svg Mask", "Cursor-following SVG mask reveal.", "new"),
       component("swipe-deck", "Swipe Deck", "Draggable swipe card deck.", "new"),
-      component("tabs", "Tabs", "Tablist with automatic or manual activation."),
       component("task-checklist", "Task Checklist", "Agent task checklist with pending, running, done.", "new"),
       component("terminal-output", "Terminal Output", "Styled terminal log panel.", "new"),
       component("testimonial-reel", "Testimonial Reel", "Animated testimonial carousel.", "new"),
-      component("text", "Text", "Text and Heading typography scale."),
       component("text-highlight", "Text Highlight", "Marker that sweeps behind a phrase in view.", "new"),
       component("text-reveal", "Text Reveal", "Word or character blur-rise reveal.", "new"),
       component("trace-beam", "Trace Beam", "Scroll-linked vertical tracing beam.", "new"),
@@ -214,10 +340,7 @@ export const docsConfig: DocGroup[] = [
       component("tool-approval", "Tool Approval", "Approve or deny an agent tool with side effects.", "new"),
       component("voice-agent", "Voice Agent", "Voice assistant card with start and end call.", "new"),
       component("voice-orb", "Voice Orb", "Pulsing orb driven by a 0–1 voice level.", "new"),
-      component("timeline", "Timeline", "Chronological events with progress, tones, and four layouts."),
-      component("toast", "Toast", "toast() API with an accessible Toaster region."),
       component("tool-call", "Tool Call", "Collapsible card for one agent tool call.", "new"),
-      component("tooltip", "Tooltip", "Hover and focus hint with a shared delay."),
       component(
         "trace-waterfall",
         "Trace Waterfall",
@@ -226,7 +349,7 @@ export const docsConfig: DocGroup[] = [
       ),
     ],
   },
-  {
+{
     title: "Blocks",
     items: [
       block("app-shelf", "App Shelf", "Horizontal shelf of app tiles.", "new"),
@@ -248,12 +371,7 @@ export const docsConfig: DocGroup[] = [
         "Tall photo column with quote carousel.",
         "new",
       ),
-      block(
-        "testimonial-carousel",
-        "Testimonial Carousel",
-        "Compact photo and quote carousel.",
-        "new",
-      ),
+      block("testimonial-carousel", "Testimonial Carousel", "Compact photo and quote carousel.", "new"),
       block(
         "testimonial-highlight",
         "Testimonial Highlight",
@@ -272,12 +390,7 @@ export const docsConfig: DocGroup[] = [
         "Featured quote over draggable quote field.",
         "new",
       ),
-      block(
-        "testimonial-masonry",
-        "Testimonial Masonry",
-        "Masonry grid of quote cards.",
-        "new",
-      ),
+      block("testimonial-masonry", "Testimonial Masonry", "Masonry grid of quote cards.", "new"),
       block("sign-in", "Sign In", "Email/password sign-in with OAuth buttons.", "new"),
       block("stats-grid", "Stats Grid", "Stats over a subtle grid background.", "new"),
       block("stats-ticker", "Stats Ticker", "Stats section composing NumberTicker.", "new"),
@@ -302,68 +415,44 @@ export const docsConfig: DocGroup[] = [
       block("usage-card", "Usage Card", "Usage meter card with optional breakdown.", "new"),
     ],
   },
-  {
-    title: "Forms",
+{
+    title: "Pages",
     items: [
-      component("field", "Field", "Labelled field with top, floating, and inline layouts, FieldSet, and counters."),
-      component("input", "Input", "Single-line text field with sizes, variants, and native types."),
-      component("input-group", "Input Group", "Input or textarea with icons, text, buttons, and toolbars inside one box."),
-      component("password-input", "Password Input", "Password field with a show / hide toggle and a strength meter."),
-      component("password-rules", "Password Rules", "Password field with an animated requirement checklist and meter.", "new"),
-      component("number-input", "Number Input", "Number field with steppers, keyboard stepping, clamping, and Intl formatting."),
-      component("input-otp", "Input OTP", "One-time-code entry with paste, SMS autofill, patterns, PIN masking, and resend chrome.", "new"),
-      component("input-mask", "Input Mask", "Format-as-you-type input for phones, dates, cards, and custom patterns."),
-      component("subscribe-field", "Subscribe Field", "Email signup with a live avatar stack and rolling join counter.", "new"),
-      component("dropzone", "Dropzone", "Drag-and-drop file upload with single or multi file lists and progress.", "new"),
-      component("select", "Select", "Listbox select with keyboard, typeahead, and Field wiring."),
-      component("combobox", "Combobox", "Searchable select with filter input and empty state."),
-      component("textarea", "Textarea", "Multi-line text field with variants and auto-resize."),
-      component("checkbox", "Checkbox", "Tri-state checkbox."),
-      component("radio-group", "Radio Group", "Accessible radio group with roving focus."),
-      component("switch", "Switch", "On / off toggle with a draggable, stretchy thumb, SwitchField, and SwitchCard."),
-      component("label", "Label", "Accessible form label."),
-      { slug: "forms/patterns", title: "Form patterns", description: "Layouts, containers, flows, and feedback composed from native forms and React 19 actions." },
-    ],
-  },
-  {
-    title: "Navigation",
-    items: [
-      component("breadcrumb", "Breadcrumb", "Path to the current page."),
-      component("navigation-menu", "Navigation Menu", "Top navigation with hover-intent panels."),
-      component("nav-list", "Nav List", "Vertical sidebar navigation."),
-      component("pagination", "Pagination", "Accessible pagination chrome and page-range helper."),
-      component("sheet", "Sheet", "Drawer from any edge — left / right sidebars."),
-    ],
-  },
-  {
-    title: "Data",
-    items: [
-      component("grid", "Grid", "Responsive CSS grid for cards and tiles."),
-      component("list", "List", "Rows with leading, content, and trailing slots."),
-      component("table", "Table", "Semantic data table with density and sticky header."),
-      component(
-        "data-grid",
-        "DataGrid",
-        "Virtualized grid with column ops, typed filters, and controlled views.",
+      page(
+        "settings",
+        "Settings",
+        "Account preferences page composed from Field, Switch, and Card.",
       ),
-    ],
-  },
-  {
-    title: "Motion",
-    items: [
-      { slug: "motion", title: "Overview", description: "Motion tokens and reduced-motion rules." },
-      { slug: "motion/fade-in", title: "FadeIn", description: "Opacity and rise entrance." },
-      { slug: "motion/stagger", title: "Stagger", description: "Staggered list entrance." },
-      { slug: "motion/pressable", title: "Pressable", description: "Press scale feedback." },
-      { slug: "motion/hover-lift", title: "HoverLift", description: "Lift on hover for fine pointers." },
-    ],
-  },
-  {
-    title: "Charts",
-    items: [
-      { slug: "charts", title: "Overview", description: "ChartContainer, legend, tooltip, and config." },
-      { slug: "charts/line-chart", title: "Line Chart", description: "Line and area series on visx scales." },
-      { slug: "charts/bar-chart", title: "Bar Chart", description: "Grouped and stacked bars." },
+      page(
+        "multi-step",
+        "Multi-step onboarding",
+        "Wizard flow with steps, validation, and progress.",
+      ),
+      page(
+        "conversation",
+        "Agent conversation",
+        "Full chat shell with composer, messages, and chrome.",
+        "new",
+      ),
+      page("sign-in", "Sign in", "Email/password auth screen with OAuth buttons.", "new"),
+      page(
+        "dashboard-home",
+        "Dashboard home",
+        "Marketing dashboard preview chrome as a full page.",
+        "new",
+      ),
+      page(
+        "creative-home",
+        "Creative home",
+        "Bold creative landing as a full-bleed page.",
+        "new",
+      ),
+      page(
+        "subscribe",
+        "Subscribe",
+        "Email capture with live join counter and avatars.",
+        "new",
+      ),
     ],
   },
 ];
@@ -389,7 +478,12 @@ export function isKitSurface(item: DocItem): boolean {
 
 export function kitSurfaceCount(group?: DocGroup): number {
   const items = group ? group.items : allDocs;
-  return items.filter(isKitSurface).length;
+  return items.filter(
+    (item) =>
+      isKitSurface(item) ||
+      item.slug.startsWith("blocks/") ||
+      item.slug.startsWith("pages/"),
+  ).length;
 }
 
 export function findDoc(slug: string) {
