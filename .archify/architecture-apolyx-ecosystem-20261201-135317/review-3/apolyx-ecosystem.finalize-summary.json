@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\candidate.json",
+    "sha256": "99b18139defd835ca47c32456149e43ceae5bc41b5d65a23ce4cbef1bbe87f3b",
+    "bytes": 7350
+  },
+  "artifact": {
+    "path": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\apolyx-ecosystem.html",
+    "sha256": "ef6298ac79ec3f3f8166a9beef00a5ad08c23fb43ea1aaaf4b4189b5ead4a632",
+    "bytes": 979061
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\review-3\\apolyx-ecosystem.finalize.json",
+    "summaryReceipt": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\review-3\\apolyx-ecosystem.finalize-summary.json",
+    "browserCheckReceipt": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\review-3\\apolyx-ecosystem.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "3d620cbc574bca9b6698ed4d70bbb5621b5b1d4d",
+    "count": 11
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\S.Alizadeh\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "start",
+        "D:\\sam\\altr.lab.turbo.v2",
+        "--ir",
+        "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "summary": "Adds validate --json --with-layout and Atlas directed file imports; fixes Workflow clearance, Sequence WebM pulses, and Code Analysis recovery.",
+    "checkedAt": "2026-12-01T10:26:33.265Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.2 → 3.3.3. A previous check at 2026-12-01T10:26:33.265Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7942,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

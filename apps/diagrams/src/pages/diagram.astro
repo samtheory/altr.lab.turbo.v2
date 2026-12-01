@@ -5,21 +5,22 @@ const diagrams = [
   { title: "Whole repo architecture", href: "/diagram?path=diagrams/repo-architecture.html", note: "Apps + elements + docs layout and how the major surfaces connect." },
   { title: "Jord architecture", href: "/diagram?path=diagrams/jord-architecture.html", note: "Jord library, server, Studio, DB, and runtime surfaces." },
   { title: "Apolyx components", href: "/diagram?path=diagrams/apolyx-components.html", note: "Kit catalog shape and usage in apps." },
-  { title: "Agents + skills inventory", href: "/diagram?path=diagrams/agents-skills.html", note: "Agent and skill utilities and where they are used." }
+  { title: "Apolyx ecosystem", href: "/diagram?path=diagrams/apolyx-ecosystem.html", note: "Kit, registry, CLI, docs, Storybook, and both consume paths." },
+  { title: "Apolyx packaging", href: "/diagram?path=diagrams/apolyx-packaging.html", note: "What to separate and ship: CLI, private kit, docs/registry." },
+  { title: "Agents + skills inventory", href: "/diagram?path=diagrams/agents-skills.html", note: "Agent and skill utilities and where they are used." },
 ];
-const pathParam = Astro.url.searchParams.get("path") ?? "diagrams/repo-graph.html";
-const current = diagrams.find((d) => d.href === "/diagram?path=" + pathParam) ?? diagrams[0];
-const next = (() => {
-  const i = diagrams.findIndex((d) => d.href === "/diagram?path=" + pathParam);
-  return diagrams[(i + 1) % diagrams.length];
-})();
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{current.title} — altr.lab diagrams</title>
+    <title>Diagram — altr.lab diagrams</title>
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/diagrams-apple-icon.png?v=3" />
     <style>
       :root {
         --background: #0b0d11;
@@ -32,35 +33,9 @@ const next = (() => {
       * { box-sizing: border-box; }
       html, body {
         margin: 0;
-        
         background: var(--background);
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      }
-      .bar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 14px 10px 0;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-      }
-      .bar .overview {
-        margin-left: auto;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 14px;
-        border: 1px solid var(--border);
-        padding: 6px 10px;
-        border-radius: 8px;
-      }
-      .bar .overview:hover {
-        color: var(--text);
-        border-color: var(--accent);
       }
       .topbar {
         position: sticky;
@@ -93,30 +68,8 @@ const next = (() => {
         color: var(--text);
         border-color: var(--accent);
       }
-      .frame {
-        margin: 0;
-        border: 1px solid var(--border);
-        border-radius: 0px;
-        overflow: hidden;
-        background: var(--surface);
-      }
-      iframe {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: 0;
-        background: #0b0d11;
-      }
-      html, body {
-        margin: 0;
-        background: var(--background);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      }
-     
       body {
         height: 100vh;
-
         display: flex;
         flex-direction: column;
         margin: 0;
@@ -126,8 +79,13 @@ const next = (() => {
         height: 100dvh;
         overflow: hidden;
         display: flex;
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: var(--surface);
       }
       iframe {
+        display: block;
         height: 100%;
         width: 100%;
         border: 0;
@@ -136,14 +94,36 @@ const next = (() => {
     </style>
   </head>
   <body>
-        <div class="topbar">
+    <div class="topbar">
       <a class="overview" href="/">⌂ Overview</a>
       <span class="spacer"></span>
-      <a class="overview" href={current.href}>{current.title}</a>
-      <a class="overview" href={next.href}>Next →</a>
+      <a class="overview" id="current-link" href="#">…</a>
+      <a class="overview" id="next-link" href="#">Next →</a>
     </div>
     <div class="frame">
-      <iframe src={current.href.replace("/diagram?path=", "")} title={current.title}></iframe>
+      <iframe id="diagram-frame" title="Diagram"></iframe>
     </div>
+    <script define:vars={{ diagrams }}>
+      const DEFAULT_PATH = "diagrams/repo-graph.html";
+      const params = new URLSearchParams(window.location.search);
+      const pathParam = params.get("path") || DEFAULT_PATH;
+      const matchIndex = diagrams.findIndex((d) => d.href === "/diagram?path=" + pathParam);
+      const current =
+        matchIndex >= 0
+          ? diagrams[matchIndex]
+          : { title: pathParam, href: "/diagram?path=" + pathParam };
+      const next = diagrams[(Math.max(matchIndex, 0) + 1) % diagrams.length];
+      const iframeSrc = "/" + pathParam.replace(/^\/+/, "");
+
+      document.title = current.title + " — altr.lab diagrams";
+      const currentLink = document.getElementById("current-link");
+      const nextLink = document.getElementById("next-link");
+      const frame = document.getElementById("diagram-frame");
+      currentLink.textContent = current.title;
+      currentLink.href = current.href;
+      nextLink.href = next.href;
+      frame.title = current.title;
+      frame.src = iframeSrc;
+    </script>
   </body>
 </html>

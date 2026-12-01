@@ -1,0 +1,755 @@
+{
+  "ok": true,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "routedPlacementCandidates": 12,
+  "viewBox": [
+    1177,
+    1460
+  ],
+  "components": [
+    {
+      "id": "kit",
+      "type": "backend",
+      "label": "elements/ui-kit",
+      "x": 78,
+      "y": 1066,
+      "width": 219,
+      "height": 60
+    },
+    {
+      "id": "tokens",
+      "type": "backend",
+      "label": "tokens + theme",
+      "x": 389,
+      "y": 442,
+      "width": 230,
+      "height": 60
+    },
+    {
+      "id": "primitives",
+      "type": "backend",
+      "label": "primitives",
+      "x": 408,
+      "y": 598,
+      "width": 192,
+      "height": 60
+    },
+    {
+      "id": "components",
+      "type": "frontend",
+      "label": "components / blocks",
+      "x": 412,
+      "y": 754,
+      "width": 185,
+      "height": 60
+    },
+    {
+      "id": "motion-charts",
+      "type": "frontend",
+      "label": "motion + charts",
+      "x": 421,
+      "y": 910,
+      "width": 166,
+      "height": 60
+    },
+    {
+      "id": "registry-src",
+      "type": "database",
+      "label": "registry/*.json",
+      "x": 406,
+      "y": 1066,
+      "width": 197,
+      "height": 60
+    },
+    {
+      "id": "registry-build",
+      "type": "backend",
+      "label": "build-registry",
+      "x": 711,
+      "y": 1066,
+      "width": 153,
+      "height": 60
+    },
+    {
+      "id": "storybook",
+      "type": "frontend",
+      "label": "Storybook",
+      "x": 418,
+      "y": 1222,
+      "width": 172,
+      "height": 60
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "elements/apolyx-cli",
+      "x": 228,
+      "y": 78,
+      "width": 185,
+      "height": 60
+    },
+    {
+      "id": "cli-init-add",
+      "type": "backend",
+      "label": "init + add",
+      "x": 506,
+      "y": 78,
+      "width": 210,
+      "height": 60
+    },
+    {
+      "id": "docs-app",
+      "type": "frontend",
+      "label": "apps/apolyx",
+      "x": 227,
+      "y": 234,
+      "width": 187,
+      "height": 60
+    },
+    {
+      "id": "public-r",
+      "type": "cloud",
+      "label": "public/r registry",
+      "x": 525,
+      "y": 234,
+      "width": 172,
+      "height": 60
+    },
+    {
+      "id": "mono-apps",
+      "type": "frontend",
+      "label": "altr.lab apps",
+      "x": 810,
+      "y": 166,
+      "width": 154,
+      "height": 60
+    },
+    {
+      "id": "ext-apps",
+      "type": "external",
+      "label": "Outside projects",
+      "x": 958,
+      "y": 842,
+      "width": 179,
+      "height": 60
+    },
+    {
+      "id": "base",
+      "type": "backend",
+      "label": "@altr/base",
+      "x": 108,
+      "y": 1332,
+      "width": 160,
+      "height": 60
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Source of truth (monorepo)",
+      "x": 48,
+      "y": 412,
+      "width": 846,
+      "height": 890,
+      "wraps": [
+        "kit",
+        "tokens",
+        "primitives",
+        "components",
+        "motion-charts",
+        "registry-src",
+        "registry-build",
+        "storybook"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Ship / host surfaces",
+      "x": 197,
+      "y": 48,
+      "width": 549,
+      "height": 266,
+      "wraps": [
+        "cli",
+        "cli-init-add",
+        "docs-app",
+        "public-r"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "kit",
+      "to": "tokens",
+      "label": "owns",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          176.5,
+          1066
+        ],
+        [
+          176.5,
+          472
+        ],
+        [
+          389,
+          472
+        ]
+      ],
+      "labelAt": [
+        283,
+        462
+      ]
+    },
+    {
+      "from": "kit",
+      "to": "primitives",
+      "label": "owns",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          198.5,
+          1066
+        ],
+        [
+          198.5,
+          628
+        ],
+        [
+          408,
+          628
+        ]
+      ],
+      "labelAt": [
+        303,
+        618
+      ]
+    },
+    {
+      "from": "kit",
+      "to": "components",
+      "label": "owns",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          220.5,
+          1066
+        ],
+        [
+          220.5,
+          798
+        ],
+        [
+          411.5,
+          798
+        ]
+      ],
+      "labelAt": [
+        316,
+        788
+      ]
+    },
+    {
+      "from": "kit",
+      "to": "motion-charts",
+      "label": "owns",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          281,
+          1066
+        ],
+        [
+          281,
+          954
+        ],
+        [
+          421,
+          954
+        ]
+      ],
+      "labelAt": [
+        351,
+        944
+      ]
+    },
+    {
+      "from": "kit",
+      "to": "registry-src",
+      "label": "manifests",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          297,
+          1100.6666666666667
+        ],
+        [
+          405.5,
+          1100.6666666666667
+        ]
+      ],
+      "labelAt": [
+        351,
+        1091
+      ]
+    },
+    {
+      "from": "registry-src",
+      "to": "registry-build",
+      "label": "build",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          602.5,
+          1096
+        ],
+        [
+          711,
+          1096
+        ]
+      ],
+      "labelAt": [
+        657,
+        1086
+      ]
+    },
+    {
+      "from": "kit",
+      "to": "storybook",
+      "label": "stories",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          209.5,
+          1126
+        ],
+        [
+          209.5,
+          1238
+        ],
+        [
+          418,
+          1238
+        ]
+      ],
+      "labelAt": [
+        314,
+        1228
+      ]
+    },
+    {
+      "from": "kit",
+      "to": "base",
+      "label": "may use",
+      "variant": "dashed",
+      "route": "auto",
+      "points": [
+        [
+          187.5,
+          1126
+        ],
+        [
+          187.5,
+          1332
+        ]
+      ],
+      "labelAt": [
+        160,
+        1232
+      ]
+    },
+    {
+      "from": "registry-build",
+      "to": "public-r",
+      "label": "copy on docs prebuild",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          727,
+          1066
+        ],
+        [
+          727,
+          278
+        ],
+        [
+          696.5,
+          278
+        ]
+      ],
+      "labelAt": [
+        666,
+        675
+      ]
+    },
+    {
+      "from": "docs-app",
+      "to": "kit",
+      "label": "workspace import",
+      "variant": "emphasis",
+      "route": "auto",
+      "points": [
+        [
+          226.5,
+          278
+        ],
+        [
+          154.5,
+          278
+        ],
+        [
+          154.5,
+          1066
+        ]
+      ],
+      "labelAt": [
+        105,
+        675
+      ]
+    },
+    {
+      "from": "docs-app",
+      "to": "public-r",
+      "label": "serves /r",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          413.5,
+          275
+        ],
+        [
+          524.5,
+          275
+        ]
+      ],
+      "labelAt": [
+        469,
+        295
+      ]
+    },
+    {
+      "from": "cli",
+      "to": "registry-build",
+      "label": "reads dist/r",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          320,
+          138
+        ],
+        [
+          320,
+          229
+        ],
+        [
+          776.5,
+          229
+        ],
+        [
+          776.5,
+          1066
+        ]
+      ],
+      "labelAt": [
+        548,
+        219
+      ]
+    },
+    {
+      "from": "cli",
+      "to": "public-r",
+      "label": "or HTTPS /r",
+      "variant": "dashed",
+      "route": "auto",
+      "points": [
+        [
+          412.5,
+          119
+        ],
+        [
+          500.5,
+          119
+        ],
+        [
+          500.5,
+          253
+        ],
+        [
+          524.5,
+          253
+        ]
+      ],
+      "labelAt": [
+        501,
+        176
+      ]
+    },
+    {
+      "from": "cli",
+      "to": "cli-init-add",
+      "label": "runs",
+      "variant": "default",
+      "route": "auto",
+      "points": [
+        [
+          412.5,
+          97
+        ],
+        [
+          505.5,
+          97
+        ]
+      ],
+      "labelAt": [
+        459,
+        87
+      ]
+    },
+    {
+      "from": "cli-init-add",
+      "to": "ext-apps",
+      "label": "copies source",
+      "variant": "emphasis",
+      "route": "auto",
+      "points": [
+        [
+          715.5,
+          122
+        ],
+        [
+          974,
+          122
+        ],
+        [
+          974,
+          842
+        ]
+      ],
+      "labelAt": [
+        974,
+        472
+      ]
+    },
+    {
+      "from": "mono-apps",
+      "to": "kit",
+      "label": "workspace import",
+      "variant": "emphasis",
+      "route": "auto",
+      "points": [
+        [
+          882,
+          226
+        ],
+        [
+          882,
+          1150
+        ],
+        [
+          281,
+          1150
+        ],
+        [
+          281,
+          1126
+        ]
+      ],
+      "labelAt": [
+        582,
+        1140
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "text": "owns",
+      "x": 268,
+      "y": 452,
+      "width": 30,
+      "height": 14,
+      "labelAt": [
+        283,
+        462
+      ]
+    },
+    {
+      "text": "owns",
+      "x": 288,
+      "y": 608,
+      "width": 30,
+      "height": 14,
+      "labelAt": [
+        303,
+        618
+      ]
+    },
+    {
+      "text": "owns",
+      "x": 301,
+      "y": 778,
+      "width": 30,
+      "height": 14,
+      "labelAt": [
+        316,
+        788
+      ]
+    },
+    {
+      "text": "owns",
+      "x": 336,
+      "y": 934,
+      "width": 30,
+      "height": 14,
+      "labelAt": [
+        351,
+        944
+      ]
+    },
+    {
+      "text": "manifests",
+      "x": 325,
+      "y": 1081,
+      "width": 53,
+      "height": 14,
+      "labelAt": [
+        351,
+        1091
+      ]
+    },
+    {
+      "text": "build",
+      "x": 640,
+      "y": 1076,
+      "width": 34,
+      "height": 14,
+      "labelAt": [
+        657,
+        1086
+      ]
+    },
+    {
+      "text": "stories",
+      "x": 292,
+      "y": 1218,
+      "width": 44,
+      "height": 14,
+      "labelAt": [
+        314,
+        1228
+      ]
+    },
+    {
+      "text": "may use",
+      "x": 138,
+      "y": 1222,
+      "width": 44,
+      "height": 14,
+      "labelAt": [
+        160,
+        1232
+      ]
+    },
+    {
+      "text": "copy on docs prebuild",
+      "x": 610,
+      "y": 665,
+      "width": 111,
+      "height": 14,
+      "labelAt": [
+        666,
+        675
+      ]
+    },
+    {
+      "text": "workspace import",
+      "x": 62,
+      "y": 665,
+      "width": 87,
+      "height": 14,
+      "labelAt": [
+        105,
+        675
+      ]
+    },
+    {
+      "text": "serves /r",
+      "x": 442,
+      "y": 285,
+      "width": 53,
+      "height": 14,
+      "labelAt": [
+        469,
+        295
+      ]
+    },
+    {
+      "text": "reads dist/r",
+      "x": 514,
+      "y": 209,
+      "width": 68,
+      "height": 14,
+      "labelAt": [
+        548,
+        219
+      ]
+    },
+    {
+      "text": "or HTTPS /r",
+      "x": 469,
+      "y": 166,
+      "width": 63,
+      "height": 14,
+      "labelAt": [
+        501,
+        176
+      ]
+    },
+    {
+      "text": "runs",
+      "x": 444,
+      "y": 77,
+      "width": 30,
+      "height": 14,
+      "labelAt": [
+        459,
+        87
+      ]
+    },
+    {
+      "text": "copies source",
+      "x": 938,
+      "y": 462,
+      "width": 72,
+      "height": 14,
+      "labelAt": [
+        974,
+        472
+      ]
+    },
+    {
+      "text": "workspace import",
+      "x": 538,
+      "y": 1130,
+      "width": 87,
+      "height": 14,
+      "labelAt": [
+        582,
+        1140
+      ]
+    }
+  ]
+}

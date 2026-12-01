@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Apolyx ecosystem",
+    "subtitle": "Kit, registry, CLI, docs, Storybook, and both consume paths",
+    "output": ".archify/architecture-apolyx-ecosystem-20261201-135317/apolyx-ecosystem.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint",
+    "legend": { "mode": "all" },
+    "repository": {
+      "url": "https://github.com/samtheory/altr.lab.turbo.v2.git",
+      "provider": "github",
+      "revision": "3d620cbc574bca9b6698ed4d70bbb5621b5b1d4d"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "kit",
+      "type": "backend",
+      "label": "elements/ui-kit",
+      "sublabel": "@altr/apolyx — private React kit source",
+      "emphasis": true,
+      "sources": [
+        { "path": "elements/ui-kit/package.json", "line": 1, "end_line": 23, "label": "exports + private" }
+      ]
+    },
+    {
+      "id": "tokens",
+      "type": "backend",
+      "label": "tokens + theme",
+      "sublabel": "globals.css · theme families × light/dark",
+      "sources": [
+        { "path": "elements/ui-kit/package.json", "line": 16, "end_line": 18, "label": "css + theme exports" }
+      ]
+    },
+    {
+      "id": "primitives",
+      "type": "backend",
+      "label": "primitives",
+      "sublabel": "Owned focus/slot/portal — no Radix"
+    },
+    {
+      "id": "components",
+      "type": "frontend",
+      "label": "components / blocks",
+      "sublabel": "UI catalog + agent blocks"
+    },
+    {
+      "id": "motion-charts",
+      "type": "frontend",
+      "label": "motion + charts",
+      "sublabel": "motion/react · SVG + visx"
+    },
+    {
+      "id": "registry-src",
+      "type": "database",
+      "label": "registry/*.json",
+      "sublabel": "shadcn-like manifests per item",
+      "sources": [
+        { "path": "elements/ui-kit/scripts/build-registry.ts", "line": 7, "end_line": 25, "label": "manifest types" }
+      ]
+    },
+    {
+      "id": "registry-build",
+      "type": "backend",
+      "label": "build-registry",
+      "sublabel": "scripts → dist/r/*.json",
+      "sources": [
+        { "path": "elements/ui-kit/scripts/build-registry.ts", "line": 6, "end_line": 8, "label": "outDir dist/r" }
+      ]
+    },
+    {
+      "id": "storybook",
+      "type": "frontend",
+      "label": "Storybook",
+      "sublabel": "Workshop :6006 next to kit",
+      "sources": [
+        { "path": "elements/ui-kit/package.json", "line": 25, "end_line": 26, "label": "storybook scripts" }
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "elements/apolyx-cli",
+      "sublabel": "npm bin apolyx — Node only",
+      "emphasis": true,
+      "sources": [
+        { "path": "elements/apolyx-cli/package.json", "line": 1, "end_line": 8, "label": "bin apolyx" }
+      ]
+    },
+    {
+      "id": "cli-init-add",
+      "type": "backend",
+      "label": "init + add",
+      "sublabel": "config, copy files, install deps",
+      "sources": [
+        { "path": "elements/apolyx-cli/src/index.ts", "line": 115, "end_line": 120, "label": "init command" }
+      ]
+    },
+    {
+      "id": "docs-app",
+      "type": "frontend",
+      "label": "apps/apolyx",
+      "sublabel": "@altr/apolyx-docs — Next.js + MDX",
+      "emphasis": true,
+      "sources": [
+        { "path": "apps/apolyx/package.json", "line": 1, "end_line": 16, "label": "docs app deps" }
+      ]
+    },
+    {
+      "id": "public-r",
+      "type": "cloud",
+      "label": "public/r registry",
+      "sublabel": "Hosted JSON for remote CLI",
+      "sources": [
+        { "path": "apps/apolyx/scripts/copy-registry.mjs", "line": 6, "end_line": 15, "label": "copy dist/r → public/r" }
+      ]
+    },
+    {
+      "id": "mono-apps",
+      "type": "frontend",
+      "label": "altr.lab apps",
+      "sublabel": "jord-studio, apolyx docs, …",
+      "sources": [
+        { "path": "apps/jord-studio/package.json", "line": 15, "end_line": 15, "label": "workspace @altr/apolyx" }
+      ]
+    },
+    {
+      "id": "ext-apps",
+      "type": "external",
+      "label": "Outside projects",
+      "sublabel": "Own copied component source"
+    },
+    {
+      "id": "base",
+      "type": "backend",
+      "label": "@altr/base",
+      "sublabel": "Optional leaf utils only",
+      "sources": [
+        { "path": "Docs/feature_list/00-elements-dependency-rules.md", "line": 24, "end_line": 41, "label": "base leaf rules" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Source of truth (monorepo)",
+      "wraps": ["kit", "tokens", "primitives", "components", "motion-charts", "registry-src", "registry-build", "storybook"]
+    },
+    {
+      "kind": "region",
+      "label": "Ship / host surfaces",
+      "wraps": ["cli", "cli-init-add", "docs-app", "public-r"]
+    }
+  ],
+  "connections": [
+    { "id": "kit-tokens", "from": "kit", "to": "tokens", "label": "owns" },
+    { "id": "kit-primitives", "from": "kit", "to": "primitives", "label": "owns" },
+    { "id": "kit-components", "from": "kit", "to": "components", "label": "owns" },
+    { "id": "kit-motion", "from": "kit", "to": "motion-charts", "label": "owns" },
+    { "id": "kit-registry-src", "from": "kit", "to": "registry-src", "label": "manifests" },
+    { "id": "registry-src-build", "from": "registry-src", "to": "registry-build", "label": "build" },
+    { "id": "kit-storybook", "from": "kit", "to": "storybook", "label": "stories" },
+    { "id": "kit-base", "from": "kit", "to": "base", "label": "may use", "variant": "dashed" },
+    { "id": "build-to-public", "from": "registry-build", "to": "public-r", "label": "copy on docs prebuild" },
+    { "id": "docs-imports-kit", "from": "docs-app", "to": "kit", "label": "workspace import", "variant": "emphasis" },
+    { "id": "docs-serves-r", "from": "docs-app", "to": "public-r", "label": "serves /r" },
+    { "id": "cli-reads-registry", "from": "cli", "to": "registry-build", "label": "local dist/r or /r URL" },
+    { "id": "cli-to-commands", "from": "cli", "to": "cli-init-add", "label": "runs" },
+    { "id": "cli-writes-ext", "from": "cli-init-add", "to": "ext-apps", "label": "copies source", "variant": "emphasis" },
+    { "id": "mono-imports-kit", "from": "mono-apps", "to": "kit", "label": "workspace import", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Two consume paths",
+      "items": [
+        "Monorepo apps: workspace import from @altr/apolyx — one shared source",
+        "Outside projects: npx apolyx add <name> — own the copied files"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "What Apolyx is",
+      "items": [
+        "Kit folder elements/ui-kit is the registry + React source",
+        "CLI is a separate Node package so React deps never bloat npm apolyx",
+        "Docs app demos the kit and hosts built registry JSON at /r for remote CLI"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Hard rules",
+      "items": [
+        "No Radix / Base UI — primitives live in the kit",
+        "Apolyx must not depend on Jord; apps compose both",
+        "@altr/apolyx stays private; outside users get source via CLI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Jord database schema"
+  },
+  "entities": [
+    {
+      "id": "jordBuckets",
+      "label": "jord_buckets",
+      "row": 0,
+      "col": 0,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "name", "type": "string", "key": ["pk"] },
+        { "name": "project_id", "type": "uuid", "key": ["uk"] },
+        { "name": "created_at", "type": "timestamp", "key": ["uk"] }
+      ]
+    },
+    {
+      "id": "records",
+      "label": "records",
+      "row": 0,
+      "col": 2,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] },
+        { "name": "bucket", "type": "string", "key": ["fk"], "references": { "table": "jord_buckets" } }
+      ]
+    },
+    {
+      "id": "jordJobs",
+      "label": "jord_jobs",
+      "row": 0,
+      "col": 4,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] },
+        { "name": "trigger_id", "type": "uuid", "key": ["uk"] }
+      ]
+    },
+    {
+      "id": "jordJobRuns",
+      "label": "jord_job_runs",
+      "row": 0,
+      "col": 6,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] },
+        { "name": "job_id", "type": "uuid", "key": ["fk"], "references": { "table": "jord_jobs" } }
+      ]
+    },
+    {
+      "id": "jordFunctions",
+      "label": "jord_functions",
+      "row": 0,
+      "col": 8,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    },
+    {
+      "id": "jordTriggers",
+      "label": "jord_triggers",
+      "row": 0,
+      "col": 10,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] },
+        { "name": "function_id", "type": "uuid", "key": ["fk"], "references": { "table": "jord_functions" } }
+      ]
+    },
+    {
+      "id": "jordProjects",
+      "label": "jord_projects",
+      "row": 0,
+      "col": 12,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    },
+    {
+      "id": "jordProjectKeys",
+      "label": "jord_project_keys",
+      "row": 0,
+      "col": 14,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] },
+        { "name": "project_id", "type": "uuid", "key": ["fk"], "references": { "table": "jord_projects" } }
+      ]
+    },
+    {
+      "id": "jordBlobs",
+      "label": "jord_blobs",
+      "row": 0,
+      "col": 16,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    },
+    {
+      "id": "jordEmbeddings",
+      "label": "jord_embeddings",
+      "row": 0,
+      "col": 18,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    },
+    {
+      "id": "jordPolicies",
+      "label": "jord_policies",
+      "row": 0,
+      "col": 20,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    },
+    {
+      "id": "jordColumnSettings",
+      "label": "jord_column_settings",
+      "row": 0,
+      "col": 22,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    },
+    {
+      "id": "jordTableRls",
+      "label": "jord_table_rls",
+      "row": 0,
+      "col": 24,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    },
+    {
+      "id": "userTable",
+      "label": "user_table",
+      "row": 0,
+      "col": 26,
+      "pos": { "x": 0, "y": 0 },
+      "width": 200,
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": ["pk"] }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "recordsTojordBuckets",
+      "from": "records",
+      "to": "jordBuckets",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordJobRunsTojordJobs",
+      "from": "jordJobRuns",
+      "to": "jordJobs",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordTriggersTojordFunctions",
+      "from": "jordTriggers",
+      "to": "jordFunctions",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordProjectKeysTojordProjects",
+      "from": "jordProjectKeys",
+      "to": "jordProjects",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "userTableTorecords",
+      "from": "userTable",
+      "to": "records",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordBlobsTojordBuckets",
+      "from": "jordBlobs",
+      "to": "jordBuckets",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordEmbeddingsTojordBuckets",
+      "from": "jordEmbeddings",
+      "to": "jordBuckets",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordPoliciesTojordBuckets",
+      "from": "jordPolicies",
+      "to": "jordBuckets",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordTriggersTojordBuckets",
+      "from": "jordTriggers",
+      "to": "jordBuckets",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordColumnSettingsTojordBuckets",
+      "from": "jordColumnSettings",
+      "to": "jordBuckets",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "jordTableRlsTojordBuckets",
+      "from": "jordTableRls",
+      "to": "jordBuckets",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    }
+  ]
+}

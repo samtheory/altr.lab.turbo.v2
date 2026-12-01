@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@alistigo/archify-render": "^0.2.9"
+  }
+}

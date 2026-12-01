@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Apolyx packaging — what to separate and ship",
+    "subtitle": "Package boundaries for monorepo vs public npm / hosted registry",
+    "output": ".archify/architecture-apolyx-packaging-20261201-135317/apolyx-packaging.html",
+    "quality_profile": "showcase",
+    "legend": { "mode": "all" },
+    "repository": {
+      "url": "https://github.com/samtheory/altr.lab.turbo.v2.git",
+      "provider": "github",
+      "revision": "3d620cbc574bca9b6698ed4d70bbb5621b5b1d4d"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "pkg-cli",
+      "type": "backend",
+      "label": "1 · apolyx CLI",
+      "sublabel": "elements/apolyx-cli · npm apolyx",
+      "emphasis": true,
+      "tag": "PUBLISH",
+      "sources": [
+        { "path": "elements/apolyx-cli/package.json", "line": 1, "end_line": 8, "label": "name + bin" },
+        { "path": "Docs/feature_list/ui-kit/00-intent.md", "line": 165, "end_line": 181, "label": "why separate CLI" }
+      ]
+    },
+    {
+      "id": "cli-contents",
+      "type": "backend",
+      "label": "CLI ships",
+      "sublabel": "init · add · registry client"
+    },
+    {
+      "id": "pkg-kit",
+      "type": "frontend",
+      "label": "2 · kit source",
+      "sublabel": "elements/ui-kit · @altr/apolyx",
+      "emphasis": true,
+      "tag": "PRIVATE",
+      "sources": [
+        { "path": "elements/ui-kit/package.json", "line": 1, "end_line": 10, "label": "private kit" },
+        { "path": "Docs/feature_list/ui-kit/00-intent.md", "line": 48, "end_line": 55, "label": "folder vs package name" }
+      ]
+    },
+    {
+      "id": "kit-core",
+      "type": "frontend",
+      "label": "Kit core",
+      "sublabel": "primitives · utils · tokens"
+    },
+    {
+      "id": "kit-catalog",
+      "type": "frontend",
+      "label": "Catalog",
+      "sublabel": "components · motion · charts"
+    },
+    {
+      "id": "kit-registry",
+      "type": "database",
+      "label": "Registry JSON",
+      "sublabel": "dist/r · build artifact",
+      "sources": [
+        { "path": "elements/ui-kit/scripts/build-registry.ts", "line": 6, "end_line": 10, "label": "registry → dist/r" }
+      ]
+    },
+    {
+      "id": "pkg-docs",
+      "type": "frontend",
+      "label": "3 · docs site",
+      "sublabel": "apps/apolyx · docs app",
+      "emphasis": true,
+      "tag": "DEPLOY",
+      "sources": [
+        { "path": "apps/apolyx/package.json", "line": 1, "end_line": 8, "label": "docs package" },
+        { "path": "apps/apolyx/scripts/copy-registry.mjs", "line": 6, "end_line": 15, "label": "hosts /r" }
+      ]
+    },
+    {
+      "id": "docs-mdx",
+      "type": "frontend",
+      "label": "Docs content",
+      "sublabel": "MDX · previews · themes"
+    },
+    {
+      "id": "storybook",
+      "type": "frontend",
+      "label": "Storybook",
+      "sublabel": "Dev-only · do not publish",
+      "tag": "INTERNAL"
+    },
+    {
+      "id": "optional-npm",
+      "type": "cloud",
+      "label": "Optional @apolyx/react",
+      "sublabel": "Future installable kit only",
+      "tag": "FUTURE",
+      "sources": [
+        { "path": "Docs/feature_list/ui-kit/00-intent.md", "line": 54, "end_line": 55, "label": "brand scope if published" }
+      ]
+    },
+    {
+      "id": "not-in-apolyx",
+      "type": "external",
+      "label": "Keep out of Apolyx",
+      "sublabel": "Jord · Studio · app screens",
+      "sources": [
+        { "path": "Docs/feature_list/00-elements-dependency-rules.md", "line": 36, "end_line": 41, "label": "elements independent" }
+      ]
+    },
+    {
+      "id": "consumer-ws",
+      "type": "frontend",
+      "label": "Monorepo app",
+      "sublabel": "workspace:@altr/apolyx"
+    },
+    {
+      "id": "consumer-ext",
+      "type": "external",
+      "label": "External app",
+      "sublabel": "uses CLI · owns copies"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Publish / deploy these three",
+      "wraps": ["pkg-cli", "cli-contents", "pkg-docs", "docs-mdx", "kit-registry"]
+    },
+    {
+      "kind": "region",
+      "label": "Stay private in monorepo",
+      "wraps": ["pkg-kit", "kit-core", "kit-catalog", "storybook"]
+    }
+  ],
+  "connections": [
+    { "id": "cli-owns", "from": "pkg-cli", "to": "cli-contents", "label": "bundles" },
+    { "id": "kit-owns-core", "from": "pkg-kit", "to": "kit-core", "label": "exports" },
+    { "id": "kit-owns-catalog", "from": "pkg-kit", "to": "kit-catalog", "label": "exports" },
+    { "id": "kit-builds-registry", "from": "pkg-kit", "to": "kit-registry", "label": "build script" },
+    { "id": "kit-storybook", "from": "pkg-kit", "to": "storybook", "label": "dev workshop", "variant": "dashed" },
+    { "id": "docs-owns", "from": "pkg-docs", "to": "docs-mdx", "label": "serves" },
+    { "id": "docs-hosts-r", "from": "pkg-docs", "to": "kit-registry", "label": "copies to public/r" },
+    { "id": "cli-reads-r", "from": "pkg-cli", "to": "kit-registry", "label": "reads registry", "variant": "emphasis" },
+    { "id": "ws-uses-kit", "from": "consumer-ws", "to": "pkg-kit", "label": "workspace import", "variant": "emphasis" },
+    { "id": "ext-uses-cli", "from": "consumer-ext", "to": "pkg-cli", "label": "npx apolyx add", "variant": "emphasis" },
+    { "id": "cli-writes-ext", "from": "pkg-cli", "to": "consumer-ext", "label": "copies files" },
+    { "id": "docs-imports-kit", "from": "pkg-docs", "to": "pkg-kit", "label": "imports for demos" },
+    { "id": "optional-from-kit", "from": "pkg-kit", "to": "optional-npm", "label": "later publish", "variant": "dashed" },
+    { "id": "forbid", "from": "pkg-kit", "to": "not-in-apolyx", "label": "exclude", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ship as three surfaces",
+      "items": [
+        "1) npm CLI package apolyx (Node binary only)",
+        "2) Private kit @altr/apolyx — source of truth, copied via registry",
+        "3) Docs site that demos kit and hosts /r/*.json for remote CLI"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Inside the kit package",
+      "items": [
+        "Keep primitives, utils, tokens, theme CSS as the shared core",
+        "Keep components/motion/charts/blocks as installable catalog slices",
+        "Registry JSON is a build artifact, not a fourth npm package"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Separation rules",
+      "items": [
+        "Never publish CLI and React kit as one package",
+        "Never put Jord/Studio/app screens into Apolyx",
+        "If you later publish an installable kit, use @apolyx/* — not @altr"
+      ]
+    }
+  ]
+}

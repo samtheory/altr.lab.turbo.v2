@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5c451a27-5a58-4e8c-b228-d9197a78a83c",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-packaging-20261201-135317\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-packaging-20261201-135317\\apolyx-packaging.html",
+  "specification": {
+    "sha256": "fb43eba3447aef16180c21d63afa7b9dab29f28200d69740f3cf2bd4c380ef6c",
+    "bytes": 6842
+  },
+  "artifact": {
+    "sha256": "4237ce589f5f709b52c71562896652e55187586777f479ec38859d0eb7a51264",
+    "bytes": 977555
+  }
+}

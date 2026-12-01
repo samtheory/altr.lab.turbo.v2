@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9df5ac0a-936d-433c-aa6c-26244bdd1bc9",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-apolyx-ecosystem-20261201-135317\\apolyx-ecosystem.html",
+  "specification": {
+    "sha256": "7d05332f3a5b073b2a3c7f833c86c80c48e9eae23656425cc03d5494d5dbe9c3",
+    "bytes": 7385
+  },
+  "artifact": {
+    "sha256": "db2e82a68fa0c74ba4edfaaef31f7815446b84be99af428ad3e0a55153f58ce2",
+    "bytes": 979065
+  }
+}

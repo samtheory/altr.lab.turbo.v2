@@ -17,6 +17,15 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 export const metadata: Metadata = {
   title: "Jord Studio",
   description: "Local control plane for Jord — libSQL table editor via jord-server.",
+  icons: {
+    icon: [
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/jord-logo.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/jord-apple-icon.png",
+  },
 };
 
 export default async function RootLayout({
@@ -33,7 +42,7 @@ export default async function RootLayout({
         <ApolyxThemeScript />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
-        <ApolyxProvider defaultTheme="default" defaultMode="system">
+        <ApolyxProvider defaultTheme="default" defaultMode="dark">
           <div className="min-h-screen bg-background text-foreground">
             {isLogin ? (
               <main id="main">{children}</main>

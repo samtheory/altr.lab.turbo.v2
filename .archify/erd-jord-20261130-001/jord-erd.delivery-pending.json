@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "521a09f5-c242-4583-9dba-fe05e1b40b87",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.archify\\erd-jord-20261130-001\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.archify\\erd-jord-20261130-001\\jord-erd.html"
+}

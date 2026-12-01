@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\sam\\altr.lab.turbo.v2\\.archify\\erd-jord-20261130-001\\candidate.json",
+    "sha256": "f5b528d80bd15af2cbfcc09fc245ca85822ed7511bf0cc5d8014a655bd314c7f",
+    "bytes": 19631
+  },
+  "artifact": {
+    "path": "D:\\sam\\altr.lab.turbo.v2\\.archify\\erd-jord-20261130-001\\jord-erd.html"
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/ must have required property 'schema_version'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "schema_version"
+      },
+      "supportedFixes": [
+        "add required property \"schema_version\""
+      ]
+    },
+    {
+      "code": "schema/additionalProperties",
+      "severity": "error",
+      "message": "/meta must NOT have additional properties",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/meta"
+      },
+      "evidence": {
+        "keyword": "additionalProperties",
+        "additionalProperty": "schema_version"
+      },
+      "supportedFixes": [
+        "remove unsupported property \"schema_version\""
+      ]
+    },
+    {
+      "code": "schema/enum",
+      "severity": "error",
+      "message": "/entities/1/attributes/1/key (id/label: \"jord_jobs\") must be equal to one of the allowed values",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/1/key",
+        "identity": "jord_jobs"
+      },
+      "evidence": {
+        "keyword": "enum",
+        "allowedValues": [
+          "pk",
+          "fk",
+          "uk"
+        ]
+      },
+      "supportedFixes": [
+        "choose one of the allowed values"
+      ]
+    },
+    {
+      "code": "schema/minItems",
+      "severity": "error",
+      "message": "/entities/1/attributes/1/key (id/label: \"jord_jobs\") must NOT have fewer than 1 items",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/1/key",
+        "identity": "jord_jobs"
+      },
+      "evidence": {
+        "keyword": "minItems",
+        "limit": 1
+      },
+      "supportedFixes": [
+        "provide at least 1 item(s)"
+      ]
+    },
+    {
+      "code": "schema/anyOf",
+      "severity": "error",
+      "message": "/entities/1/attributes/1/key (id/label: \"jord_jobs\") must match a schema in anyOf",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/1/key",
+        "identity": "jord_jobs"
+      },
+      "evidence": {
+        "keyword": "anyOf"
+      }
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/2/attributes/2 (id/label: \"jord_job_runs\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/2/attributes/2",
+        "identity": "jord_job_runs"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      }
+    },
+    {
+      "code": "schema/pattern",
+      "severity": "error",
+      "message": "/relationships/0/from (id/label: \"jordJobRunsTojordJobs\") must match pattern \"^[a-zA-Z][a-zA-Z0-9_-]*$\"",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/relationships/0/from",
+        "identity": "jordJobRunsTojordJobs"
+      },
+      "evidence": {
+        "keyword": "pattern",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+      },
+      "supportedFixes": [
+        "match the required pattern \"^[a-zA-Z][a-zA-Z0-9_-]*$\""
+      ]
+    },
+    {
+      "code": "schema/enum",
+      "severity": "error",
+      "message": "/entities/1/attributes/2/key (id/label: \"jord_jobs\") must be equal to one of the allowed values",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/2/key",
+        "identity": "jord_jobs"
+      },
+      "evidence": {
+        "keyword": "enum",
+        "allowedValues": [
+          "pk",
+          "fk",
+          "uk"
+        ]
+      },
+      "supportedFixes": [
+        "choose one of the allowed values"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 415,
+    "shown": 8,
+    "truncated": true,
+    "omittedByCode": {
+      "schema/required": 31,
+      "schema/enum": 110,
+      "schema/minItems": 111,
+      "schema/anyOf": 111,
+      "schema/if": 29,
+      "schema/pattern": 15
+    }
+  },
+  "evidence": {
+    "receipt": "D:\\sam\\altr.lab.turbo.v2\\.archify\\erd-jord-20261130-001\\jord-erd.finalize.json",
+    "summaryReceipt": "D:\\sam\\altr.lab.turbo.v2\\.archify\\erd-jord-20261130-001\\jord-erd.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-29T08:51:23.557Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 272,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "D:\\sam\\altr.lab.turbo.v2\\.archify\\erd-jord-20261130-001\\candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}
