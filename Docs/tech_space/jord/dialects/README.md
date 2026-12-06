@@ -2,7 +2,7 @@
 title: "Jord — dialects"
 description: "file libSQL, hosted libsql://, and Postgres: scheme dispatch, WAL, timestamps, health"
 created: 2026-10-24
-updated: 2026-10-29
+updated: 2026-12-06
 tags:
   - tech-space
   - jord
@@ -13,11 +13,11 @@ tags:
 
 # Jord — dialects
 
-> Who: anyone changing `DATABASE_URL` or adapters. Port contract: [[../../../feature_list/Jord/done/jord-F0002-dialects]]. Overview: [[../overview/README]].
+> Who: anyone changing `DATABASE_URL` or adapters. Port contract: [[../../../feature_list/Jord/done/jord-F0002-dialects]]. Overview: [[../overview/README]]. Product default: [[../studio/ADR-postgres-only]].
 
 ## Why
 
-Callers depend on `JordDriverPort`, not on `@libsql/client` or `pg`. The same server boots against a laptop file, Turso, or Postgres.
+Callers depend on `JordDriverPort`, not on `@libsql/client` or `pg`. Adapters still boot against a laptop file, Turso, or Postgres, but **new Studio projects and the recommended primary are Postgres-only**.
 
 ## What
 

@@ -60,13 +60,14 @@ Do **not** put new sprint cards under phase-01 / closed 02.x. Phase-03+ uses [[.
 
 ## Hard constraints (engine — still true)
 
-1. Default store is **`file:`**; **`postgres://` / `postgresql://`** → `PostgresAdapter` (S0010); **`libsql://`** → same `LibSqlAdapter` + token env (S0019).
-2. **One writer queue** in `@altr/jord-server` for hot writes (both dialects).
-3. OCC on `records.version` → HTTP **409**.
-4. WAL pragmas + truncate checkpoints on **file libSQL only** (skip hosted `libsql://` and Postgres).
-5. Timestamps = ms integers; Postgres uses **`bigint`**.
-6. No Redis / Mongo. Vector search uses libSQL engine distance or `pgvector` when present; cosine is the fallback (S0020). `sqlite-vec` is not loaded.
-7. `@altr/base` is a **leaf** — [[../../../feature_list/00-elements-dependency-rules]].
+1. **Product default (2026-12-06):** server primary and **new** Studio projects are **Postgres** (`postgres://` / `postgresql://` → `PostgresAdapter`). Compose recipe: `cloud/jord/docker-compose.yml`. ADR: [[../../../tech_space/jord/studio/ADR-postgres-only]].
+2. **Legacy:** `file:` / `libsql://` still open via `LibSqlAdapter` for existing installs and registered rows — do **not** extend new product features for libSQL create. HTTP create/test reject non-postgres engines.
+3. **One writer queue** in `@altr/jord-server` for hot writes (both dialects while legacy remains).
+4. OCC on `records.version` → HTTP **409**.
+5. WAL pragmas + truncate checkpoints on **file libSQL only** (skip hosted `libsql://` and Postgres).
+6. Timestamps = ms integers; Postgres uses **`bigint`**.
+7. No Redis / Mongo. Vector search uses libSQL engine distance or `pgvector` when present; cosine is the fallback (S0020). `sqlite-vec` is not loaded.
+8. `@altr/base` is a **leaf** — [[../../../feature_list/00-elements-dependency-rules]].
 
 ## Closed — phase-01
 

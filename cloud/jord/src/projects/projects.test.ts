@@ -7,7 +7,6 @@ import {
   createAesGcmSecretPort,
   createJordClient,
   fsPathToFileUrl,
-  type JordProjectEngine,
 } from "@altr/jord";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -86,34 +85,11 @@ async function boot(options?: {
   return { app, jord, secrets, dir };
 }
 
-const ENGINES: JordProjectEngine[] = [
-  "libsql-file",
-  "libsql-turso",
-  "postgres",
-];
-
-function createBody(engine: JordProjectEngine, slug: string) {
-  if (engine === "libsql-file") {
-    return {
-      slug,
-      engine,
-      target: "./data/project.db",
-      notes: "file project",
-    };
-  }
-  if (engine === "libsql-turso") {
-    return {
-      slug,
-      engine,
-      target: "libsql://example.turso.io",
-      password: "turso-token",
-      notes: "turso project",
-    };
-  }
+function createBody(slug: string, db = "app") {
   return {
     slug,
-    engine,
-    target: "postgres://localhost:5432/app",
+    engine: "postgres" as const,
+    target: `postgres://localhost:5432/${db}`,
     db_user: "jord",
     password: "s3cret-password",
     tls_mode: "require" as const,
@@ -122,25 +98,24 @@ function createBody(engine: JordProjectEngine, slug: string) {
 }
 
 describe("S0043 project registry API", () => {
-  it("creates a project for each engine; secret appears once; list has no secrets", async () => {
+  it("creates a postgres project; secret appears once; list has no secrets", async () => {
     const ctx = await boot();
     const createdSecrets: string[] = [];
 
-    for (const engine of ENGINES) {
-      const slug = `proj-${engine.replace(/[^a-z0-9]+/g, "-")}`;
+    for (const slug of ["proj-a", "proj-b"] as const) {
       const res = await ctx.app.request("/admin/projects", {
         method: "POST",
         headers: adminHeaders(),
-        body: JSON.stringify(createBody(engine, slug)),
+        body: JSON.stringify(createBody(slug, slug)),
       });
-      expect(res.status, engine).toBe(201);
+      expect(res.status, slug).toBe(201);
       const body = (await res.json()) as {
         project: { id: string; engine: string; slug: string };
         secret_key: string;
         publishable_key: string;
         barrier_key: string;
       };
-      expect(body.project.engine).toBe(engine);
+      expect(body.project.engine).toBe("postgres");
       expect(body.secret_key.startsWith("jord_sec_")).toBe(true);
       expect(body.publishable_key.startsWith("jord_pub_")).toBe(true);
       expect(body.barrier_key.startsWith("jord_bar_")).toBe(true);
@@ -160,10 +135,31 @@ describe("S0043 project registry API", () => {
     });
     expect(list.status).toBe(200);
     const listJson = (await list.json()) as { projects: unknown[] };
-    expect(listJson.projects).toHaveLength(3);
+    expect(listJson.projects).toHaveLength(2);
     assertNoCredentialFields(listJson);
     for (const secret of createdSecrets) {
       expect(JSON.stringify(listJson)).not.toContain(secret);
+    }
+  });
+
+  it("rejects libSQL engines on create (Postgres-only product)", async () => {
+    const ctx = await boot();
+    for (const engine of ["libsql-file", "libsql-turso"] as const) {
+      const res = await ctx.app.request("/admin/projects", {
+        method: "POST",
+        headers: adminHeaders(),
+        body: JSON.stringify({
+          slug: `legacy-${engine}`,
+          engine,
+          target:
+            engine === "libsql-file"
+              ? "./data/x.db"
+              : "libsql://example.turso.io",
+          password: engine === "libsql-turso" ? "tok" : undefined,
+        }),
+      });
+      expect(res.status, engine).toBe(400);
+      expect(await res.json()).toMatchObject({ error: "invalid_engine" });
     }
   });
 
@@ -175,7 +171,7 @@ describe("S0043 project registry API", () => {
     const res = await ctx.app.request("/admin/projects", {
       method: "POST",
       headers: adminHeaders(),
-      body: JSON.stringify(createBody("postgres", "no-row")),
+      body: JSON.stringify(createBody("no-row")),
     });
     expect(res.status).toBe(400);
     expect(await res.json()).toMatchObject({
@@ -191,7 +187,7 @@ describe("S0043 project registry API", () => {
     const created = await ctx.app.request("/admin/projects", {
       method: "POST",
       headers: adminHeaders(),
-      body: JSON.stringify(createBody("libsql-file", "to-archive")),
+      body: JSON.stringify(createBody("to-archive")),
     });
     expect(created.status).toBe(201);
     const { project } = (await created.json()) as {
@@ -236,7 +232,7 @@ describe("S0043 project registry API", () => {
     const created = await ctx.app.request("/admin/projects", {
       method: "POST",
       headers: adminHeaders(),
-      body: JSON.stringify(createBody("libsql-file", "scoped-one")),
+      body: JSON.stringify(createBody("scoped-one")),
     });
     expect(created.status).toBe(201);
 
@@ -309,43 +305,18 @@ describe("S0043 project registry API", () => {
     expect(denied.status).toBe(403);
   });
 
-  it("real libsql-file connect test opens a temp database", async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), "jord-projects-live-"));
-    temps.push(dir);
-    const target = path.join(dir, "target.db");
-    const jord = await createJordClient({
-      url: fsPathToFileUrl(path.join(dir, "control.db")),
-    });
-    const app = createJordApp({
-      jord,
-      enqueueWrite: createWriteQueue(),
-      auth: AUTH,
-      secrets: createAesGcmSecretPort({ masterKey: randomBytes(32) }),
-      // Use real default connect + baseline for file engine.
-    });
-
-    const testRes = await app.request("/admin/projects/test", {
+  it("libsql-file connect-test API is rejected (Postgres-only product)", async () => {
+    const ctx = await boot();
+    const testRes = await ctx.app.request("/admin/projects/test", {
       method: "POST",
       headers: adminHeaders(),
       body: JSON.stringify({
         engine: "libsql-file",
-        target,
+        target: "./data/legacy.db",
       }),
     });
-    expect(testRes.status).toBe(200);
-
-    const createRes = await app.request("/admin/projects", {
-      method: "POST",
-      headers: adminHeaders(),
-      body: JSON.stringify({
-        slug: "live-file",
-        engine: "libsql-file",
-        target,
-      }),
-    });
-    expect(createRes.status).toBe(201);
-    const body = await createRes.json();
-    assertNoCredentialFields({ project: (body as { project: unknown }).project });
+    expect(testRes.status).toBe(400);
+    expect(await testRes.json()).toMatchObject({ error: "invalid_engine" });
   });
 });
 
@@ -355,7 +326,7 @@ describe("S0062 ERD layout API", () => {
     const created = await ctx.app.request("/admin/projects", {
       method: "POST",
       headers: adminHeaders(),
-      body: JSON.stringify(createBody("libsql-file", "layout-proj")),
+      body: JSON.stringify(createBody("layout-proj")),
     });
     expect(created.status).toBe(201);
     const { project } = (await created.json()) as {

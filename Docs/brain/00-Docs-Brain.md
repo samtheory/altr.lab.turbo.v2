@@ -2,7 +2,7 @@
 title: "Docs Brain — living map"
 description: "Cross-cutting graph of the altr.lab vault, product loop, and doc types for humans and agents"
 created: 2026-09-19
-updated: 2026-11-02
+updated: 2026-12-06
 tags:
   - brain
   - index
@@ -133,7 +133,7 @@ Deep dives: [[../Altr.lab/stack]] · [[../idea/README]] · [[../report/STATUS]]
 
 **Studio v2 intent** added 2026-10-28 (features only, no plan cards): `jord-F0021`…`jord-F0030` — projects/provisioning + dashboard, three-pane shell (schema picker, ordered table sidebar, workspace tabs), column model v2, DataGrid tables workspace (primitive [[../feature_list/ui-kit/apolyx-F0008-datagrid|apolyx-F0008]]), live client data, ERD canvas, SQL editor v2, per-bucket storage providers, auth console. Table: [[../feature_list/Jord/INDEX]].
 
-Primary DB: **Jord** — libSQL / Turso / Postgres + Studio control plane through phase-01. Intent [[../feature_list/Jord/README]] ([[../feature_list/Jord/done/README\|done]] / [[../feature_list/Jord/todo/README\|todo]]) · Phase-02 shipped [[../feature_list/Jord/done/README]] · Plans [[../plan/Jord/README]]. PocketBase stays optional.
+Primary DB: **Jord** — **Postgres** product default (compose / VPS / Supabase URL as project target); libSQL adapters legacy only ([[../tech_space/jord/studio/ADR-postgres-only]]). Studio control plane on server primary. Intent [[../feature_list/Jord/README]] ([[../feature_list/Jord/done/README\|done]] / [[../feature_list/Jord/todo/README\|todo]]) · Plans [[../plan/Jord/README]]. PocketBase stays optional.
 
 ---
 

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Jord Postgres-only BaaS",
+    "locale": "en",
+    "output": ".archify/architecture-jord-postgres-20261206-180141/jord-postgres.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/samtheory/altr.lab.turbo.v2.git",
+      "revision": "fabc9f5c91516d92ac705aa7ebd148008d2922cf",
+      "provider": "github"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "apps",
+      "type": "external",
+      "label": "Product apps",
+      "sublabel": "REST / realtime clients",
+      "explanation": "Any monorepo or external app that uses Jord as its backend via publishable or secret API keys."
+    },
+    {
+      "id": "studio",
+      "type": "frontend",
+      "label": "jord-studio",
+      "sublabel": "Next BFF · Apolyx",
+      "explanation": "Operator UI for projects list, create wizard, and project-scoped Studio screens. Never opens a database handle in the browser.",
+      "sources": [
+        { "path": "apps/jord-studio/src/components/projects-list-panel.tsx", "line": 29, "end_line": 40 },
+        { "path": "apps/jord-studio/src/components/project-form.tsx", "line": 68, "end_line": 90 }
+      ]
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "jord-server",
+      "sublabel": "Hono · write queue",
+      "tag": "@altr/jord-server",
+      "explanation": "HTTP control plane and data-plane fan-out. Primary driver holds registry; ProjectDataPlane opens each project target per X-Jord-Project.",
+      "sources": [
+        { "path": "cloud/jord/src/app.ts", "line": 555, "end_line": 580 },
+        { "path": "cloud/jord/src/projects/plane.ts", "line": 108, "end_line": 175 }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "Project registry",
+      "sublabel": "create · test · keys",
+      "explanation": "Admin routes register Postgres targets, test connect, baseline migrations, and issue hashed API keys. Secrets sealed with JORD_MASTER_KEY.",
+      "sources": [
+        { "path": "cloud/jord/src/projects/routes.ts", "line": 55, "end_line": 120 },
+        { "path": "cloud/jord/src/projects/registry.ts", "line": 352, "end_line": 400 }
+      ]
+    },
+    {
+      "id": "primary",
+      "type": "database",
+      "label": "Primary Postgres",
+      "sublabel": "DATABASE_URL control plane",
+      "tag": "jord_projects",
+      "explanation": "Server primary holds jord_projects, keys, operator auth, and platform tables. Not the app product database.",
+      "sources": [
+        { "path": "Docs/tech_space/jord/studio/ADR-control-plane-store.md", "line": 58, "end_line": 62 },
+        { "path": "cloud/jord/docker-compose.yml", "line": 37, "end_line": 41 }
+      ]
+    },
+    {
+      "id": "blobs",
+      "type": "cloud",
+      "label": "Blob store",
+      "sublabel": "disk or S3",
+      "sources": [
+        { "path": "cloud/jord/docker-compose.yml", "line": 44, "end_line": 49 }
+      ]
+    },
+    {
+      "id": "pg_local",
+      "type": "database",
+      "label": "Project Postgres",
+      "sublabel": "Docker / self-hosted",
+      "explanation": "Registered project data plane opened when Studio or APIs send X-Jord-Project for that slug."
+    },
+    {
+      "id": "pg_supa",
+      "type": "database",
+      "label": "Supabase Postgres",
+      "sublabel": "postgres:// URL",
+      "explanation": "Same postgres engine; connection string points at hosted Supabase. Not a separate dialect."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Jord BaaS (VPS / compose)",
+      "wraps": ["studio", "server", "registry", "primary", "blobs"]
+    },
+    {
+      "kind": "region",
+      "label": "Project data planes",
+      "wraps": ["pg_local", "pg_supa"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "apps-api",
+      "from": "apps",
+      "to": "server",
+      "label": "API keys",
+      "variant": "emphasis"
+    },
+    {
+      "id": "studio-bff",
+      "from": "studio",
+      "to": "server",
+      "label": "admin session BFF",
+      "variant": "security"
+    },
+    {
+      "id": "server-registry",
+      "from": "server",
+      "to": "registry",
+      "label": "/admin/projects"
+    },
+    {
+      "id": "registry-primary",
+      "from": "registry",
+      "to": "primary",
+      "label": "SQL control plane"
+    },
+    {
+      "id": "server-primary",
+      "from": "server",
+      "to": "primary",
+      "label": "auth · platform"
+    },
+    {
+      "id": "server-blobs",
+      "from": "server",
+      "to": "blobs",
+      "label": "objects",
+      "variant": "dashed"
+    },
+    {
+      "id": "plane-local",
+      "from": "server",
+      "to": "pg_local",
+      "label": "X-Jord-Project",
+      "variant": "emphasis"
+    },
+    {
+      "id": "plane-supa",
+      "from": "server",
+      "to": "pg_supa",
+      "label": "postgres URL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "registry-test",
+      "from": "registry",
+      "to": "pg_local",
+      "label": "test connect",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Postgres-only product",
+      "items": [
+        "Primary DATABASE_URL is Postgres (compose or VPS)",
+        "New projects register postgres targets only",
+        "Supabase = hosted Postgres URL, not a third dialect"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Control vs data plane",
+      "items": [
+        "jord_projects lives on the server primary",
+        "Each app DB is a registered target opened per request",
+        "libSQL file/Turso kept as legacy adapters only"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Secrets",
+      "items": [
+        "JORD_MASTER_KEY seals DB passwords",
+        "Browser never receives connection secrets",
+        "API keys hashed; secret key shown once at create"
+      ]
+    }
+  ]
+}

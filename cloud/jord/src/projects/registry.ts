@@ -29,7 +29,13 @@ import {
 } from "./keys.js";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const ENGINES = new Set<JordProjectEngine>([
+/** Engines accepted by HTTP create / connect-test (Postgres-only product). */
+const NEW_PROJECT_ENGINES = new Set<JordProjectEngine>(["postgres"]);
+/**
+ * Engines `createProject` may persist (includes legacy libSQL for tests /
+ * already-registered rows). HTTP routes call `parseEngine` first.
+ */
+const ALL_PROJECT_ENGINES = new Set<JordProjectEngine>([
   "libsql-file",
   "libsql-turso",
   "postgres",
@@ -122,7 +128,7 @@ export function validateSlug(slug: string): string | null {
 
 export function parseEngine(raw: unknown): JordProjectEngine | null {
   if (typeof raw !== "string") return null;
-  return ENGINES.has(raw as JordProjectEngine)
+  return NEW_PROJECT_ENGINES.has(raw as JordProjectEngine)
     ? (raw as JordProjectEngine)
     : null;
 }
@@ -367,7 +373,7 @@ export async function createProject(
   }
   const slugError = validateSlug(body.slug);
   if (slugError) return { ok: false, status: 400, error: slugError };
-  if (!ENGINES.has(body.engine)) {
+  if (!ALL_PROJECT_ENGINES.has(body.engine)) {
     return { ok: false, status: 400, error: "invalid_engine" };
   }
   const target = body.target?.trim() ?? "";

@@ -1,6 +1,7 @@
--- Compose smoke init (S0041). Runs once on empty PGDATA.
+-- Compose smoke init (S0041 + Postgres-only multi-project). Runs once on empty PGDATA.
 -- Owner = POSTGRES_USER (jord_owner). Runtime = jord_app (DATABASE_URL).
 -- Password must match docker-compose.yml; change before any real deploy.
+-- Project DBs: see 02-project-dbs.sh (CREATE DATABASE cannot share a tx with other statements).
 
 DO $$ BEGIN
   CREATE ROLE jord_app LOGIN PASSWORD 'jord_app_dev' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;

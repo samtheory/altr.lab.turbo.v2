@@ -20,8 +20,8 @@ import {
 
 import { ProjectKeyReveal, type RevealedKeys } from "@/components/project-key-reveal";
 import {
+  type CreateProjectEngine,
   type CreateProjectPayload,
-  type ProjectEngine,
   type ProjectPublic,
   type ProjectTlsMode,
   slugifyName,
@@ -42,9 +42,7 @@ type ConnectState =
   | { status: "ok"; latencyMs: number }
   | { status: "fail"; error: string; latencyMs: number };
 
-const ENGINES: { value: ProjectEngine; label: string }[] = [
-  { value: "libsql-file", label: "libSQL file" },
-  { value: "libsql-turso", label: "libSQL Turso" },
+const ENGINES: { value: CreateProjectEngine; label: string }[] = [
   { value: "postgres", label: "Postgres" },
 ];
 
@@ -54,15 +52,8 @@ const TLS_MODES: { value: ProjectTlsMode; label: string }[] = [
   { value: "verify-full", label: "Verify full" },
 ];
 
-function targetPlaceholder(engine: ProjectEngine): string {
-  switch (engine) {
-    case "libsql-file":
-      return "file:./data/my-project.db or absolute path";
-    case "libsql-turso":
-      return "libsql://your-db.turso.io";
-    case "postgres":
-      return "postgres://host:5432/dbname";
-  }
+function targetPlaceholder(_engine: CreateProjectEngine): string {
+  return "postgres://host:5432/dbname (Docker, VPS, or Supabase)";
 }
 
 export function ProjectForm({ mode, role, project }: Props) {
@@ -70,9 +61,7 @@ export function ProjectForm({ mode, role, project }: Props) {
   const [name, setName] = useState(project?.slug ?? "");
   const [slug, setSlug] = useState(project?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
-  const [engine, setEngine] = useState<ProjectEngine>(
-    project?.engine ?? "libsql-file",
-  );
+  const [engine, setEngine] = useState<CreateProjectEngine>("postgres");
   const [target, setTarget] = useState(project?.target ?? "");
   const [tlsMode, setTlsMode] = useState<ProjectTlsMode>(
     project?.tls_mode ?? "require",
@@ -126,7 +115,7 @@ export function ProjectForm({ mode, role, project }: Props) {
     );
   }
 
-  const isPostgres = engine === "postgres";
+  const isPostgres = true;
   const isCreate = mode === "create";
   const connectBlocksSubmit =
     isCreate && connect.status !== "ok";
@@ -138,15 +127,12 @@ export function ProjectForm({ mode, role, project }: Props) {
       const slugErr = validateSlugClient(slug);
       if (slugErr) next.slug = slugErr;
       if (!target.trim()) next.target = "Target is required";
-      if (engine === "libsql-turso" && !target.trim().startsWith("libsql://")) {
-        next.target = "Turso target must start with libsql://";
-      }
       if (
-        engine === "postgres" &&
         !target.trim().startsWith("postgres://") &&
         !target.trim().startsWith("postgresql://")
       ) {
-        next.target = "Postgres target must be a postgres:// URL";
+        next.target =
+          "Postgres target must be a postgres:// or postgresql:// URL (incl. Supabase)";
       }
     }
     setFieldErrors(next);
@@ -365,12 +351,12 @@ export function ProjectForm({ mode, role, project }: Props) {
             <Select
               value={engine}
               onValueChange={(v) => {
-                setEngine(v as ProjectEngine);
+                setEngine(v as CreateProjectEngine);
                 setConnect({ status: "idle" });
               }}
             >
               <SelectTrigger aria-label="Engine">
-                <SelectValue placeholder="Pick engine" />
+                <SelectValue placeholder="Postgres" />
               </SelectTrigger>
               <SelectContent>
                 {ENGINES.map((opt) => (
@@ -386,11 +372,7 @@ export function ProjectForm({ mode, role, project }: Props) {
             label="Target"
             error={fieldErrors.target}
             required
-            description={
-              engine === "libsql-turso"
-                ? "Hosted libSQL URL. Auth token goes in the password field."
-                : undefined
-            }
+            description="Local Docker Postgres, self-hosted, or a Supabase connection string."
           >
             <FieldInput
               name="target"
@@ -443,11 +425,8 @@ export function ProjectForm({ mode, role, project }: Props) {
           ) : null}
 
           <Field
-            label={
-              engine === "libsql-turso" ? "Auth token" : "DB password"
-            }
+            label="DB password"
             description="Write-only. Never returned by list or detail."
-            optional={engine === "libsql-file"}
           >
             <PasswordInput
               name="password"

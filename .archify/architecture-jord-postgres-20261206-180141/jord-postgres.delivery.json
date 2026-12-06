@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ef17f5bc-db28-4f75-9abf-df09311353cd",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-jord-postgres-20261206-180141\\candidate.json",
+  "output": "D:\\sam\\altr.lab.turbo.v2\\.archify\\architecture-jord-postgres-20261206-180141\\jord-postgres.html",
+  "specification": {
+    "sha256": "c47d32f3839b906a52e09bc6321739de3261a611522f36ceaa4c5e08d550acf3",
+    "bytes": 6094
+  },
+  "artifact": {
+    "sha256": "4d246bdb5e7dda04ea41f67c8cf0ca370cc3610643743bb8bc5053345b2f3a7e",
+    "bytes": 962463
+  }
+}

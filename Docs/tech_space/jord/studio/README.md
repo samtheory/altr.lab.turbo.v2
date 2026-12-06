@@ -2,7 +2,7 @@
 title: "Jord Studio"
 description: "Next.js control plane: BFF, session cookie, Apolyx-only UI; S0042–S0071 projects + shell + DataGrid tables + policies/APIs + relations + ERD + Monaco SQL + storage buckets + auth console (users, providers, URLs, JWT, limits)"
 created: 2026-10-24
-updated: 2026-11-25
+updated: 2026-12-06
 tags:
   - tech-space
   - jord
@@ -97,7 +97,35 @@ Sign in as admin, open **SQL console**, run `SELECT 1`, then flip read-only off 
 
 ## Control-plane store (S0042) + registry API (S0043) + Studio wizard (S0044) + scoping (S0045)
 
-ADR: [[ADR-control-plane-store]]. **Decision:** project metadata lives in `jord_projects` / `jord_project_keys` on the **server primary** `DATABASE_URL` (never inside a registered project target). Secrets at rest use **AES-256-GCM** + `JORD_MASTER_KEY` (`putSecret` / `getSecret` / `rotate` on `@altr/jord`). Create flow is **register + test** only (no hosted provisioning).
+ADR: [[ADR-control-plane-store]] · product default [[ADR-postgres-only]]. **Decision:** project metadata lives in `jord_projects` / `jord_project_keys` on the **server primary** `DATABASE_URL` (never inside a registered project target). Secrets at rest use **AES-256-GCM** + `JORD_MASTER_KEY` (`putSecret` / `getSecret` / `rotate` on `@altr/jord`). Create flow is **register + test** only (no hosted provisioning). **New projects are Postgres-only** (including Supabase URLs); libSQL engines are legacy for existing rows.
+
+### Postgres-only operator path
+
+```bash
+# From repo root — start primary Postgres + jord-server
+# Fresh DBs (project_alpha / project_beta): add -v once if an old volume skipped init
+docker compose -f cloud/jord/docker-compose.yml up --build -d
+curl -sf http://127.0.0.1:8787/health/ready
+
+# API smoke (two projects + libSQL reject):
+pwsh cloud/jord/scripts/smoke-postgres-projects.ps1
+
+# Studio (separate terminal) — point at the compose server
+# JORD_SERVER_URL=http://127.0.0.1:8787
+pnpm --filter @altr/jord-studio dev
+```
+
+Compose provides `JORD_MASTER_KEY`, `JORD_LEGACY_SECRET_ROLE=admin` (compose smoke), host Postgres on `localhost:54329`, and empty DBs `project_alpha` / `project_beta` (via `docker/02-project-dbs.sh` on empty PGDATA). Connect-test runs **inside** `jord-server`, so New project targets use the compose hostname:
+
+| Field | Example (compose server) |
+|-------|---------|
+| Engine | Postgres (only choice) |
+| Target | `postgres://postgres:5432/project_alpha` |
+| DB user | `jord_owner` |
+| Password | `jord_owner_dev` |
+| TLS | `disable` for local compose |
+
+Host tools (psql, Studio on a host-run server) use `localhost:54329` instead of `postgres:5432`. Create a second project against `project_beta` (or any Supabase `postgres://` URL) to prove two data planes. Architecture diagram: `.archify/architecture-jord-postgres-20261206-180141/jord-postgres.html`.
 
 | Piece | Fact |
 |-------|------|
@@ -128,7 +156,7 @@ Zero-project / single-DB boots stay valid without `JORD_MASTER_KEY` (registry ro
 ### Studio create flow (S0044)
 
 1. Admin opens **Projects → New project**.
-2. Name auto-fills slug (editable until submit); engine / target / TLS+user (Postgres) / write-only password / notes.
+2. Name auto-fills slug (editable until submit); engine is **Postgres only**; target / TLS+user / write-only password / notes.
 3. **Test connection** must succeed (client latency shown) before **Create** enables.
 4. Create proxies to jord-server; reveal panel shows publishable / secret / barrier keys once with copy + “I stored it” confirm.
 5. Continue lands on `/p/[slug]/tables`. Secrets never go in the URL or `localStorage`.

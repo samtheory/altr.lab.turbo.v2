@@ -14,7 +14,7 @@ tags:
 
 > **One markdown file = one task for one AI session.** Features: [[../../../feature_list/Jord/INDEX]] (`jord-F####`). Template: [[../../../agents/templates/plan-task]]. Hub: [[../README]]. Completed cards: [[done/README]].
 
-**Queue status (2026-11-25):** **S0034–S0091 + S0093–S0098 done; next open [[S0092-strix-pentest|S0092]] (needs an authorized target).** Waves A–N and O2–O3 + P closed. **S0097/S0098** closed the S0045 follow-up (per-project data + realtime planes). Soft backlog [[../../../feature_list/Jord/todo/jord-F0020-soft-leftovers|jord-F0020]] stays uncarded until promoted.
+**Queue status (2026-12-06):** **S0034–S0091 + S0093–S0099 done; next open [[S0092-strix-pentest|S0092]] (authorized target) · follow-up [[S0100-libsql-adapter-removal|S0100]] (libSQL adapter removal).** Waves A–N and O2–O3 + P closed. **S0099** locks Postgres-only new projects. Soft backlog [[../../../feature_list/Jord/todo/jord-F0020-soft-leftovers|jord-F0020]] stays uncarded until promoted.
 
 ## How to run a task
 
@@ -83,6 +83,8 @@ flowchart LR
 | B4 | [[done/S0045-project-scoped-routes\|S0045]] | `/p/[project]` scoping + switcher | **done** 2026-11-01 |
 | B5 | [[done/S0097-project-data-plane\|S0097]] | Per-project data-plane fan-out (`X-Jord-Project`) | **done** 2026-11-25 |
 | B6 | [[done/S0098-project-realtime-plane\|S0098]] | Per-project realtime / outbox plane | **done** 2026-11-25 |
+| B7 | [[done/S0099-postgres-only-product\|S0099]] | Postgres-only create + compose operator path | **done** 2026-12-06 |
+| B8 | [[S0100-libsql-adapter-removal\|S0100]] | Remove LibSqlAdapter / file: primary (follow-up) | todo |
 
 ### Wave C — Studio shell ([[../../../feature_list/Jord/todo/jord-F0023-studio-shell-v2|jord-F0023]])
 

@@ -20,6 +20,7 @@ import { signAccessToken } from "../auth/jwt.js";
 import { ConsoleMailer } from "../auth/mailer.js";
 import { signSessionToken } from "../auth/token.js";
 import type { HttpRequestLog } from "../http/request-log.js";
+import { createProject } from "../projects/registry.js";
 import { createWriteQueue } from "../queue.js";
 import {
   rowMatchesFilters,
@@ -90,13 +91,15 @@ async function boot(
   };
   open.push(db);
   const httpLines: HttpRequestLog[] = [];
+  const secrets = createAesGcmSecretPort({ masterKey: randomBytes(32) });
+  const enqueueWrite = createWriteQueue();
   const app = createJordApp({
     jord: primary,
     ddl: primary,
-    enqueueWrite: createWriteQueue(),
+    enqueueWrite,
     auth: AUTH,
     mailer: new ConsoleMailer(),
-    secrets: createAesGcmSecretPort({ masterKey: randomBytes(32) }),
+    secrets,
     projectConnectTest: async () => ({ ok: true }),
     projectBaseline: async () => undefined,
     env: { ...process.env, JORD_HTTP_LOG: "1", ...(opts.env ?? {}) },
@@ -120,25 +123,26 @@ async function boot(
     return res;
   };
 
+  /** Seed legacy libSQL file targets (HTTP create is Postgres-only). */
   async function project(slug: string, target: string): Promise<Keys> {
-    const res = await call(
-      "POST",
-      "/admin/projects",
+    const result = await createProject(
+      {
+        jord: primary,
+        secrets,
+        enqueueWrite,
+        testConnect: async () => ({ ok: true }),
+        baseline: async () => undefined,
+      },
       { slug, engine: "libsql-file", target },
-      201,
     );
-    const body = (await res.json()) as {
-      project: { id: string };
-      publishable_key: string;
-      secret_key: string;
-      barrier_key: string;
-    };
+    expect(result.ok, slug).toBe(true);
+    if (!result.ok) throw new Error(result.error);
     return {
-      id: body.project.id,
+      id: result.project.id,
       slug,
-      pub: body.publishable_key,
-      sec: body.secret_key,
-      bar: body.barrier_key,
+      pub: result.publishable_key,
+      sec: result.secret_key,
+      bar: result.barrier_key,
     };
   }
 

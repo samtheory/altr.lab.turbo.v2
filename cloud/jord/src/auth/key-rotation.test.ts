@@ -189,8 +189,11 @@ async function putObject(ctx: Ctx, key: string) {
 async function createProject(ctx: Ctx) {
   const res = await post(ctx, "/admin/projects", {
     slug: "drill",
-    engine: "libsql-file",
-    target: "./data/drill.db",
+    engine: "postgres",
+    target: "postgres://localhost:5432/drill",
+    db_user: "jord",
+    password: "drill",
+    tls_mode: "disable",
   });
   expect(res.status).toBe(201);
   return (await res.json()) as {

@@ -62,7 +62,14 @@ async function boot() {
   const res = await app.request("/admin/projects", {
     method: "POST",
     headers: hdr("admin"),
-    body: JSON.stringify({ slug: "stats-proj", engine: "libsql-file", target: "./data/s.db" }),
+    body: JSON.stringify({
+      slug: "stats-proj",
+      engine: "postgres",
+      target: "postgres://localhost:5432/stats",
+      db_user: "jord",
+      password: "pw",
+      tls_mode: "disable",
+    }),
   });
   const { project } = (await res.json()) as { project: { id: string } };
   return { app, jord, id: project.id };

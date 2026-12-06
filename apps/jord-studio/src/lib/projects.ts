@@ -1,6 +1,12 @@
 /** Client-safe project registry types (mirrors jord-server public JSON). */
 
+/** Engines returned for existing projects (includes legacy libSQL rows). */
 export type ProjectEngine = "libsql-file" | "libsql-turso" | "postgres";
+/** Engines offered when creating a new project (Postgres-only product). */
+export type CreateProjectEngine = "postgres";
+export const CREATE_PROJECT_ENGINES: readonly CreateProjectEngine[] = [
+  "postgres",
+] as const;
 export type ProjectTlsMode = "disable" | "require" | "verify-full";
 export type ProjectStatus = "active" | "archived";
 
@@ -28,7 +34,7 @@ export type ProjectPublic = {
 
 export type CreateProjectPayload = {
   slug: string;
-  engine: ProjectEngine;
+  engine: CreateProjectEngine;
   target: string;
   tls_mode?: ProjectTlsMode | null;
   db_user?: string | null;
@@ -37,7 +43,7 @@ export type CreateProjectPayload = {
 };
 
 export type TestConnectPayload = {
-  engine: ProjectEngine;
+  engine: CreateProjectEngine;
   target: string;
   tls_mode?: ProjectTlsMode | null;
   db_user?: string | null;

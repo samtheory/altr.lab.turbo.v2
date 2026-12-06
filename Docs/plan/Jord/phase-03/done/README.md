@@ -2,7 +2,7 @@
 title: "plan/Jord/phase-03/done — completed task cards"
 description: "Archived phase-03 cards after Done-when + proof. Queue index stays in ../README"
 created: 2026-11-01
-updated: 2026-11-03
+updated: 2026-12-06
 tags:
   - plan
   - jord
@@ -80,3 +80,4 @@ Completed single-task cards. Active queue: [[../README]].
 | [[S0091-functions-client-logs\|S0091]] | Functions principal-bound client + invocation logs | 2026-11-11 |
 | [[S0097-project-data-plane\|S0097]] | Per-project data-plane fan-out (`X-Jord-Project`) | 2026-11-25 |
 | [[S0098-project-realtime-plane\|S0098]] | Per-project realtime / outbox plane | 2026-11-25 |
+| [[S0099-postgres-only-product\|S0099]] | Postgres-only create + compose operator path | 2026-12-06 |
