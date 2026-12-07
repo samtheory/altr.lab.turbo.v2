@@ -10,8 +10,16 @@
 import { AvatarGroup } from "@altr/apolyx";
 
 <AvatarGroup
+  appearance="soft"
+  stack="cutout"
+  size="lg"
+  overlap="cozy"
   people={[
-    { initials: "MT", src: "/mina.png", name: "Mina" },
+    {
+      initials: "MT",
+      name: "Mina",
+      src: "https://api.dicebear.com/11.x/jonna/svg?seed=Mina%20Tor",
+    },
     { initials: "AC", name: "Ava" },
   ]}
   moreLabel="+4"
@@ -20,3 +28,16 @@ import { AvatarGroup } from "@altr/apolyx";
 ```
 
 Hover lifts neighbouring avatars with a falloff. Pass `moreLabel={null}` to hide the overflow chip.
+
+**Stack edge:** `cutout` masks the covered slice of each face underneath (no dark ring line); hover restores the full face with a short mask animation. `ring` keeps the classic background outline between faces. Toggle both in Customize.
+
+## Props
+
+<PropsTable rows={[
+  { prop: "appearance", type: "AvatarAppearance", default: "\"soft\"", description: "Same skins as Avatar — soft, ring, half, glass, solid, outline, squircle." },
+  { prop: "stack", type: "\"ring\" | \"cutout\"", default: "\"ring\"", description: "ring = outline between faces; cutout = hide the image under the face above." },
+  { prop: "size", type: "\"sm\" | \"md\" | \"lg\" | \"xl\"", default: "\"md\"", description: "Face size." },
+  { prop: "overlap", type: "\"tight\" | \"cozy\" | \"loose\"", default: "\"cozy\"", description: "How hard the stack overlaps." },
+  { prop: "moreLabel", type: "string | null", default: "\"+12\"", description: "Overflow chip text; null hides it." },
+  { prop: "caption", type: "ReactNode", description: "Label beside the stack." },
+]} />

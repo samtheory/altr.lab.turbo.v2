@@ -3,7 +3,7 @@
   "name": "dialog",
   "type": "ui",
   "title": "Dialog",
-  "description": "Modal dialog + AlertDialog",
+  "description": "Modal with skins, motion recipes, blur scrim, and AlertDialog",
   "files": [
     {
       "path": "src/components/ui/dialog.tsx",
@@ -11,7 +11,8 @@
     }
   ],
   "dependencies": {
-    "motion": "^12.23.12"
+    "motion": "^12.23.12",
+    "lucide-react": "^0.525.0"
   },
   "registryDependencies": [
     "dismissable-layer",

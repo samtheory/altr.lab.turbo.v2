@@ -2,12 +2,12 @@
 
 ## Installation
 
-<InstallTabs name="card" exports="Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter" />
+<InstallTabs name="card" exports="Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, cardVariants" />
 
 ## Usage
 
 ```tsx
-<Card>
+<Card variant="elevated">
   <CardHeader>
     <CardTitle>Usage</CardTitle>
     <CardDescription>Last 30 days</CardDescription>
@@ -16,6 +16,12 @@
   <CardFooter>…</CardFooter>
 </Card>
 ```
+
+## Variants
+
+`default` is the classic bordered card. Skins: `soft`, `outline`, `glass`, `elevated`, `ghost`, and `accent` (primary inset rail).
+
+Sizes `sm` / `md` / `lg` tighten or open padding (and title scale) across header, content, and footer. Set `interactive` for a light hover lift when the card is clickable.
 
 ## Anatomy
 
@@ -26,6 +32,12 @@
 `CardTitle` renders an `h3` by default. Set `as` so headings follow the page outline.
 
 ## Props
+
+<PropsTable rows={[
+  { prop: "variant", type: "\"default\" | \"soft\" | \"outline\" | \"glass\" | \"elevated\" | \"ghost\" | \"accent\"", default: "\"default\"", description: "Surface skin." },
+  { prop: "size", type: "\"sm\" | \"md\" | \"lg\"", default: "\"md\"", description: "Padding density for slots." },
+  { prop: "interactive", type: "boolean", default: "false", description: "Hover lift for clickable cards." },
+]} />
 
 <PropsTable title="CardTitle" rows={[
   { prop: "as", type: "\"h1\" … \"h6\"", default: "\"h3\"", description: "Heading level." },

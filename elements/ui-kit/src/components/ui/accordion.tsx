@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { cva } from "class-variance-authority";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -11,12 +12,21 @@ import { useId } from "../../primitives/use-id";
 
 type AccordionType = "single" | "multiple";
 
+export type AccordionVariant =
+  | "default"
+  | "outline"
+  | "soft"
+  | "separated"
+  | "ghost"
+  | "elevated";
+
 type AccordionContextValue = {
   type: AccordionType;
   value: string[];
   toggle: (itemValue: string) => void;
   collapsible: boolean;
   baseId: string;
+  variant: AccordionVariant;
 };
 
 const AccordionContext = React.createContext<AccordionContextValue | null>(null);
@@ -42,6 +52,77 @@ function useAccordionItem() {
   return ctx;
 }
 
+const accordionRoot = cva("w-full", {
+  variants: {
+    variant: {
+      default: "",
+      outline: "rounded-xl border border-border bg-card/50 px-1 sm:px-2",
+      soft: "flex flex-col gap-2",
+      separated: "flex flex-col gap-2.5",
+      ghost: "flex flex-col gap-0.5",
+      elevated: "flex flex-col gap-2.5",
+    },
+  },
+  defaultVariants: { variant: "default" },
+});
+
+const accordionItem = cva("group/item", {
+  variants: {
+    variant: {
+      default: "border-b border-border",
+      outline: "border-b border-border/80 px-2 last:border-b-0 sm:px-3",
+      soft: "rounded-xl border border-transparent bg-muted/45 transition-[background-color,border-color,box-shadow] duration-200 data-[state=open]:border-border/50 data-[state=open]:bg-muted/70",
+      separated:
+        "rounded-xl border border-border bg-card/70 px-3 shadow-sm transition-[border-color,box-shadow] duration-200 data-[state=open]:border-border",
+      ghost:
+        "rounded-lg border-transparent transition-colors duration-150 data-[state=open]:bg-accent/45",
+      elevated:
+        "rounded-2xl border border-border/70 bg-card/85 px-3.5 shadow-[0_1px_0_color-mix(in_oklch,var(--foreground)_6%,transparent),0_8px_24px_-16px_color-mix(in_oklch,var(--foreground)_28%,transparent)] transition-[border-color,box-shadow,transform] duration-200 data-[state=open]:border-primary/30 data-[state=open]:shadow-[0_1px_0_color-mix(in_oklch,var(--primary)_18%,transparent),0_16px_36px_-18px_color-mix(in_oklch,var(--primary)_35%,transparent)]",
+    },
+  },
+  defaultVariants: { variant: "default" },
+});
+
+const accordionTrigger = cva(
+  [
+    "flex flex-1 items-center justify-between gap-4 text-left font-medium outline-none transition-colors",
+    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "[&[data-state=open]>svg]:rotate-180",
+  ],
+  {
+    variants: {
+      variant: {
+        default:
+          "py-4 text-sm hover:text-foreground [&_svg]:text-muted-foreground",
+        outline:
+          "py-3.5 text-sm hover:text-foreground [&_svg]:text-muted-foreground",
+        soft: "rounded-xl px-3.5 py-3 text-sm hover:text-foreground [&_svg]:text-muted-foreground",
+        separated:
+          "py-3.5 text-sm hover:text-foreground [&_svg]:text-muted-foreground",
+        ghost:
+          "rounded-lg px-3 py-3 text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground data-[state=open]:text-foreground [&_svg]:text-muted-foreground",
+        elevated:
+          "py-4 font-display text-[0.95rem] tracking-tight hover:text-foreground [&_svg]:text-primary/70",
+      },
+    },
+    defaultVariants: { variant: "default" },
+  },
+);
+
+const accordionContentInner = cva("text-sm text-muted-foreground", {
+  variants: {
+    variant: {
+      default: "pt-0 pb-4",
+      outline: "pt-0 pb-3.5",
+      soft: "px-3.5 pt-0 pb-3.5",
+      separated: "pt-0 pb-3.5",
+      ghost: "px-3 pt-0 pb-3",
+      elevated: "pt-0 pb-4 text-[0.925rem] leading-relaxed",
+    },
+  },
+  defaultVariants: { variant: "default" },
+});
+
 export type AccordionProps = React.HTMLAttributes<HTMLDivElement> & {
   type?: AccordionType;
   /** Controlled open item value(s). Single: string; multiple: string[]. */
@@ -50,6 +131,8 @@ export type AccordionProps = React.HTMLAttributes<HTMLDivElement> & {
   onValueChange?: (value: string | string[]) => void;
   /** When `type="single"`, allow closing the open item. */
   collapsible?: boolean;
+  /** Visual skin. `default` keeps the classic divider list. */
+  variant?: AccordionVariant;
 };
 
 function toArray(value: string | string[] | undefined): string[] {
@@ -63,6 +146,7 @@ export function Accordion({
   defaultValue,
   onValueChange,
   collapsible = true,
+  variant = "default",
   className,
   children,
   ...props
@@ -93,12 +177,13 @@ export function Accordion({
 
   return (
     <AccordionContext.Provider
-      value={{ type, value: openValues, toggle, collapsible, baseId }}
+      value={{ type, value: openValues, toggle, collapsible, baseId, variant }}
     >
       <div
         data-slot="accordion"
         data-type={type}
-        className={cn("w-full", className)}
+        data-variant={variant}
+        className={cn(accordionRoot({ variant }), className)}
         {...props}
       >
         {children}
@@ -119,7 +204,7 @@ export function AccordionItem({
   children,
   ...props
 }: AccordionItemProps) {
-  const { value: openValues, baseId } = useAccordion();
+  const { value: openValues, baseId, variant } = useAccordion();
   const open = openValues.includes(value);
   const triggerId = `${baseId}-trigger-${value}`;
   const contentId = `${baseId}-content-${value}`;
@@ -129,8 +214,9 @@ export function AccordionItem({
       <div
         data-slot="accordion-item"
         data-state={open ? "open" : "closed"}
+        data-variant={variant}
         data-disabled={disabled ? "" : undefined}
-        className={cn("border-b border-border", className)}
+        className={cn(accordionItem({ variant }), className)}
         {...props}
       >
         {children}
@@ -144,7 +230,7 @@ export function AccordionTrigger({
   children,
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  const { toggle } = useAccordion();
+  const { toggle, variant } = useAccordion();
   const { value, open, triggerId, contentId } = useAccordionItem();
 
   return (
@@ -156,12 +242,8 @@ export function AccordionTrigger({
         aria-controls={contentId}
         data-slot="accordion-trigger"
         data-state={open ? "open" : "closed"}
-        className={cn(
-          "flex flex-1 items-center justify-between gap-4 py-4 text-left text-sm font-medium transition-colors outline-none",
-          "hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          "[&[data-state=open]>svg]:rotate-180",
-          className,
-        )}
+        data-variant={variant}
+        className={cn(accordionTrigger({ variant }), className)}
         onClick={(event) => {
           props.onClick?.(event);
           if (!event.defaultPrevented) toggle(value);
@@ -171,7 +253,10 @@ export function AccordionTrigger({
         {children}
         <ChevronDown
           aria-hidden
-          className="size-4 shrink-0 text-muted-foreground transition-transform duration-(--duration-base)"
+          className={cn(
+            "size-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            variant === "elevated" && "size-[1.05rem]",
+          )}
         />
       </button>
     </h3>
@@ -183,8 +268,10 @@ export function AccordionContent({
   children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
+  const { variant } = useAccordion();
   const { open, triggerId, contentId } = useAccordionItem();
   const reduced = useReducedMotion();
+  const lively = variant === "elevated" || variant === "soft";
 
   return (
     <AnimatePresence initial={false}>
@@ -195,13 +282,23 @@ export function AccordionContent({
           aria-labelledby={triggerId}
           data-slot="accordion-content"
           data-state="open"
+          data-variant={variant}
           initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
           animate={reduced ? { opacity: 1 } : { height: "auto", opacity: 1 }}
           exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-          transition={{ duration: reduced ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={
+            reduced
+              ? { duration: 0 }
+              : lively
+                ? { duration: 0.32, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.2, ease: [0.16, 1, 0.3, 1] }
+          }
           className="overflow-hidden"
         >
-          <div className={cn("pt-0 pb-4 text-sm text-muted-foreground", className)} {...props}>
+          <div
+            className={cn(accordionContentInner({ variant }), className)}
+            {...props}
+          >
             {children}
           </div>
         </motion.div>
@@ -226,7 +323,9 @@ type CollapsibleContextValue = {
   contentId: string;
 };
 
-const CollapsibleContext = React.createContext<CollapsibleContextValue | null>(null);
+const CollapsibleContext = React.createContext<CollapsibleContextValue | null>(
+  null,
+);
 
 function useCollapsible() {
   const ctx = React.useContext(CollapsibleContext);
@@ -249,7 +348,9 @@ export function Collapsible({
   const triggerId = useId();
   const contentId = useId();
   return (
-    <CollapsibleContext.Provider value={{ open: isOpen, setOpen, triggerId, contentId }}>
+    <CollapsibleContext.Provider
+      value={{ open: isOpen, setOpen, triggerId, contentId }}
+    >
       <div
         data-slot="collapsible"
         data-state={isOpen ? "open" : "closed"}

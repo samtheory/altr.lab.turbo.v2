@@ -1,23 +1,26 @@
 import type * as React from "react";
 
+export type PlaygroundControlWhen = (values: PlaygroundValues) => boolean;
+
+type PlaygroundControlBase = {
+  key: string;
+  label: string;
+  /** Hide this control unless the current values match. */
+  when?: PlaygroundControlWhen;
+};
+
 export type PlaygroundControl =
-  | {
+  | (PlaygroundControlBase & {
       kind: "enum";
-      key: string;
-      label: string;
       options: { value: string; label: string }[];
-    }
-  | {
+    })
+  | (PlaygroundControlBase & {
       kind: "boolean";
-      key: string;
-      label: string;
-    }
-  | {
+    })
+  | (PlaygroundControlBase & {
       kind: "string";
-      key: string;
-      label: string;
       placeholder?: string;
-    };
+    });
 
 export type PlaygroundValues = Record<string, string | boolean>;
 

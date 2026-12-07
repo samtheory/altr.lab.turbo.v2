@@ -7,12 +7,24 @@
 ## Usage
 
 ```tsx
-<Badge variant="success">Active</Badge>
+<Badge variant="success" appearance="soft" shape="pill" dot>
+  Live
+</Badge>
 ```
 
 ## Variants
 
-`default`, `secondary`, `outline`, `success`, `warning`, `info`, `destructive`.
+Semantic color: `default`, `secondary`, `outline`, `success`, `warning`, `info`, `destructive`.
+
+## Appearances
+
+| Appearance | Feel |
+|---|---|
+| `solid` | Filled surface (classic) |
+| `soft` | Tinted wash |
+| `outline` | Border only |
+| `glass` | Frosted translucent |
+| `accent` | Left color stripe |
 
 ## Accessibility
 
@@ -21,5 +33,9 @@ Badges are plain text. Do not rely on color alone — the label must say what th
 ## Props
 
 <PropsTable rows={[
-  { prop: "variant", type: "\"default\" | \"secondary\" | \"outline\" | \"success\" | \"warning\" | \"info\" | \"destructive\"", default: "\"default\"", description: "Semantic color." },
+  { prop: "variant", type: "BadgeVariant", default: "\"default\"", description: "Semantic color." },
+  { prop: "appearance", type: "BadgeAppearance", default: "\"solid\"", description: "Visual skin." },
+  { prop: "size", type: "\"sm\" | \"md\" | \"lg\"", default: "\"md\"", description: "Scale." },
+  { prop: "shape", type: "\"rounded\" | \"pill\"", default: "\"rounded\"", description: "Corner style." },
+  { prop: "dot", type: "boolean", default: "false", description: "Leading status dot." },
 ]} />

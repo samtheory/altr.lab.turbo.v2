@@ -3,7 +3,7 @@
   "name": "badge",
   "type": "ui",
   "title": "Badge",
-  "description": "Status label with semantic variants",
+  "description": "Status label with solid, soft, glass, accent skins, sizes, shapes, and optional dot",
   "files": [
     {
       "path": "src/components/ui/badge.tsx",

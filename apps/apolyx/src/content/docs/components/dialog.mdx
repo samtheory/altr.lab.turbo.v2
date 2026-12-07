@@ -11,7 +11,7 @@
   <DialogTrigger asChild>
     <Button>Open</Button>
   </DialogTrigger>
-  <DialogContent>
+  <DialogContent variant="elevated" blur showClose>
     <DialogHeader>
       <DialogTitle>Title</DialogTitle>
       <DialogDescription>Description</DialogDescription>
@@ -28,13 +28,21 @@
 
 For destructive confirmations use `AlertDialog` and its parts (`AlertDialogAction`, `AlertDialogCancel`, …). It ignores outside clicks so the user must choose.
 
+## Variants & motion
+
+Panel skins: `default`, `soft`, `outline`, `glass`, `elevated`, `accent`.
+
+Animations: `pop` (default), `fade`, `zoom`, `slide` — reduced motion always fades.
+
+Overlay: `dim`, `soft`, `strong`, `clear`. Toggle `blur` for a frosted scrim. `showClose` adds a corner dismiss control.
+
 ## Anatomy
 
 `Dialog` → `DialogTrigger` + `DialogContent` (`DialogHeader` → `DialogTitle`, `DialogDescription`; body; `DialogFooter` → `DialogClose`).
 
 ## Built from
 
-Portal, Presence, FocusScope, DismissableLayer, and scroll lock. Content scales and fades in with Motion; under reduced motion it only fades.
+Portal, Presence, FocusScope, DismissableLayer, and scroll lock. Content enters with Motion; under reduced motion it only fades.
 
 ## Accessibility
 
@@ -53,7 +61,12 @@ Portal, Presence, FocusScope, DismissableLayer, and scroll lock. Content scales 
 ]} />
 
 <PropsTable title="DialogContent" rows={[
-  { prop: "size", type: '"sm" | "md" | "lg" | "xl" | "full"', default: '"md"', description: "Max width preset. `full` fills the viewport with a scrollable body." },
+  { prop: "size", type: "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"", default: "\"md\"", description: "Max width preset. `full` fills the viewport with a scrollable body." },
+  { prop: "variant", type: "\"default\" | \"soft\" | \"outline\" | \"glass\" | \"elevated\" | \"accent\"", default: "\"default\"", description: "Panel skin." },
+  { prop: "animation", type: "\"pop\" | \"fade\" | \"zoom\" | \"slide\"", default: "\"pop\"", description: "Enter / exit recipe." },
+  { prop: "overlay", type: "\"dim\" | \"soft\" | \"strong\" | \"clear\"", default: "\"dim\"", description: "Scrim strength." },
+  { prop: "blur", type: "boolean", default: "false", description: "Backdrop blur on the overlay." },
+  { prop: "showClose", type: "boolean", default: "false", description: "Corner close button." },
 ]} />
 
 For side panels and sidebars use [Sheet](/docs/components/sheet).

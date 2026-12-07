@@ -26,4 +26,18 @@ describe("Card", () => {
     expect(screen.getByText("Details")).toBeTruthy();
     expect(screen.getByText("Actions")).toBeTruthy();
   });
+
+  it("supports skins, sizes, and interactive lift", () => {
+    render(
+      <Card variant="glass" size="sm" interactive aria-label="Glass card">
+        <CardHeader>
+          <CardTitle>Glass</CardTitle>
+        </CardHeader>
+      </Card>,
+    );
+    const card = screen.getByLabelText("Glass card");
+    expect(card.getAttribute("data-variant")).toBe("glass");
+    expect(card.getAttribute("data-size")).toBe("sm");
+    expect(card.getAttribute("data-interactive")).toBe("true");
+  });
 });

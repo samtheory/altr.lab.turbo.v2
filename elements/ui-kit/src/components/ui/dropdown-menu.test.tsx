@@ -84,4 +84,21 @@ describe("DropdownMenu", () => {
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
+
+  it("applies variant, size, and motion data attributes", async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Styled</DropdownMenuTrigger>
+        <DropdownMenuContent variant="glass" size="lg" motion="zoom">
+          <DropdownMenuItem>One</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    await user.click(screen.getByRole("button", { name: "Styled" }));
+    const menu = await screen.findByRole("menu");
+    expect(menu.getAttribute("data-variant")).toBe("glass");
+    expect(menu.getAttribute("data-size")).toBe("lg");
+    expect(menu.getAttribute("data-motion")).toBe("zoom");
+  });
 });

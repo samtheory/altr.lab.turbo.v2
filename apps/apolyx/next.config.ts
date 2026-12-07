@@ -23,6 +23,15 @@ const withMDX = createMDX({
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
   transpilePackages: ["@altr/apolyx"],
+  async redirects() {
+    return [
+      {
+        source: "/docs/components/split-button",
+        destination: "/docs/components/button-group",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withMDX(nextConfig);

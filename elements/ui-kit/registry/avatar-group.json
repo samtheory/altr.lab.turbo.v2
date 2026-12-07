@@ -3,7 +3,7 @@
   "name": "avatar-group",
   "type": "ui",
   "title": "Avatar Group",
-  "description": "Overlapping avatars with hover lift and overflow count",
+  "description": "Overlapping avatars with appearance, overlap, hover lift, and overflow chip",
   "files": [
     {
       "path": "src/components/ui/avatar-group.tsx",

@@ -19,6 +19,12 @@ const meta = {
         "destructive",
       ],
     },
+    appearance: {
+      control: "select",
+      options: ["solid", "soft", "outline", "glass", "accent"],
+    },
+    size: { control: "select", options: ["sm", "md", "lg"] },
+    shape: { control: "select", options: ["rounded", "pill"] },
   },
 } satisfies Meta<typeof Badge>;
 
@@ -31,16 +37,26 @@ export const Default: Story = {
   },
 };
 
-export const Secondary: Story = {
+export const SoftPill: Story = {
   args: {
-    variant: "secondary",
-    children: "Secondary",
+    variant: "success",
+    appearance: "soft",
+    shape: "pill",
+    dot: true,
+    children: "Live",
   },
 };
 
-export const Outline: Story = {
-  args: {
-    variant: "outline",
-    children: "Outline",
-  },
+export const Appearances: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      {(["solid", "soft", "outline", "glass", "accent"] as const).map(
+        (appearance) => (
+          <Badge key={appearance} variant="info" appearance={appearance} dot>
+            {appearance}
+          </Badge>
+        ),
+      )}
+    </div>
+  ),
 };

@@ -31,4 +31,39 @@ describe("Accordion", () => {
     expect(screen.queryByText("Alpha body")).toBeNull();
     expect(screen.getByText("Beta body")).toBeTruthy();
   });
+
+  it("keeps default look and applies elevated variant attributes", () => {
+    const { rerender } = render(
+      <Accordion type="single" defaultValue="a">
+        <AccordionItem value="a">
+          <AccordionTrigger>Alpha</AccordionTrigger>
+          <AccordionContent>Alpha body</AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "Alpha" })
+        .closest("[data-slot=accordion]")
+        ?.getAttribute("data-variant"),
+    ).toBe("default");
+
+    rerender(
+      <Accordion type="single" variant="elevated" defaultValue="a">
+        <AccordionItem value="a">
+          <AccordionTrigger>Alpha</AccordionTrigger>
+          <AccordionContent>Alpha body</AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "Alpha" })
+        .closest("[data-slot=accordion]")
+        ?.getAttribute("data-variant"),
+    ).toBe("elevated");
+    expect(
+      screen.getByRole("button", { name: "Alpha" }).getAttribute("data-variant"),
+    ).toBe("elevated");
+  });
 });

@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LogOut, Settings, User } from "lucide-react";
+import { Copy, LogOut, MoreHorizontal, Settings, Trash2, User } from "lucide-react";
 
 import { Button } from "./button";
 import {
@@ -33,7 +33,7 @@ function AccountMenu() {
       <DropdownMenuTrigger asChild>
         <Button variant="outline">Account</Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent variant="elevated" motion="expand">
         <DropdownMenuLabel>My account</DropdownMenuLabel>
         <DropdownMenuItem>
           <User /> Profile <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
@@ -64,4 +64,45 @@ function AccountMenu() {
 export const Default: Story = {
   args: { children: null },
   render: () => <AccountMenu />,
+};
+
+export const SkinsAndMotion: Story = {
+  args: { children: null },
+  render: () => (
+    <div className="flex flex-wrap gap-3">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="soft">Glass zoom</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent variant="glass" size="lg" motion="zoom" align="center">
+          <DropdownMenuItem>Open</DropdownMenuItem>
+          <DropdownMenuItem>Share</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline" size="icon" aria-label="More">
+            <MoreHorizontal />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent variant="accent" size="sm" motion="slide" align="end">
+          <DropdownMenuItem>
+            <Copy /> Duplicate
+          </DropdownMenuItem>
+          <DropdownMenuItem className="text-destructive">
+            <Trash2 /> Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost">Soft settle ↑</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent variant="soft" motion="settle" side="top">
+          <DropdownMenuItem>Insert above</DropdownMenuItem>
+          <DropdownMenuItem>Paste</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  ),
 };

@@ -39,10 +39,12 @@ export const Default: Story = {
       <DialogTrigger asChild>
         <Button variant="outline">Edit profile</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent variant="elevated" blur showClose>
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Changes save when you click Save.</DialogDescription>
+          <DialogDescription>
+            Changes save when you click Save.
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-2">
           <Label htmlFor="dialog-name">Name</Label>
@@ -61,6 +63,36 @@ export const Default: Story = {
   ),
 };
 
+export const GlassZoom: Story = {
+  args: { children: null },
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="soft">Glass zoom</Button>
+      </DialogTrigger>
+      <DialogContent
+        variant="glass"
+        animation="zoom"
+        overlay="soft"
+        blur
+        showClose
+      >
+        <DialogHeader>
+          <DialogTitle>Frosted panel</DialogTitle>
+          <DialogDescription>
+            Glass skin with zoom motion and a soft blurred scrim.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button>Nice</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
 export const Alert: Story = {
   args: { children: null },
   render: () => (
@@ -68,7 +100,7 @@ export const Alert: Story = {
       <AlertDialogTrigger asChild>
         <Button variant="destructive">Delete project</Button>
       </AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent variant="accent" animation="slide" overlay="strong">
         <AlertDialogHeader>
           <AlertDialogTitle>Delete this project?</AlertDialogTitle>
           <AlertDialogDescription>

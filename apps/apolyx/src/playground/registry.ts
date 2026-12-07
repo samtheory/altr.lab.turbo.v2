@@ -1,11 +1,18 @@
 "use client";
 
 import {
+  accordionPlayground,
   alertPlayground,
+  avatarPlayground,
+  avatarGroupPlayground,
+  avatarStatusPlayground,
   badgePlayground,
   buttonPlayground,
+  buttonGroupPlayground,
   cardPlayground,
   checkboxPlayground,
+  dialogPlayground,
+  dropdownMenuPlayground,
   inputPlayground,
   progressPlayground,
   separatorPlayground,
@@ -20,10 +27,17 @@ import type { PlaygroundSchema } from "./types";
 
 const playgrounds: PlaygroundSchema[] = [
   buttonPlayground,
+  buttonGroupPlayground,
   badgePlayground,
   alertPlayground,
+  avatarPlayground,
+  avatarGroupPlayground,
+  avatarStatusPlayground,
+  accordionPlayground,
   switchPlayground,
   cardPlayground,
+  dialogPlayground,
+  dropdownMenuPlayground,
   inputPlayground,
   progressPlayground,
   separatorPlayground,

@@ -11,7 +11,7 @@
   <DropdownMenuTrigger asChild>
     <Button variant="outline">Options</Button>
   </DropdownMenuTrigger>
-  <DropdownMenuContent align="end">
+  <DropdownMenuContent variant="elevated" motion="expand" align="end">
     <DropdownMenuItem onSelect={duplicate}>Duplicate</DropdownMenuItem>
     <DropdownMenuSeparator />
     <DropdownMenuItem onSelect={remove}>Delete</DropdownMenuItem>
@@ -20,6 +20,16 @@
 ```
 
 Call `event.preventDefault()` in `onSelect` to keep the menu open.
+
+## Variants & motion
+
+Panel skins: `default`, `soft`, `outline`, `glass`, `elevated`, `accent`.
+
+Sizes: `sm`, `md`, `lg` — density and corner scale.
+
+Motion: `settle` (default drop), `expand` (grows from the trigger edge), `fade`, `slide`, `zoom`. Reduced motion always fades.
+
+Pair skins with placement (`side` / `align`) for account menus, toolbars, and compact icon triggers.
 
 ## Anatomy
 
@@ -44,6 +54,9 @@ Submenus are not part of this release.
 ## Props
 
 <PropsTable title="DropdownMenuContent" rows={[
+  { prop: "variant", type: "\"default\" | \"soft\" | \"outline\" | \"glass\" | \"elevated\" | \"accent\"", default: "\"default\"", description: "Panel skin." },
+  { prop: "size", type: "\"sm\" | \"md\" | \"lg\"", default: "\"md\"", description: "Density and min-width." },
+  { prop: "motion", type: "\"settle\" | \"expand\" | \"fade\" | \"slide\" | \"zoom\"", default: "\"settle\"", description: "Open recipe; reduced motion fades." },
   { prop: "side", type: "\"top\" | \"right\" | \"bottom\" | \"left\"", default: "\"bottom\"", description: "Preferred side; flips when there is no room." },
   { prop: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"start\"", description: "Alignment against the trigger." },
   { prop: "sideOffset", type: "number", default: "6", description: "Gap from the trigger in pixels." },

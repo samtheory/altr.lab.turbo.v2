@@ -83,6 +83,33 @@ describe("Dialog", () => {
     await user.click(screen.getByRole("button", { name: "Done" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
+
+  it("applies skins, animation, blur overlay, and close control", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <DialogTrigger>Styled</DialogTrigger>
+        <DialogContent
+          variant="glass"
+          animation="zoom"
+          blur
+          overlay="soft"
+          showClose
+        >
+          <DialogTitle>Glass</DialogTitle>
+          <DialogDescription>Frosted</DialogDescription>
+        </DialogContent>
+      </Dialog>,
+    );
+    await user.click(screen.getByRole("button", { name: "Styled" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.getAttribute("data-variant")).toBe("glass");
+    expect(dialog.getAttribute("data-animation")).toBe("zoom");
+    const overlay = document.querySelector("[data-slot=dialog-overlay]");
+    expect(overlay?.getAttribute("data-blur")).toBe("true");
+    expect(overlay?.getAttribute("data-overlay")).toBe("soft");
+    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+  });
 });
 
 describe("AlertDialog", () => {

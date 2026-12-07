@@ -3,7 +3,7 @@
   "name": "button",
   "type": "ui",
   "title": "Button",
-  "description": "Variants, sizes, loading, asChild, shiny, and status tones",
+  "description": "Skins soft/glass/accent/elevated, icon sizes, shapes, shiny, and status tones",
   "files": [
     {
       "path": "src/components/ui/button.tsx",

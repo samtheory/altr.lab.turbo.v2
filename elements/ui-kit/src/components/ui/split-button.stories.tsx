@@ -1,11 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { DropdownMenuItem, DropdownMenuSeparator } from "./dropdown-menu";
 import {
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from "./dropdown-menu";
-import { SplitButton, SplitButtonAction, SplitButtonMenu } from "./split-button";
+  SplitButton,
+  SplitButtonAction,
+  SplitButtonMenu,
+} from "./split-button";
 
+/**
+ * Compatibility aliases for Button Group’s dropdown layout.
+ * Prefer `ButtonGroupMenuRoot` / `ButtonGroupMenu` in new work.
+ */
 const meta = {
   title: "UI/SplitButton",
   component: SplitButton,

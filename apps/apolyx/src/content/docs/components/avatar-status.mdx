@@ -10,7 +10,25 @@
 import { AvatarStatus } from "@altr/apolyx";
 
 <AvatarStatus status="online" fallback="ON" />
-<AvatarStatus status="busy" src="/user.png" alt="Sam" pulse={false} />
+<AvatarStatus
+  status="busy"
+  appearance="glass"
+  size="lg"
+  src="https://api.dicebear.com/11.x/jonna/svg?seed=Sam"
+  alt="Sam"
+  pulse={false}
+/>
 ```
 
-Statuses: `online`, `offline`, `busy`, `away`. Online pulses unless `pulse={false}`.
+Statuses: `online`, `offline`, `busy`, `away`. Online pulses unless `pulse={false}`. Use the Customize rail for face style, appearance, size, and pulse.
+
+## Props
+
+<PropsTable rows={[
+  { prop: "status", type: "online | away | busy | offline", default: "\"online\"", description: "Presence state for the status dot." },
+  { prop: "appearance", type: "AvatarAppearance", default: "\"soft\"", description: "Same skins as Avatar." },
+  { prop: "size", type: "\"sm\" | \"md\" | \"lg\" | \"xl\"", default: "\"md\"", description: "Face and dot scale." },
+  { prop: "pulse", type: "boolean", default: "true", description: "Soft pulse when status is online." },
+  { prop: "src", type: "string", description: "Image URL." },
+  { prop: "fallback", type: "ReactNode", description: "Initials (or content) when the image is missing." },
+]} />

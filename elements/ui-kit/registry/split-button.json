@@ -3,16 +3,14 @@
   "name": "split-button",
   "type": "ui",
   "title": "Split Button",
-  "description": "Joined button whose icon opens a menu that grows from the trigger",
+  "description": "Alias of Button Group dropdown menu (ButtonGroupMenuRoot / ButtonGroupMenu)",
   "files": [
     {
       "path": "src/components/ui/split-button.tsx",
       "target": "split-button.tsx"
     }
   ],
-  "dependencies": {
-    "lucide-react": "^0.525.0"
-  },
-  "registryDependencies": ["button-group", "dropdown-menu", "utils"],
-  "docs": "components/split-button"
+  "dependencies": {},
+  "registryDependencies": ["button-group"],
+  "docs": "components/button-group"
 }

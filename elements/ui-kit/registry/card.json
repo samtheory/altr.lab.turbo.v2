@@ -3,13 +3,16 @@
   "name": "card",
   "type": "ui",
   "title": "Card",
-  "description": "Surface with header, content, footer",
+  "description": "Surface with soft/glass/elevated/accent skins, sizes, and interactive lift",
   "files": [
     {
       "path": "src/components/ui/card.tsx",
       "target": "card.tsx"
     }
   ],
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
   "registryDependencies": [
     "utils"
   ],

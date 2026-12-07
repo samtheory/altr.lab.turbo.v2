@@ -7,6 +7,7 @@ export {
   type ButtonProps,
   type ButtonTone,
   type ButtonShine,
+  type ButtonShape,
 } from "./components/ui/button";
 export {
   StatusButton,
@@ -18,9 +19,19 @@ export {
   ButtonGroupItem,
   ButtonGroupAddon,
   ButtonGroupSeparator,
+  ButtonGroupMenuRoot,
+  ButtonGroupMenu,
+  ButtonGroupCardRoot,
+  ButtonGroupCardMenu,
   buttonGroupVariants,
   type ButtonGroupProps,
   type ButtonGroupItemProps,
+  type ButtonGroupOrientation,
+  type ButtonGroupShape,
+  type ButtonGroupMenuRootProps,
+  type ButtonGroupMenuProps,
+  type ButtonGroupCardRootProps,
+  type ButtonGroupCardMenuProps,
 } from "./components/ui/button-group";
 export {
   SplitButton,
@@ -37,8 +48,21 @@ export {
   CardTitle,
   CardDescription,
   CardContent,
+  cardVariants,
+  type CardProps,
+  type CardVariant,
+  type CardSize,
+  type CardTitleProps,
 } from "./components/ui/card";
-export { Badge, badgeVariants, type BadgeProps } from "./components/ui/badge";
+export {
+  Badge,
+  badgeVariants,
+  type BadgeProps,
+  type BadgeVariant,
+  type BadgeAppearance,
+  type BadgeSize,
+  type BadgeShape,
+} from "./components/ui/badge";
 export { Text, Heading, type TextProps, type HeadingProps } from "./components/ui/text";
 export { Label, type LabelProps } from "./components/ui/label";
 export { Input, inputVariants, type InputProps } from "./components/ui/input";
@@ -120,6 +144,8 @@ export {
   AvatarGroup,
   type AvatarGroupProps,
   type AvatarGroupItem,
+  type AvatarGroupOverlap,
+  type AvatarGroupStack,
 } from "./components/ui/avatar-group";
 export {
   AvatarStatus,
@@ -733,15 +759,27 @@ export {
   Avatar,
   AvatarImage,
   AvatarFallback,
+  AvatarBadge,
+  avatarInitials,
+  type AvatarProps,
+  type AvatarImageProps,
+  type AvatarFallbackProps,
+  type AvatarBadgeProps,
+  type AvatarAppearance,
+  type AvatarSize,
 } from "./components/ui/avatar";
 export { Separator, type SeparatorProps } from "./components/ui/separator";
 export { Spinner, type SpinnerProps } from "./components/ui/spinner";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton";
 export {
   Alert,
+  AlertIcon,
   AlertTitle,
   AlertDescription,
   type AlertProps,
+  type AlertIconProps,
+  type AlertVariant,
+  type AlertAppearance,
 } from "./components/ui/alert";
 export { Kbd, KbdGroup } from "./components/ui/kbd";
 export {
@@ -828,6 +866,9 @@ export {
   type DialogProps,
   type DialogContentProps,
   type DialogSize,
+  type DialogVariant,
+  type DialogAnimation,
+  type DialogOverlay,
 } from "./components/ui/dialog";
 export {
   Sheet,
@@ -905,6 +946,9 @@ export {
   DropdownMenuShortcut,
   type DropdownMenuProps,
   type DropdownMenuContentProps,
+  type DropdownMenuMotion,
+  type DropdownMenuVariant,
+  type DropdownMenuSize,
 } from "./components/ui/dropdown-menu";
 export {
   Tooltip,
@@ -982,6 +1026,7 @@ export {
   CollapsibleContent,
   type AccordionProps,
   type AccordionItemProps,
+  type AccordionVariant,
   type CollapsibleProps,
 } from "./components/ui/accordion";
 export {

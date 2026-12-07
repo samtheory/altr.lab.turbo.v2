@@ -58,11 +58,11 @@ export { useSelect as useSelectContext };
 
 export const selectTriggerVariants = cva(
   [
-    "inline-flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-md border border-transparent",
-    "transition-[border-color,box-shadow,background-color] duration-(--duration-slow) ease-(--ease-out)",
-    "outline-none focus-visible:duration-(--duration-base)",
+    "inline-flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-md border",
+    "transition-[border-color,background-color,opacity,color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+    "outline-none",
     "disabled:cursor-not-allowed disabled:opacity-50",
-    "aria-invalid:bg-destructive/5 aria-invalid:focus-visible:ring-destructive/30",
+    "aria-invalid:border-destructive/50 aria-invalid:bg-destructive/5",
     "[&>span]:line-clamp-1 [&>span]:text-left",
   ],
   {
@@ -74,11 +74,11 @@ export const selectTriggerVariants = cva(
       },
       variant: {
         outline:
-          "bg-muted/55 shadow-none hover:bg-muted/80 focus-visible:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/30 focus-visible:shadow-[0_0_0_1px_color-mix(in_oklch,var(--ring)_35%,transparent)] data-[state=open]:bg-background data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30",
+          "border-border/70 bg-muted/50 text-foreground hover:border-border hover:bg-muted/75 focus-visible:border-border focus-visible:bg-background data-[state=open]:border-border data-[state=open]:bg-background",
         filled:
-          "bg-muted hover:bg-muted/90 focus-visible:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/30 data-[state=open]:bg-background data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30",
+          "border-border/50 bg-muted text-foreground hover:border-border/80 hover:bg-muted/90 focus-visible:border-border focus-visible:bg-background data-[state=open]:border-border data-[state=open]:bg-background",
         ghost:
-          "bg-transparent hover:bg-accent-hover/50 focus-visible:bg-muted/40 focus-visible:ring-[3px] focus-visible:ring-ring/25",
+          "border-transparent bg-transparent text-foreground hover:border-border/40 hover:bg-accent/40 focus-visible:border-border/60 focus-visible:bg-muted/35 data-[state=open]:border-border/50 data-[state=open]:bg-muted/40",
       },
     },
     defaultVariants: { size: "md", variant: "outline" },
@@ -285,8 +285,8 @@ export function SelectTrigger({
       <ChevronDown
         aria-hidden
         className={cn(
-          "size-4 shrink-0 text-muted-foreground transition-transform duration-(--duration-fast)",
-          open && "rotate-180",
+          "size-4 shrink-0 text-muted-foreground/80 transition-[transform,opacity,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          open && "rotate-180 text-foreground/70 opacity-100",
         )}
       />
     </Comp>
@@ -438,7 +438,10 @@ function SelectPanel({
       ? triggerRef.current.offsetWidth
       : undefined;
 
-  const hidden = reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -4 };
+  const hidden = reduced
+    ? { opacity: 0 }
+    : { opacity: 0, scale: 0.96, y: -8, filter: "blur(4px)" };
+  const shown = { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" };
 
   return (
     <DismissableLayer
@@ -453,8 +456,12 @@ function SelectPanel({
     >
       <motion.div
         initial={hidden}
-        animate={present ? { opacity: 1, scale: 1, y: 0 } : hidden}
-        transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+        animate={present ? shown : hidden}
+        transition={{
+          duration: reduced ? 0.12 : 0.24,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        style={{ transformOrigin: side === "top" ? "bottom center" : "top center" }}
       >
         <div
           id={listboxId}
@@ -464,7 +471,7 @@ function SelectPanel({
           data-slot="select-content"
           data-state={present ? "open" : "closed"}
           className={cn(
-            "max-h-72 overflow-y-auto overflow-x-hidden rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+            "max-h-72 overflow-y-auto overflow-x-hidden rounded-xl border border-border/80 bg-popover/95 p-1.5 text-popover-foreground shadow-[0_12px_40px_-18px_color-mix(in_oklch,var(--foreground)_35%,transparent)] outline-none backdrop-blur-sm",
             className,
           )}
           {...props}
@@ -569,10 +576,12 @@ export function SelectItem({
       data-text-value={textValue ?? labelText}
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default select-none items-center gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm outline-none",
-        "transition-colors duration-(--duration-fast)",
-        "focus:bg-accent-hover focus:text-accent-foreground",
-        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex w-full cursor-default select-none items-center gap-2 rounded-lg py-2 pr-8 pl-2.5 text-sm outline-none",
+        "border border-transparent transition-[background-color,border-color,opacity,color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "opacity-80 hover:opacity-100",
+        "focus:border-border/40 focus:bg-accent/55 focus:text-accent-foreground focus:opacity-100",
+        "data-[state=checked]:border-border/30 data-[state=checked]:bg-accent/40 data-[state=checked]:text-foreground data-[state=checked]:opacity-100",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       onClick={(event) => {
@@ -594,11 +603,15 @@ export function SelectItem({
       {...props}
     >
       <span className="flex flex-1 items-center gap-2 truncate">{children}</span>
-      {isSelected ? (
-        <span className="absolute right-2 flex size-4 items-center justify-center">
-          <Check aria-hidden className="size-4" />
-        </span>
-      ) : null}
+      <span
+        className={cn(
+          "absolute right-2 flex size-4 items-center justify-center transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          isSelected ? "scale-100 opacity-100" : "scale-75 opacity-0",
+        )}
+        aria-hidden={!isSelected}
+      >
+        <Check aria-hidden className="size-3.5 opacity-80" />
+      </span>
     </div>
   );
 }

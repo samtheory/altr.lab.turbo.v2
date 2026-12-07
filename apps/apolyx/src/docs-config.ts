@@ -13,6 +13,8 @@ export type DocItem = {
   slug: string;
   description: string;
   status?: DocStatus;
+  /** Green tick in the sidebar when the kit surface passed its benchmark pass. */
+  benchmarked?: boolean;
   reference?: DocReferenceMeta;
 };
 
@@ -26,27 +28,66 @@ function withRef(item: DocItem): DocItem {
   return reference ? { ...item, reference } : item;
 }
 
+type DocItemOptions = {
+  status?: DocStatus;
+  benchmarked?: boolean;
+};
+
+function parseItemOptions(
+  statusOrOpts?: DocStatus | DocItemOptions,
+): DocItemOptions {
+  if (statusOrOpts == null) return {};
+  if (typeof statusOrOpts === "string") return { status: statusOrOpts };
+  return statusOrOpts;
+}
+
 const component = (
   name: string,
   title: string,
   description: string,
-  status?: DocStatus,
-): DocItem =>
-  withRef({ slug: `components/${name}`, title, description, status });
+  statusOrOpts?: DocStatus | DocItemOptions,
+): DocItem => {
+  const opts = parseItemOptions(statusOrOpts);
+  return withRef({
+    slug: `components/${name}`,
+    title,
+    description,
+    status: opts.status,
+    benchmarked: opts.benchmarked,
+  });
+};
 
 const block = (
   name: string,
   title: string,
   description: string,
-  status?: DocStatus,
-): DocItem => withRef({ slug: `blocks/${name}`, title, description, status });
+  statusOrOpts?: DocStatus | DocItemOptions,
+): DocItem => {
+  const opts = parseItemOptions(statusOrOpts);
+  return withRef({
+    slug: `blocks/${name}`,
+    title,
+    description,
+    status: opts.status,
+    benchmarked: opts.benchmarked,
+  });
+};
 
 const page = (
   name: string,
   title: string,
   description: string,
-  status?: DocStatus,
-): DocItem => withRef({ slug: `pages/${name}`, title, description, status });
+  statusOrOpts?: DocStatus | DocItemOptions,
+): DocItem => {
+  const opts = parseItemOptions(statusOrOpts);
+  return withRef({
+    slug: `pages/${name}`,
+    title,
+    description,
+    status: opts.status,
+    benchmarked: opts.benchmarked,
+  });
+};
 
 export const docsConfig: DocGroup[] = [
 {
@@ -76,18 +117,72 @@ export const docsConfig: DocGroup[] = [
         title: "All components",
         description: "Browse Base, Custom, and Background — open a card for docs and playground.",
       },
-      component("accordion", "Accordion", "Single and multiple disclosures with Collapsible."),
-      component("alert", "Alert", "Inline status message with semantic variants."),
-      component("avatar", "Avatar", "Image with a fallback that waits for load errors."),
-      component("avatar-group", "Avatar Group", "Overlapping avatars with hover lift and overflow count.", "new"),
-      component("avatar-status", "Avatar Status", "Avatar with a presence ring and status dot.", "new"),
-      component("badge", "Badge", "Short status label."),
-      component("button", "Button", "Actions with variants, sizes, loading, shiny, and status tones."),
-      component("button-group", "Button Group", "Joined button and any widget, with an optional divider."),
-      component("split-button", "Split Button", "Joined button whose icon opens a menu that grows from the trigger."),
-      component("card", "Card", "Surface with header, content, and footer."),
-      component("dialog", "Dialog", "Modal dialog with size presets, and AlertDialog."),
-      component("dropdown-menu", "Dropdown Menu", "Menu button with items, checkbox, and radio items."),
+      component(
+        "accordion",
+        "Accordion",
+        "Disclosure skins — default, outline, soft, separated, ghost, elevated.",
+        { benchmarked: true },
+      ),
+      component(
+        "alert",
+        "Alert",
+        "Inline status with soft, solid, outline, glass, and accent skins.",
+        { benchmarked: true },
+      ),
+      component(
+        "avatar",
+        "Avatar",
+        "Image with appearances, badge, DiceBear demos, and stable fallback initials.",
+        { benchmarked: true },
+      ),
+      component(
+        "avatar-group",
+        "Avatar Group",
+        "Overlapping avatars with appearance, cutout/ring stack, and hover lift.",
+        { benchmarked: true },
+      ),
+      component(
+        "avatar-status",
+        "Avatar Status",
+        "Avatar with presence status, appearance skins, and pulse.",
+        { benchmarked: true },
+      ),
+      component(
+        "badge",
+        "Badge",
+        "Status label with solid, soft, glass, accent skins, sizes, and dot.",
+        { benchmarked: true },
+      ),
+      component(
+        "button",
+        "Button",
+        "Actions with soft/glass/accent/elevated skins, icons, shiny, and status tones.",
+        { benchmarked: true },
+      ),
+      component(
+        "button-group",
+        "Button Group",
+        "Joined segments with dropdown and card menus that open under the group.",
+        { benchmarked: true },
+      ),
+      component(
+        "card",
+        "Card",
+        "Surface with soft/glass/elevated/accent skins, sizes, and interactive lift.",
+        { benchmarked: true },
+      ),
+      component(
+        "dialog",
+        "Dialog",
+        "Modal with skins, motion recipes, blur scrim, and AlertDialog.",
+        { benchmarked: true },
+      ),
+      component(
+        "dropdown-menu",
+        "Dropdown Menu",
+        "Menu with skins, sizes, motion recipes, and layout presets.",
+        { benchmarked: true },
+      ),
       component("empty-state", "Empty State", "Dashed empty surface with illustration, copy, and actions.", "new"),
       component("kbd", "Kbd", "Keyboard key hint."),
       component("popover", "Popover", "Interactive panel anchored to a trigger, with pop, slide, and fade motion."),

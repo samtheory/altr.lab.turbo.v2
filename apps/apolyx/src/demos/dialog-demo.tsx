@@ -31,10 +31,12 @@ export default function DialogDemo() {
         <DialogTrigger asChild>
           <Button variant="outline">Edit profile</Button>
         </DialogTrigger>
-        <DialogContent>
+        <DialogContent variant="elevated" blur showClose animation="pop">
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>Changes are saved when you press Save.</DialogDescription>
+            <DialogDescription>
+              Changes are saved when you press Save.
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
             <Label htmlFor="dlg-name">Name</Label>
@@ -45,7 +47,34 @@ export default function DialogDemo() {
               <Button variant="ghost">Cancel</Button>
             </DialogClose>
             <DialogClose asChild>
-              <Button onClick={() => toast.success("Profile saved")}>Save</Button>
+              <Button onClick={() => toast.success("Profile saved")}>
+                Save
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button variant="soft">Glass zoom</Button>
+        </DialogTrigger>
+        <DialogContent
+          variant="glass"
+          animation="zoom"
+          overlay="soft"
+          blur
+          showClose
+        >
+          <DialogHeader>
+            <DialogTitle>Frosted panel</DialogTitle>
+            <DialogDescription>
+              Glass skin with zoom motion and a soft blurred scrim.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button>Nice</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>
@@ -55,11 +84,12 @@ export default function DialogDemo() {
         <AlertDialogTrigger asChild>
           <Button variant="destructive">Delete project</Button>
         </AlertDialogTrigger>
-        <AlertDialogContent>
+        <AlertDialogContent variant="accent" animation="slide" overlay="strong">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this project?</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes every deployment. Clicking outside does nothing; Escape cancels.
+              This removes every deployment. Clicking outside does nothing;
+              Escape cancels.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -67,7 +97,10 @@ export default function DialogDemo() {
               <Button variant="outline">Cancel</Button>
             </AlertDialogCancel>
             <AlertDialogAction asChild>
-              <Button variant="destructive" onClick={() => toast.error("Project deleted")}>
+              <Button
+                variant="destructive"
+                onClick={() => toast.error("Project deleted")}
+              >
                 Delete
               </Button>
             </AlertDialogAction>

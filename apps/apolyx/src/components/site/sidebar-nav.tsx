@@ -7,6 +7,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@altr/apolyx";
 
 import { docHref, docsConfig, kitSurfaceCount, type DocGroup } from "@/docs-config";
+import { DocBenchmarkBadge } from "./doc-benchmark-badge";
 import { DocStatusBadge } from "./doc-status-badge";
 
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -130,7 +131,10 @@ function SidebarGroup({
                         : "text-muted-foreground before:bg-transparent hover:bg-accent/55 hover:text-foreground hover:before:bg-foreground/35",
                     )}
                   >
-                    <span className="truncate">{item.title}</span>
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className="truncate">{item.title}</span>
+                      <DocBenchmarkBadge benchmarked={item.benchmarked} />
+                    </span>
                     <DocStatusBadge status={item.status} />
                   </Link>
                 </li>

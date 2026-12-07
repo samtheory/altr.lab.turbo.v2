@@ -22,7 +22,28 @@ Render a link that looks like a button with `asChild`:
 
 ## Variants
 
-`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`, `shiny`, `status`, and `status-inset`. Sizes: `xs`, `sm`, `md`, `lg`, `icon`, and `icon-xs`. Use `buttonVariants()` to style other elements the same way.
+Core faces: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`.
+
+Skins: `soft`, `glass`, `accent`, `elevated` — tinted wash, frosted surface, primary rail, and lifted card chrome.
+
+Special: `shiny`, `status`, and `status-inset`.
+
+Sizes: `xs`, `sm`, `md`, `lg`, plus icon squares `icon-xs`, `icon-sm`, `icon`, `icon-lg`. Shapes: `rounded`, `pill`, `square`. Use `buttonVariants()` to style other elements the same way.
+
+## Icons
+
+Pass Lucide (or any) SVG as children. Leading or trailing icons sit in the label gap; icon-only buttons use an `icon*` size and need an `aria-label`.
+
+```tsx
+<Button>
+  <Sparkles />
+  Generate
+</Button>
+
+<Button size="icon" aria-label="Send email">
+  <Mail />
+</Button>
+```
 
 ## Shiny
 
@@ -51,7 +72,7 @@ Two faces for the same tones: Pending, In progress, Submitted, In review, Succes
 
 ## Tokens used
 
-`primary`, `secondary`, `destructive`, `success`, `warning`, `info`, `muted-foreground`, `status-submitted`, `status-review`, `accent`, `input`, `ring`, `radius`.
+`primary`, `secondary`, `destructive`, `success`, `warning`, `info`, `muted-foreground`, `status-submitted`, `status-review`, `accent`, `card`, `input`, `ring`, `radius`, `border`, `background`, `foreground`.
 
 ## Accessibility
 
@@ -63,10 +84,11 @@ Two faces for the same tones: Pending, In progress, Submitted, In review, Succes
 ## Props
 
 <PropsTable rows={[
-  { prop: "variant", type: "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\" | \"shiny\" | \"status\" | \"status-inset\"", default: "\"default\"", description: "Visual style." },
+  { prop: "variant", type: "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"soft\" | \"glass\" | \"accent\" | \"elevated\" | \"destructive\" | \"link\" | \"shiny\" | \"status\" | \"status-inset\"", default: "\"default\"", description: "Visual style." },
   { prop: "tone", type: "\"pending\" | \"progress\" | \"submitted\" | \"review\" | \"success\" | \"failed\" | \"expired\"", default: "\"pending\" on status faces", description: "Status color. Used by status and status-inset." },
   { prop: "shine", type: "\"rainbow\" | \"iris\" | \"ocean\" | \"lime\" | \"amber\" | \"rose\"", default: "\"rainbow\"", description: "Color of a shiny button." },
-  { prop: "size", type: "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon\" | \"icon-xs\"", default: "\"md\"", description: "Height and padding." },
+  { prop: "size", type: "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"", default: "\"md\"", description: "Height and padding, including icon-only squares." },
+  { prop: "shape", type: "\"rounded\" | \"pill\" | \"square\"", default: "\"rounded\"", description: "Corner treatment." },
   { prop: "loading", type: "boolean", default: "false", description: "Shows a spinner, disables the button, sets aria-busy." },
   { prop: "asChild", type: "boolean", default: "false", description: "Merge props onto the single child instead of rendering a button." },
 ]} />

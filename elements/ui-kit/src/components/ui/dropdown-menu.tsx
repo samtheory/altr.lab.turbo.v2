@@ -122,15 +122,48 @@ export function DropdownMenuTrigger({
   );
 }
 
-export type DropdownMenuMotion = "settle" | "expand";
+export type DropdownMenuMotion = "settle" | "expand" | "fade" | "slide" | "zoom";
+
+export type DropdownMenuVariant =
+  | "default"
+  | "soft"
+  | "outline"
+  | "glass"
+  | "elevated"
+  | "accent";
+
+export type DropdownMenuSize = "sm" | "md" | "lg";
+
+const panelVariantClass: Record<DropdownMenuVariant, string> = {
+  default:
+    "border-border/80 bg-popover/95 text-popover-foreground shadow-[0_12px_40px_-18px_color-mix(in_oklch,var(--foreground)_35%,transparent)] backdrop-blur-sm",
+  soft: "border-transparent bg-muted/95 text-foreground shadow-md",
+  outline: "border-border bg-background text-foreground shadow-sm",
+  glass:
+    "border-border/50 bg-background/70 text-foreground shadow-[0_16px_48px_-20px_color-mix(in_oklch,var(--foreground)_40%,transparent)] backdrop-blur-xl",
+  elevated:
+    "border-border/70 bg-card text-card-foreground shadow-[0_1px_0_color-mix(in_oklch,var(--foreground)_8%,transparent),0_22px_56px_-24px_color-mix(in_oklch,var(--foreground)_42%,transparent)]",
+  accent:
+    "border-border/60 bg-card text-card-foreground shadow-lg [box-shadow:inset_3px_0_0_0_var(--primary),0_16px_44px_-20px_color-mix(in_oklch,var(--foreground)_38%,transparent)]",
+};
+
+const panelSizeClass: Record<DropdownMenuSize, string> = {
+  sm: "min-w-36 rounded-lg p-1 text-[13px]",
+  md: "min-w-44 rounded-xl p-1.5 text-sm",
+  lg: "min-w-56 rounded-2xl p-2 text-sm",
+};
 
 export type DropdownMenuContentProps = React.HTMLAttributes<HTMLDivElement> & {
   side?: Side;
   align?: Align;
   sideOffset?: number;
+  /** Panel skin. */
+  variant?: DropdownMenuVariant;
+  /** Density / corner scale. */
+  size?: DropdownMenuSize;
   /**
-   * `settle` fades in place. `expand` grows from the trigger edge,
-   * starting at scale 0 so the menu opens out of the button.
+   * Open recipe. `settle` drops in; `expand` grows from the trigger edge;
+   * `fade` / `slide` / `zoom` are alternate enters. Reduced motion fades.
    */
   motion?: DropdownMenuMotion;
 };
@@ -167,11 +200,42 @@ function getItems(root: HTMLElement | null) {
   );
 }
 
+function menuHidden(
+  motionKind: DropdownMenuMotion,
+  reduced: boolean,
+  side: Side,
+): Record<string, number | string> {
+  if (reduced || motionKind === "fade") return { opacity: 0 };
+  if (motionKind === "expand") {
+    return { opacity: 0, scale: 0.92, filter: "blur(4px)" };
+  }
+  if (motionKind === "zoom") {
+    return { opacity: 0, scale: 0.88, filter: "blur(4px)" };
+  }
+  if (motionKind === "slide") {
+    const axis = side === "left" || side === "right" ? "x" : "y";
+    const sign = side === "top" || side === "left" ? 1 : -1;
+    return { opacity: 0, [axis]: sign * 12, filter: "blur(4px)" };
+  }
+  // settle
+  return { opacity: 0, scale: 0.96, y: -8, filter: "blur(4px)" };
+}
+
+function menuShown(
+  motionKind: DropdownMenuMotion,
+  reduced: boolean,
+): Record<string, number | string> {
+  if (reduced || motionKind === "fade") return { opacity: 1 };
+  return { opacity: 1, scale: 1, x: 0, y: 0, filter: "blur(0px)" };
+}
+
 function MenuPanel({
   present,
   side = "bottom",
   align = "start",
   sideOffset = 6,
+  variant = "default",
+  size = "md",
   motion: motionKind = "settle",
   className,
   children,
@@ -180,6 +244,9 @@ function MenuPanel({
   const { close, triggerRef, focusOnOpen, triggerId, contentId } = useMenu();
   const panelRef = React.useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const resolvedVariant = variant ?? "default";
+  const resolvedSize = size ?? "md";
+  const resolvedMotion = motionKind ?? "settle";
   const floating = useFloating({
     anchorRef: triggerRef,
     floatingRef: panelRef,
@@ -235,12 +302,17 @@ function MenuPanel({
     }
   };
 
-  const expand = motionKind === "expand";
-  const hidden = reduced
-    ? { opacity: 0 }
-    : expand
-      ? { opacity: 0, scale: 0 }
-      : { opacity: 0, scale: 0.97, y: -4 };
+  const expand = resolvedMotion === "expand";
+  const zoom = resolvedMotion === "zoom";
+  const hidden = menuHidden(resolvedMotion, reduced, floating.side);
+  const shown = menuShown(resolvedMotion, reduced);
+  const duration = reduced
+    ? 0.12
+    : expand || zoom
+      ? 0.26
+      : resolvedMotion === "slide"
+        ? 0.22
+        : 0.24;
 
   return (
     <DismissableLayer
@@ -252,12 +324,24 @@ function MenuPanel({
     >
       <motion.div
         initial={hidden}
-        animate={present ? { opacity: 1, scale: 1, y: 0 } : hidden}
+        animate={present ? shown : hidden}
         transition={{
-          duration: reduced ? 0 : expand ? 0.2 : 0.14,
+          duration,
           ease: [0.16, 1, 0.3, 1],
         }}
-        style={expand ? { transformOrigin: expandOrigin(floating.side, align) } : undefined}
+        style={{
+          transformOrigin: expand
+            ? expandOrigin(floating.side, align)
+            : zoom
+              ? "center center"
+              : floating.side === "top"
+                ? "bottom center"
+                : floating.side === "left"
+                  ? "right center"
+                  : floating.side === "right"
+                    ? "left center"
+                    : "top center",
+        }}
       >
         <div
           id={contentId}
@@ -266,10 +350,14 @@ function MenuPanel({
           aria-orientation="vertical"
           tabIndex={-1}
           data-slot="dropdown-menu-content"
-          data-motion={motionKind}
+          data-motion={resolvedMotion}
+          data-variant={resolvedVariant}
+          data-size={resolvedSize}
           data-state={present ? "open" : "closed"}
           className={cn(
-            "min-w-44 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+            "border outline-none",
+            panelVariantClass[resolvedVariant],
+            panelSizeClass[resolvedSize],
             className,
           )}
           {...props}
@@ -282,8 +370,15 @@ function MenuPanel({
   );
 }
 
-const itemClass =
-  "relative flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors duration-(--duration-fast) focus:bg-accent-hover focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+const itemClass = [
+  "relative flex cursor-default select-none items-center gap-2 rounded-lg px-2.5 py-2 text-sm outline-none",
+  "border border-transparent opacity-80",
+  "transition-[background-color,border-color,opacity,color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+  "hover:opacity-100 focus:border-border/40 focus:bg-accent/55 focus:text-accent-foreground focus:opacity-100",
+  "data-[state=checked]:border-border/30 data-[state=checked]:bg-accent/40 data-[state=checked]:opacity-100",
+  "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+  "[&_svg]:size-4 [&_svg]:shrink-0",
+].join(" ");
 
 type ItemBaseProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> & {
   disabled?: boolean;

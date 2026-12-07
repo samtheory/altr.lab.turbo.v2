@@ -3,7 +3,7 @@
   "name": "button-group",
   "type": "ui",
   "title": "Button Group",
-  "description": "Joined button and any widget, with an optional divider",
+  "description": "Joined segments with soft/glass/elevated skins, dropdown and card menus",
   "files": [
     {
       "path": "src/components/ui/button-group.tsx",
@@ -11,8 +11,9 @@
     }
   ],
   "dependencies": {
-    "class-variance-authority": "^0.7.1"
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^0.525.0"
   },
-  "registryDependencies": ["button", "utils"],
+  "registryDependencies": ["button", "dropdown-menu", "popover", "utils"],
   "docs": "components/button-group"
 }

@@ -3,7 +3,7 @@
   "name": "dropdown-menu",
   "type": "ui",
   "title": "Dropdown Menu",
-  "description": "Menu button with items, checkbox, radio",
+  "description": "Menu with skins, sizes, motion, items, checkbox, radio",
   "files": [
     {
       "path": "src/components/ui/dropdown-menu.tsx",

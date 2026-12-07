@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Mail, Sparkles } from "lucide-react";
 
 import { themeFamilies } from "../../theme";
 import { Button, buttonShines, buttonTones } from "./button";
@@ -17,6 +18,10 @@ const meta = {
         "outline",
         "secondary",
         "ghost",
+        "soft",
+        "glass",
+        "accent",
+        "elevated",
         "link",
         "shiny",
         "status",
@@ -25,7 +30,20 @@ const meta = {
     },
     size: {
       control: "select",
-      options: ["default", "sm", "md", "lg", "icon"],
+      options: [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "icon-xs",
+        "icon-sm",
+        "icon",
+        "icon-lg",
+      ],
+    },
+    shape: {
+      control: "select",
+      options: ["rounded", "pill", "square"],
     },
   },
 } satisfies Meta<typeof Button>;
@@ -51,6 +69,41 @@ export const Outline: Story = {
     variant: "outline",
     children: "Outline",
   },
+};
+
+export const SoftGlassAccent: Story = {
+  name: "Soft / glass / accent / elevated",
+  args: { children: "Button" },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="soft">Soft</Button>
+      <Button variant="glass">Glass</Button>
+      <Button variant="accent">Accent</Button>
+      <Button variant="elevated">Elevated</Button>
+    </div>
+  ),
+};
+
+export const WithIcon: Story = {
+  args: { children: "Generate" },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button>
+        <Sparkles aria-hidden />
+        Generate
+      </Button>
+      <Button variant="outline" shape="pill">
+        Continue
+        <Sparkles aria-hidden />
+      </Button>
+      <Button size="icon" aria-label="Mail">
+        <Mail aria-hidden />
+      </Button>
+      <Button size="icon-sm" variant="glass" shape="pill" aria-label="Add">
+        <Sparkles aria-hidden />
+      </Button>
+    </div>
+  ),
 };
 
 export const Destructive: Story = {
@@ -79,6 +132,10 @@ const variants = [
   "secondary",
   "outline",
   "ghost",
+  "soft",
+  "glass",
+  "accent",
+  "elevated",
   "destructive",
   "link",
 ] as const;

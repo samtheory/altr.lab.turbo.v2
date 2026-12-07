@@ -7,7 +7,7 @@
 ## Usage
 
 ```tsx
-<Accordion type="single" collapsible defaultValue="schema">
+<Accordion type="single" collapsible defaultValue="schema" variant="default">
   <AccordionItem value="schema">
     <AccordionTrigger>Schema</AccordionTrigger>
     <AccordionContent>Tables and columns.</AccordionContent>
@@ -16,6 +16,19 @@
 ```
 
 `type="multiple"` takes `string[]` for `value` / `defaultValue`. `Collapsible` is a single disclosure without grouping.
+
+## Variants
+
+| Variant | Feel |
+|---|---|
+| `default` | Classic hairline dividers (ship default) |
+| `outline` | Soft bordered panel |
+| `soft` | Muted chips with gaps |
+| `separated` | Individual bordered cards |
+| `ghost` | Minimal hover wash |
+| `elevated` | Display type + lifted open state |
+
+Pick a skin on the root — items, triggers, and content inherit it.
 
 ## Anatomy
 
@@ -26,5 +39,6 @@
 <PropsTable title="Accordion" rows={[
   { prop: "type", type: "\"single\" | \"multiple\"", default: "\"single\"", description: "One open item or many." },
   { prop: "collapsible", type: "boolean", default: "true", description: "Allow closing the open item when type is single." },
+  { prop: "variant", type: "AccordionVariant", default: "\"default\"", description: "Visual skin — default keeps the classic list." },
   { prop: "value", type: "string | string[]", description: "Controlled open value(s)." },
 ]} />

@@ -2,24 +2,58 @@
 
 ## Installation
 
-<InstallTabs name="alert" exports="Alert, AlertTitle, AlertDescription" />
+<InstallTabs name="alert" exports="Alert, AlertIcon, AlertTitle, AlertDescription" />
+
 
 ## Usage
 
 ```tsx
-<Alert variant="warning">
+import { Rocket, Sparkles } from "lucide-react"
+
+{/* Built-in semantic icon for the variant */}
+<Alert variant="warning" appearance="soft">
+  <AlertIcon />
   <AlertTitle>Storage almost full</AlertTitle>
   <AlertDescription>Free up space to keep syncing.</AlertDescription>
+</Alert>
+
+{/* Custom Lucide icon — any React node works */}
+<Alert variant="info">
+  <AlertIcon>
+    <Sparkles />
+  </AlertIcon>
+  <AlertTitle>Tip</AlertTitle>
+  <AlertDescription>Compose the icon slot with any SVG.</AlertDescription>
+</Alert>
+
+<Alert variant="success">
+  <AlertIcon>
+    <Rocket />
+  </AlertIcon>
+  <AlertTitle>Shipped</AlertTitle>
+  <AlertDescription>Match the icon to the message.</AlertDescription>
 </Alert>
 ```
 
 ## Anatomy
 
-`Alert` → `AlertTitle` + `AlertDescription`.
+`Alert` → optional `AlertIcon` → `AlertTitle` + `AlertDescription`.
+
+Empty `<AlertIcon />` uses the built-in semantic icon. Pass children (Lucide, custom SVG, etc.) to replace it — custom icons inherit the **variant color** by default; override with Tailwind (`className="text-amber-500"` on `AlertIcon` or the icon). Use the Customize rail **Icon** control to try presets. The `icon` prop remains as a shorthand (`icon` / `icon={<Sparkles />}`).
 
 ## Variants
 
-`default`, `success`, `warning`, `info`, `destructive`.
+Semantic color: `default`, `success`, `warning`, `info`, `destructive`.
+
+## Appearances
+
+| Appearance | Feel |
+|---|---|
+| `soft` | Tinted wash (ship default) |
+| `solid` | Filled semantic surface |
+| `outline` | Border only |
+| `glass` | Frosted translucent panel |
+| `accent` | Left color stripe |
 
 ## Accessibility
 
@@ -28,5 +62,12 @@ The `destructive` variant uses `role="alert"` (announced immediately); every oth
 ## Props
 
 <PropsTable rows={[
-  { prop: "variant", type: "\"default\" | \"success\" | \"warning\" | \"info\" | \"destructive\"", default: "\"default\"", description: "Semantic color." },
+  { prop: "variant", type: "AlertVariant", default: "\"default\"", description: "Semantic color." },
+  { prop: "appearance", type: "AlertAppearance", default: "\"soft\"", description: "Visual skin — soft keeps the classic tint." },
+  { prop: "icon", type: "boolean | ReactNode", default: "false", description: "Shorthand for AlertIcon — prefer the AlertIcon child for composition." },
+]} />
+
+<PropsTable title="AlertIcon" rows={[
+  { prop: "children", type: "ReactNode", description: "Custom icon. Omit to use the semantic default for the alert variant. Inherits variant color until you set a Tailwind text-* class." },
+  { prop: "className", type: "string", description: "Style the icon wrapper — e.g. text-amber-500 to override the variant tone." },
 ]} />

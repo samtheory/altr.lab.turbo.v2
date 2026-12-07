@@ -16,6 +16,11 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   SplitButton,
   SplitButtonAction,
   SplitButtonMenu,
@@ -77,6 +82,21 @@ export function ComponentPlayground({
   );
   const [jsxCopied, setJsxCopied] = React.useState(false);
   const [importCopied, setImportCopied] = React.useState(false);
+
+  // Reset when switching demos; fill any new default keys after HMR.
+  React.useEffect(() => {
+    if (!schema) {
+      setValues({});
+      return;
+    }
+    setValues((prev) => {
+      const next: PlaygroundValues = { ...schema.defaults };
+      for (const key of Object.keys(schema.defaults)) {
+        if (key in prev) next[key] = prev[key]!;
+      }
+      return next;
+    });
+  }, [name, schema]);
 
   const setValue = React.useCallback((key: string, value: string | boolean) => {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -229,23 +249,17 @@ export function ComponentPlayground({
       <TabsContent value="preview" className="mt-0 border-0 p-0 outline-none">
         <div
           className={cn(
-            "grid gap-0",
+            "grid min-h-80 items-stretch gap-0",
             schema ? "lg:grid-cols-[minmax(0,1fr)_220px]" : "grid-cols-1",
           )}
         >
-          <div
-            className={cn(
-              "relative overflow-auto border-b border-border/70 p-6 lg:border-b-0 lg:border-r",
-              name === "toast-demo" ? "min-h-80" : "min-h-56",
-            )}
-          >
+          <div className="relative flex min-h-80 flex-col overflow-auto border-b border-border/70 p-6 lg:border-b-0 lg:border-r">
             <div
               className={cn(
-                "@container mx-auto flex min-h-44 w-full min-w-0 flex-wrap gap-4 rounded-xl border border-dashed border-border/80 bg-background p-6 transition-[max-width] duration-300 ease-out motion-reduce:transition-none",
+                "@container mx-auto flex h-full min-h-72 w-full min-w-0 flex-1 flex-wrap gap-4 rounded-xl border border-dashed border-border/80 bg-background p-6 transition-[max-width] duration-300 ease-out motion-reduce:transition-none",
                 align === "center"
-                  ? "items-center justify-center"
-                  : "items-start justify-start",
-                name === "toast-demo" && "h-full min-h-72 items-stretch",
+                  ? "items-center justify-center content-center"
+                  : "items-start justify-start content-start",
               )}
               style={{ maxWidth: stageWidth }}
             >
@@ -295,31 +309,46 @@ function CustomizePanel({
   setValue: (key: string, value: string | boolean) => void;
 }) {
   return (
-    <aside className="apolyx-rail max-h-[420px] space-y-4 overflow-y-auto bg-muted/15 p-4">
-      <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+    <aside className="apolyx-rail flex h-full min-h-80 flex-col space-y-4 overflow-y-auto bg-muted/15 p-4">
+      <p className="shrink-0 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
         Customize
       </p>
       <div className="space-y-4">
         {controls.map((control) => {
+          if (control.when && !control.when(values)) return null;
           if (control.kind === "enum") {
             const id = `pg-${control.key}`;
+            const raw = values[control.key];
+            const optionValues = control.options.map((option) => option.value);
+            const selected =
+              typeof raw === "string" && optionValues.includes(raw)
+                ? raw
+                : (control.options[0]?.value ?? "");
+            const selectedLabel =
+              control.options.find((option) => option.value === selected)
+                ?.label ?? selected;
             return (
               <div key={control.key} className="space-y-1.5">
                 <Label htmlFor={id} className="text-xs">
                   {control.label}
                 </Label>
-                <select
-                  id={id}
-                  className="flex h-8 w-full rounded-md border border-input bg-background px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  value={String(values[control.key] ?? "")}
-                  onChange={(event) => setValue(control.key, event.target.value)}
+                <Select
+                  value={selected}
+                  onValueChange={(next) => setValue(control.key, next)}
+                  size="sm"
                 >
-                  {control.options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
+                  <SelectTrigger id={id} className="w-full" aria-label={control.label}>
+                    {/* Fallback label until SelectItems mount and register. */}
+                    <SelectValue placeholder={selectedLabel} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {control.options.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             );
           }
@@ -350,7 +379,7 @@ function CustomizePanel({
                 placeholder={control.placeholder}
                 value={String(values[control.key] ?? "")}
                 onChange={(event) => setValue(control.key, event.target.value)}
-                className="flex h-8 w-full rounded-md border border-input bg-background px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex h-8 w-full rounded-md border border-border/70 bg-muted/50 px-2 text-xs outline-none transition-[border-color,background-color,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-border hover:bg-muted/75 focus-visible:border-border focus-visible:bg-background"
               />
             </div>
           );

@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { X } from "lucide-react";
+import { motion, type Transition } from "motion/react";
 
 import { cn } from "../../lib/utils";
 import { useReducedMotion } from "../../motion/use-reduced-motion";
@@ -43,9 +44,87 @@ const dialogSizes = {
 
 export type DialogSize = keyof typeof dialogSizes;
 
+export type DialogVariant =
+  | "default"
+  | "soft"
+  | "outline"
+  | "glass"
+  | "elevated"
+  | "accent";
+
+export type DialogAnimation = "pop" | "fade" | "zoom" | "slide";
+
+export type DialogOverlay = "dim" | "soft" | "strong" | "clear";
+
+const panelVariantClass: Record<DialogVariant, string> = {
+  default: "border-border bg-popover text-popover-foreground shadow-lg",
+  soft: "border-transparent bg-muted/90 text-foreground shadow-md",
+  outline: "border-border bg-background text-foreground shadow-sm",
+  glass:
+    "border-border/50 bg-background/70 text-foreground shadow-lg backdrop-blur-xl",
+  elevated:
+    "border-border/70 bg-card text-card-foreground shadow-[0_1px_0_color-mix(in_oklch,var(--foreground)_8%,transparent),0_28px_64px_-28px_color-mix(in_oklch,var(--foreground)_48%,transparent)]",
+  accent:
+    "border-border/60 bg-card text-card-foreground shadow-lg [box-shadow:inset_3px_0_0_0_var(--primary),0_18px_48px_-20px_color-mix(in_oklch,var(--foreground)_40%,transparent)]",
+};
+
+const overlayClass: Record<DialogOverlay, string> = {
+  dim: "bg-foreground/40",
+  soft: "bg-foreground/25",
+  strong: "bg-foreground/60",
+  clear: "bg-transparent",
+};
+
+function panelHidden(
+  animation: DialogAnimation,
+  reduced: boolean,
+): Record<string, number> {
+  if (reduced || animation === "fade") return { opacity: 0 };
+  if (animation === "zoom") return { opacity: 0, scale: 0.88 };
+  if (animation === "slide") return { opacity: 0, y: 28 };
+  return { opacity: 0, scale: 0.96, y: 8 };
+}
+
+function panelShown(
+  animation: DialogAnimation,
+  reduced: boolean,
+): Record<string, number> {
+  if (reduced || animation === "fade") return { opacity: 1 };
+  if (animation === "zoom") return { opacity: 1, scale: 1 };
+  if (animation === "slide") return { opacity: 1, y: 0 };
+  return { opacity: 1, scale: 1, y: 0 };
+}
+
+function panelTransition(
+  animation: DialogAnimation,
+  reduced: boolean,
+  present: boolean,
+): Transition {
+  if (reduced || animation === "fade") {
+    return { duration: 0.14 };
+  }
+  if (animation === "zoom" && present) {
+    return { type: "spring", stiffness: 420, damping: 32, mass: 0.85 };
+  }
+  if (animation === "slide" && present) {
+    return { type: "spring", stiffness: 380, damping: 36, mass: 0.9 };
+  }
+  return { duration: 0.18, ease: [0.16, 1, 0.3, 1] };
+}
+
 export type DialogContentProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Max width preset. `full` fills the viewport minus a small gutter. */
   size?: DialogSize;
+  /** Panel skin. */
+  variant?: DialogVariant;
+  /** Enter / exit recipe. Reduced motion always fades. */
+  animation?: DialogAnimation;
+  /** Soft blur on the scrim. */
+  blur?: boolean;
+  /** Scrim strength. */
+  overlay?: DialogOverlay;
+  /** Corner close control. */
+  showClose?: boolean;
 };
 
 export type DialogProps = {
@@ -117,20 +196,27 @@ export function DialogContent({
   className,
   children,
   size = "md",
+  variant = "default",
+  animation = "pop",
+  blur = false,
+  overlay = "dim",
+  showClose = false,
   ...props
 }: DialogContentProps) {
   const { open, setOpen, titleId, descriptionId, contentId, alert } =
     useDialog();
   const reduced = useReducedMotion();
+  const resolvedVariant = variant ?? "default";
+  const resolvedAnimation = animation ?? "pop";
+  const resolvedOverlay = overlay ?? "dim";
 
   React.useEffect(() => {
     if (!open) return;
     return lockScroll();
   }, [open]);
 
-  const hidden = reduced
-    ? { opacity: 0 }
-    : { opacity: 0, scale: 0.96, y: 8 };
+  const hidden = panelHidden(resolvedAnimation, reduced);
+  const shown = panelShown(resolvedAnimation, reduced);
 
   return (
     <Presence present={open}>
@@ -139,10 +225,16 @@ export function DialogContent({
           <motion.div
             aria-hidden
             data-slot="dialog-overlay"
-            className="fixed inset-0 z-50 bg-foreground/40"
+            data-blur={blur ? "true" : "false"}
+            data-overlay={resolvedOverlay}
+            className={cn(
+              "fixed inset-0 z-50",
+              overlayClass[resolvedOverlay],
+              blur && "backdrop-blur-md",
+            )}
             initial={{ opacity: 0 }}
             animate={{ opacity: present ? 1 : 0 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
           />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <DismissableLayer
@@ -155,8 +247,17 @@ export function DialogContent({
                 <motion.div
                   className={size === "full" ? "h-full" : undefined}
                   initial={hidden}
-                  animate={present ? { opacity: 1, scale: 1, y: 0 } : hidden}
-                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  animate={present ? shown : hidden}
+                  transition={panelTransition(
+                    resolvedAnimation,
+                    reduced,
+                    present,
+                  )}
+                  style={
+                    resolvedAnimation === "zoom" || resolvedAnimation === "pop"
+                      ? { transformOrigin: "center center" }
+                      : undefined
+                  }
                 >
                   <div
                     id={contentId}
@@ -167,14 +268,25 @@ export function DialogContent({
                     data-slot="dialog-content"
                     data-state={present ? "open" : "closed"}
                     data-size={size}
+                    data-variant={resolvedVariant}
+                    data-animation={resolvedAnimation}
                     className={cn(
-                      "w-full rounded-xl border border-border bg-popover p-6 text-popover-foreground shadow-lg",
+                      "relative w-full rounded-xl border p-6",
+                      panelVariantClass[resolvedVariant],
                       size === "full" && "flex h-full flex-col overflow-auto",
                       className,
                     )}
                     {...props}
                   >
                     {children}
+                    {showClose ? (
+                      <DialogClose
+                        aria-label="Close"
+                        className="absolute top-4 right-4 inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
+                      >
+                        <X className="size-4" aria-hidden />
+                      </DialogClose>
+                    ) : null}
                   </div>
                 </motion.div>
               </FocusScope>

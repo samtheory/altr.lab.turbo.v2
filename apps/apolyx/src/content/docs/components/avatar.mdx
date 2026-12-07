@@ -2,20 +2,41 @@
 
 ## Installation
 
-<InstallTabs name="avatar" exports="Avatar, AvatarImage, AvatarFallback" />
+<InstallTabs name="avatar" exports="Avatar, AvatarImage, AvatarFallback, AvatarBadge" />
 
 ## Usage
 
 ```tsx
-<Avatar>
-  <AvatarImage src={user.image} alt={user.name} />
+import { Avatar, AvatarImage, AvatarFallback, AvatarBadge } from "@altr/apolyx"
+
+const src = `https://api.dicebear.com/11.x/jonna/svg?seed=${encodeURIComponent(user.name)}`
+
+<Avatar appearance="ring" size="lg">
+  <AvatarImage src={src} alt={user.name} />
   <AvatarFallback>{initials(user.name)}</AvatarFallback>
+  <AvatarBadge tone="success">3</AvatarBadge>
 </Avatar>
 ```
 
+Demos use [DiceBear](https://www.dicebear.com/) — change `seed` for a new face. Use **Appearance** for chrome (ring, half, glass, …) and **Face** for the illustration style.
+
+When the image fails to load, empty `<AvatarFallback />` shows the first two letters from `AvatarImage` `alt` or `title`, centered. You can still pass explicit children to override.
+
 ## Anatomy
 
-`Avatar` → `AvatarImage` + `AvatarFallback`. The fallback shows until the image loads, and stays if it fails.
+`Avatar` → clipped media (`AvatarImage` + `AvatarFallback`) + optional `AvatarBadge` outside the clip.
+
+## Appearances
+
+| Appearance | Feel |
+|---|---|
+| `soft` | Plain circle (default) |
+| `ring` | Offset ring |
+| `half` | Partial primary arc |
+| `glass` | Frosted edge |
+| `solid` | Primary fill (fallback) |
+| `outline` | Border frame |
+| `squircle` | Soft square |
 
 ## Accessibility
 
@@ -23,6 +44,15 @@ Always give `AvatarImage` an `alt`. If the avatar sits next to the person's name
 
 ## Props
 
+<PropsTable rows={[
+  { prop: "appearance", type: "AvatarAppearance", default: "\"soft\"", description: "Chrome / skin around the face." },
+  { prop: "size", type: "\"sm\" | \"md\" | \"lg\" | \"xl\"", default: "\"md\"", description: "Built-in size scale." },
+]} />
+
 <PropsTable title="AvatarFallback" rows={[
   { prop: "delayMs", type: "number", description: "Wait before showing the fallback, to avoid a flash on fast loads." },
+]} />
+
+<PropsTable title="AvatarBadge" rows={[
+  { prop: "tone", type: "default | primary | success | warning | destructive | info", default: "\"primary\"", description: "Badge color." },
 ]} />
