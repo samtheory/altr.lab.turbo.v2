@@ -13,6 +13,7 @@ import {
   spinnerPlayground,
   stampPlayground,
   switchPlayground,
+  toastPlayground,
   diffViewerPlayground,
 } from "./pilots";
 import type { PlaygroundSchema } from "./types";
@@ -30,6 +31,7 @@ const playgrounds: PlaygroundSchema[] = [
   skeletonPlayground,
   checkboxPlayground,
   stampPlayground,
+  toastPlayground,
   diffViewerPlayground,
 ];
 

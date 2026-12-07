@@ -91,7 +91,9 @@ export function ProjectSwitcher() {
           aria-label="Active project"
           className="h-8 w-[min(100%,12rem)] sm:w-44"
         >
-          <SelectValue placeholder="Project" />
+          <SelectValue placeholder="Project">
+            <span className="font-mono text-xs">{activeSlug}</span>
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {projects.map((project) => (

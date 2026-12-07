@@ -1,5 +1,7 @@
 "use client";
 
+import * as React from "react";
+
 import {
   Alert,
   AlertDescription,
@@ -22,6 +24,11 @@ import {
   Stamp,
   Switch,
   DiffViewer,
+  toast,
+  type ToastAnimation,
+  type ToastAppearance,
+  type ToastPosition,
+  type ToastStackMode,
 } from "@altr/apolyx";
 
 import type { PlaygroundSchema, PlaygroundValues } from "./types";
@@ -627,6 +634,200 @@ const DIFF_DEMO = [
   { type: "add" as const, text: "  return `Hello, ${name}!`;", newNo: 2 },
   { type: "context" as const, text: "}", oldNo: 3, newNo: 3 },
 ];
+
+function ToastPlaygroundLive({ values }: { values: PlaygroundValues }) {
+  const position = str(values, "position", "bottom-right") as ToastPosition;
+  const stack = str(values, "stack", "expanded") as ToastStackMode;
+  const animation = str(values, "animation", "default") as ToastAnimation;
+  const appearance = str(values, "appearance", "default") as ToastAppearance;
+  const persist = bool(values, "persist");
+  const closable = bool(values, "closable");
+  const progress = bool(values, "progress");
+  const showIcon = bool(values, "showIcon");
+  const showIndicator = bool(values, "showIndicator");
+  const expandable = bool(values, "expandable");
+  const durationRaw = Number(str(values, "duration", "4000"));
+  const duration =
+    Number.isFinite(durationRaw) && durationRaw > 0 ? durationRaw : 4000;
+
+  React.useEffect(() => {
+    toast.configure({
+      position,
+      stack,
+      animation,
+      appearance,
+      persist,
+      closable,
+      progress: persist ? false : progress,
+      showIcon,
+      showIndicator,
+      expandable,
+      duration,
+    });
+  }, [
+    position,
+    stack,
+    animation,
+    appearance,
+    persist,
+    closable,
+    progress,
+    showIcon,
+    showIndicator,
+    expandable,
+    duration,
+  ]);
+
+  return (
+    <div className="flex min-h-44 w-full flex-1 flex-wrap content-center items-center justify-center gap-2 self-stretch">
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          toast.success("Saved", {
+            description: "Playground toast",
+            content: expandable ? (
+              <p className="text-xs">Extra expandable detail.</p>
+            ) : undefined,
+          })
+        }
+      >
+        Success
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => toast.error("Failed", { description: "Try again" })}
+      >
+        Error
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() =>
+          toast.promise(new Promise((r) => setTimeout(r, 1400)), {
+            loading: "Publishing…",
+            success: "Published",
+            error: "Publish failed",
+          })
+        }
+      >
+        Promise
+      </Button>
+      <Button variant="ghost" size="sm" onClick={() => toast.dismiss()}>
+        Dismiss
+      </Button>
+    </div>
+  );
+}
+
+export const toastPlayground: PlaygroundSchema = {
+  id: "toast-demo",
+  component: "Toaster",
+  installName: "toast",
+  docsPath: "/docs/components/toast",
+  controls: [
+    {
+      kind: "enum",
+      key: "position",
+      label: "Position",
+      options: [
+        "top-left",
+        "top-center",
+        "top-right",
+        "bottom-left",
+        "bottom-center",
+        "bottom-right",
+      ].map((value) => ({ value, label: value })),
+    },
+    {
+      kind: "enum",
+      key: "stack",
+      label: "Stack",
+      options: [
+        { value: "expanded", label: "expanded" },
+        { value: "collapsed", label: "collapsed" },
+      ],
+    },
+    {
+      kind: "enum",
+      key: "animation",
+      label: "Animation",
+      options: [
+        { value: "default", label: "default" },
+        { value: "liquid", label: "liquid" },
+      ],
+    },
+    {
+      kind: "enum",
+      key: "appearance",
+      label: "Appearance",
+      options: ["default", "soft", "solid", "glass"].map((value) => ({
+        value,
+        label: value,
+      })),
+    },
+    {
+      kind: "enum",
+      key: "duration",
+      label: "Duration",
+      options: [
+        { value: "2000", label: "2s" },
+        { value: "4000", label: "4s" },
+        { value: "6000", label: "6s" },
+        { value: "8000", label: "8s" },
+      ],
+    },
+    { kind: "boolean", key: "persist", label: "Stay open (no auto-dismiss)" },
+    { kind: "boolean", key: "closable", label: "Show dismiss" },
+    { kind: "boolean", key: "progress", label: "Progress" },
+    { kind: "boolean", key: "showIcon", label: "Icons" },
+    { kind: "boolean", key: "showIndicator", label: "Side indicator" },
+    { kind: "boolean", key: "expandable", label: "Expandable" },
+  ],
+  defaults: {
+    position: "bottom-right",
+    stack: "expanded",
+    animation: "default",
+    appearance: "default",
+    duration: "4000",
+    persist: false,
+    closable: true,
+    progress: false,
+    showIcon: true,
+    showIndicator: false,
+    expandable: false,
+  },
+  render(values) {
+    return <ToastPlaygroundLive values={values} />;
+  },
+  toJsx(values) {
+    const defaults = toastPlayground.defaults;
+    const persist = bool(values, "persist");
+    const duration = str(values, "duration", "4000");
+    return `<Toaster${attr("position", str(values, "position"), defaults)}${attr(
+      "stack",
+      str(values, "stack"),
+      defaults,
+    )}${attr("animation", str(values, "animation"), defaults)}${attr(
+      "appearance",
+      str(values, "appearance"),
+      defaults,
+    )    }${
+      persist
+        ? " persist"
+        : duration !== "4000"
+          ? ` duration={${duration}}`
+          : ""
+    }${bool(values, "closable") ? "" : " closable={false}"}${attr(
+      "progress",
+      bool(values, "progress") || undefined,
+    )}${attr(
+      "showIndicator",
+      bool(values, "showIndicator") || undefined,
+    )}${attr("expandable", bool(values, "expandable") || undefined)} />`;
+  },
+};
 
 export const diffViewerPlayground: PlaygroundSchema = {
   id: "diff-viewer-demo",

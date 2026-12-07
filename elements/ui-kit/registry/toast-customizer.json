@@ -1,0 +1,25 @@
+{
+  "$schema": "./schema.json",
+  "name": "toast-customizer",
+  "type": "ui",
+  "title": "Toast Customizer",
+  "description": "Settings panel for Toaster defaults",
+  "files": [
+    {
+      "path": "src/components/ui/toast-customizer.tsx",
+      "target": "toast-customizer.tsx"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": [
+    "toast",
+    "button",
+    "input",
+    "label",
+    "select",
+    "separator",
+    "switch-field",
+    "utils"
+  ],
+  "docs": "components/toast"
+}

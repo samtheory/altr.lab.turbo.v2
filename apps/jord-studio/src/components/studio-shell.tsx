@@ -269,7 +269,8 @@ function StudioShellFrame({
         </Link>
         <ProjectSwitcher />
         <span className="hidden text-xs text-muted-foreground xl:inline">
-          libSQL · table <code className="font-mono">records</code>
+          Postgres · project{" "}
+          <code className="font-mono">{projectSlug}</code>
         </span>
         <div className="ml-auto flex items-center gap-1">
           <Button
@@ -368,8 +369,11 @@ function StudioShellFrame({
           {contextual === "tables" ? <WorkspaceTabsStrip /> : null}
           <StudioContent>{children}</StudioContent>
 
-          {/* Desktop inspector overlays content only — no layout shift */}
-          <div className="absolute inset-0 hidden lg:block">
+          {/* Desktop inspector overlays content only — no layout shift.
+              pointer-events-none so this full-bleed shell never blocks the
+              form/table underneath when the inspector is closed; StudioInspector
+              re-enables pointer-events on its backdrop + panel. */}
+          <div className="pointer-events-none absolute inset-0 hidden lg:block">
             <StudioInspector
               onDismiss={dismissInspector}
               labelledBy={INSPECTOR_TITLE_ID}

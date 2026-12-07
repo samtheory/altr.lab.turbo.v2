@@ -2,22 +2,51 @@
 
 ## Installation
 
-<InstallTabs name="toast" exports="Toaster, toast" />
+<InstallTabs name="toast" exports="Toaster, toast, ToastCustomizer" />
 
 ## Usage
 
-Render one `Toaster` near the root, then call `toast` from anywhere — no provider or hook needed.
+Render one `Toaster` near the root. Call `toast` from anywhere. Optional `ToastCustomizer` edits the same live defaults the Toaster reads.
 
 ```tsx
 // layout.tsx
-<Toaster />
+<Toaster
+  position="bottom-right"
+  stack="expanded"
+  animation="default"
+  appearance="default"
+  progress={false}
+  showIcon
+  showIndicator={false}
+  expandable={false}
+/>
 
 // anywhere
 toast.success("Saved");
-toast.error("Upload failed", { description: "File is larger than 10 MB" });
-toast.promise(save(), { loading: "Saving…", success: "Saved", error: "Could not save" });
+toast.error("Upload failed", {
+  description: "File is larger than 10 MB",
+  content: <RetryButton />,
+  progress: true,
+  animation: "liquid",
+});
+toast.promise(save(), {
+  loading: "Saving…",
+  success: "Saved",
+  error: "Could not save",
+});
 toast.dismiss(id);
+
+// sandbox / settings
+<ToastCustomizer />
 ```
+
+## Global vs per-toast
+
+| Concern | `Toaster` / `toast.configure` | `toast(..., options)` |
+|---|---|---|
+| Position, stack, max | Yes (layout only) | No |
+| Animation, appearance, duration, progress, icons, side indicator, expandable | Defaults | Override per toast |
+| Title, description, `content` | — | Per toast |
 
 ## API
 
@@ -26,21 +55,41 @@ toast.dismiss(id);
 | `toast(title, options?)` | Neutral toast; returns its id |
 | `toast.success` / `.error` / `.warning` / `.info` | Variant with an icon |
 | `toast.loading(title)` | Stays until updated or dismissed |
-| `toast.promise(promise, messages)` | Loading, then success or error in place |
+| `toast.promise(promise, messages, options?)` | Loading, then success or error in place |
+| `toast.configure(partial)` | Update live toaster defaults |
 | `toast.dismiss(id?)` | Dismiss one, or all |
-
-Options: `id` (update an existing toast), `description`, `duration` in ms (`Infinity` to persist; default 4000).
+| `ToastCustomizer` | Controlled panel for the defaults above |
 
 ## Accessibility
 
 - The Toaster is a labelled region; press **F8** to move focus to it.
 - Toasts use `role="status"` with polite announcements; errors use `role="alert"` (assertive).
-- Timers pause while the pointer is over the region or focus is inside it.
-- Swipe right to dismiss on touch. Under reduced motion toasts only fade.
+- Timers and progress pause while the pointer is over the region or focus is inside it.
+- Collapsed stacks expand on hover/focus.
+- Swipe toward the outer edge to dismiss on touch. Under reduced motion, toasts only fade.
 
 ## Props
 
 <PropsTable title="Toaster" rows={[
+  { prop: "position", type: "ToastPosition", default: "bottom-right", description: "top/bottom × left/center/right." },
+  { prop: "stack", type: "\"expanded\" | \"collapsed\"", default: "expanded", description: "Gap list, or piled stack that expands on hover." },
   { prop: "max", type: "number", default: "3", description: "Visible toasts; the rest wait in the queue." },
-  { prop: "className", type: "string", description: "Position or width overrides." },
+  { prop: "animation", type: "\"default\" | \"liquid\"", default: "default", description: "Slide/fade vs springy liquid enter/exit." },
+  { prop: "appearance", type: "\"default\" | \"soft\" | \"solid\" | \"glass\"", default: "default", description: "Surface skin from semantic tokens." },
+  { prop: "duration", type: "number", default: "4000", description: "Default ms; Infinity persists. Loading defaults to Infinity." },
+  { prop: "persist", type: "boolean", default: "false", description: "Stay open — no auto-dismiss (same as duration Infinity)." },
+  { prop: "closable", type: "boolean", default: "true", description: "Show the dismiss (X) button." },
+  { prop: "progress", type: "boolean", default: "false", description: "Bottom fill bar; dismisses when complete." },
+  { prop: "showIcon", type: "boolean", default: "true", description: "Variant icons." },
+  { prop: "showIndicator", type: "boolean", default: "false", description: "Left accent stripe by type." },
+  { prop: "expandable", type: "boolean", default: "false", description: "Collapse description/content behind a chevron." },
+  { prop: "className", type: "string", description: "Width or positioning escape hatch." },
+]} />
+
+<PropsTable title="ToastCustomizer" rows={[
+  { prop: "value", type: "ToasterProps", description: "Controlled config." },
+  { prop: "defaultValue", type: "ToasterProps", description: "Uncontrolled initial config." },
+  { prop: "onChange", type: "(config) => void", description: "Fires when a control changes." },
+  { prop: "syncStore", type: "boolean", default: "true", description: "Push into the shared toaster config store." },
+  { prop: "showFireButtons", type: "boolean", default: "true", description: "Sandbox fire / promise / dismiss controls." },
 ]} />

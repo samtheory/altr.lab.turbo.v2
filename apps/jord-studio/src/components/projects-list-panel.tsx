@@ -162,8 +162,8 @@ export function ProjectsListPanel({ role }: Props) {
           <div className="space-y-1">
             <h2 className="font-display text-xl font-semibold">No projects yet</h2>
             <p className="max-w-md text-sm text-muted-foreground">
-              Create a project to register a libSQL file, Turso, or Postgres
-              target and get publishable / secret / barrier keys.
+              Create a project to register a Postgres target (Docker, VPS, or
+              Supabase) and get publishable / secret / barrier keys.
             </p>
           </div>
           <Button asChild>

@@ -53,7 +53,9 @@ const TLS_MODES: { value: ProjectTlsMode; label: string }[] = [
 ];
 
 function targetPlaceholder(_engine: CreateProjectEngine): string {
-  return "postgres://host:5432/dbname (Docker, VPS, or Supabase)";
+  // Connect-test runs inside jord-server: use the compose service hostname,
+  // not host-mapped :54329, when talking to the docker jord-server.
+  return "postgres://postgres:5432/project_demo";
 }
 
 export function ProjectForm({ mode, role, project }: Props) {
@@ -64,7 +66,7 @@ export function ProjectForm({ mode, role, project }: Props) {
   const [engine, setEngine] = useState<CreateProjectEngine>("postgres");
   const [target, setTarget] = useState(project?.target ?? "");
   const [tlsMode, setTlsMode] = useState<ProjectTlsMode>(
-    project?.tls_mode ?? "require",
+    project?.tls_mode ?? "disable",
   );
   const [dbUser, setDbUser] = useState(project?.db_user ?? "");
   const [password, setPassword] = useState("");
@@ -372,7 +374,7 @@ export function ProjectForm({ mode, role, project }: Props) {
             label="Target"
             error={fieldErrors.target}
             required
-            description="Local Docker Postgres, self-hosted, or a Supabase connection string."
+            description="When jord-server runs in Docker, use hostname postgres (not localhost:54329). Lab DBs: project_alpha / project_beta / project_demo. User jord_owner, TLS disable."
           >
             <FieldInput
               name="target"
@@ -410,7 +412,11 @@ export function ProjectForm({ mode, role, project }: Props) {
                 </Select>
               </Field>
 
-              <Field label="DB user" optional>
+              <Field
+                label="DB user"
+                optional
+                description="Local Docker default: jord_owner"
+              >
                 <FieldInput
                   name="db_user"
                   autoComplete="off"
@@ -419,6 +425,7 @@ export function ProjectForm({ mode, role, project }: Props) {
                     setDbUser(e.target.value);
                     setConnect({ status: "idle" });
                   }}
+                  placeholder="jord_owner"
                 />
               </Field>
             </>

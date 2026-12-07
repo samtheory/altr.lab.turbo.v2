@@ -161,8 +161,6 @@ export function StudioContextualSidebar({
 
         {sidebarSlot ? (
           sidebarSlot
-        ) : sidebarStatus === "loading" ? (
-          <SidebarLoading />
         ) : sidebarStatus === "empty" ? (
           <SidebarEmpty label={label} />
         ) : sidebarStatus === "error" ? (
@@ -170,7 +168,9 @@ export function StudioContextualSidebar({
         ) : collapsed ? (
           <CollapsedBlurb contextual={contextual} />
         ) : (
-          <SidebarPlaceholder contextual={contextual} />
+          // Slot registers from ContextualSidebarMount via useEffect — show
+          // skeletons until then (never the old S0047 placeholder).
+          <SidebarLoading />
         )}
       </div>
     </StudioSidebar>
@@ -197,35 +197,6 @@ function CollapsedBlurb({ contextual }: { contextual: StudioContextual }) {
       <p className="text-sm font-medium text-foreground">{blurb}</p>
       <p className="mt-1 text-xs text-muted-foreground">
         Expand to show the {CONTEXTUAL_LABELS[contextual].toLowerCase()} sidebar.
-      </p>
-    </div>
-  );
-}
-
-function SidebarPlaceholder({
-  contextual,
-}: {
-  contextual: StudioContextual;
-}) {
-  const blurb =
-    contextual === "tables"
-      ? "Schema picker, search, and table list"
-      : contextual === "jobs"
-        ? "Job list with status filters"
-        : contextual === "endpoints"
-          ? "Endpoints grouped by table and custom"
-          : contextual === "queries"
-            ? "Saved queries and history"
-            : contextual === "users"
-              ? "User list with search"
-              : "Buckets";
-  return (
-    <div
-      className="flex flex-1 flex-col justify-center rounded-md border border-dashed border-border bg-muted/30 px-3 py-6 text-center"
-    >
-      <p className="text-sm font-medium text-foreground">{blurb}</p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Wired in S0047 — this column is reserved.
       </p>
     </div>
   );

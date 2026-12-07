@@ -44,6 +44,7 @@ services:
       JORD_MIGRATE_URL: postgres://jord_owner:jord_owner_dev@postgres:5432/jord
       # Control-plane secret seal (projects / OAuth / bucket creds).
       JORD_MASTER_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      # Studio apps/jord-studio/.env.local must use this same value when pointing at the container.
       JORD_SERVER_TOKEN: compose-dev-token-change-me
       # Raw bearer → operator admin (compose smoke / local Studio). Prefer HMAC in prod.
       JORD_LEGACY_SECRET_ROLE: admin

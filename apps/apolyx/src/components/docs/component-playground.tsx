@@ -233,11 +233,19 @@ export function ComponentPlayground({
             schema ? "lg:grid-cols-[minmax(0,1fr)_220px]" : "grid-cols-1",
           )}
         >
-          <div className="relative min-h-56 overflow-auto border-b border-border/70 p-6 lg:border-b-0 lg:border-r">
+          <div
+            className={cn(
+              "relative overflow-auto border-b border-border/70 p-6 lg:border-b-0 lg:border-r",
+              name === "toast-demo" ? "min-h-80" : "min-h-56",
+            )}
+          >
             <div
               className={cn(
                 "@container mx-auto flex min-h-44 w-full min-w-0 flex-wrap gap-4 rounded-xl border border-dashed border-border/80 bg-background p-6 transition-[max-width] duration-300 ease-out motion-reduce:transition-none",
-                align === "center" ? "items-center justify-center" : "items-start justify-start",
+                align === "center"
+                  ? "items-center justify-center"
+                  : "items-start justify-start",
+                name === "toast-demo" && "h-full min-h-72 items-stretch",
               )}
               style={{ maxWidth: stageWidth }}
             >

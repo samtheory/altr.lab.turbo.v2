@@ -994,11 +994,27 @@ export {
   Toaster,
   toast,
   useToasts,
+  useToastConfig,
+  getToastConfig,
+  resolveToastVisual,
+  DEFAULT_TOAST_CONFIG,
   type ToasterProps,
   type ToastData,
   type ToastOptions,
   type ToastVariant,
+  type ToastPosition,
+  type ToastAnimation,
+  type ToastStackMode,
+  type ToastAppearance,
+  type ToastVisualConfig,
+  type ToastToasterConfig,
+  type ResolvedToastVisual,
 } from "./components/ui/toast";
+export {
+  ToastCustomizer,
+  type ToastCustomizerProps,
+  type ToastCustomizerValue,
+} from "./components/ui/toast-customizer";
 export {
   ApolyxProvider,
   ApolyxThemeScript,
