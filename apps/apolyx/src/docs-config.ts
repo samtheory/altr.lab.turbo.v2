@@ -194,7 +194,12 @@ export const docsConfig: DocGroup[] = [
       component("tabs", "Tabs", "Tablist with automatic or manual activation."),
       component("text", "Text", "Text and Heading typography scale."),
       component("timeline", "Timeline", "Chronological events with progress, tones, and four layouts."),
-      component("toast", "Toast", "Configurable toast() API with positions, liquid motion, and ToastCustomizer."),
+      component(
+        "toast",
+        "Toast",
+        "Configurable toast() API with positions, one-shot liquid motion, and ToastCustomizer.",
+        { benchmarked: true },
+      ),
       component("tooltip", "Tooltip", "Hover and focus hint with a shared delay."),
     ],
   },

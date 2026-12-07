@@ -74,7 +74,7 @@ toast.dismiss(id);
   { prop: "position", type: "ToastPosition", default: "bottom-right", description: "top/bottom × left/center/right." },
   { prop: "stack", type: "\"expanded\" | \"collapsed\"", default: "expanded", description: "Gap list, or piled stack that expands on hover." },
   { prop: "max", type: "number", default: "3", description: "Visible toasts; the rest wait in the queue." },
-  { prop: "animation", type: "\"default\" | \"liquid\"", default: "default", description: "Slide/fade vs springy liquid enter/exit." },
+  { prop: "animation", type: "\"default\" | \"liquid\"", default: "default", description: "Slide/fade vs one-shot spring pour (no multi-stage blur)." },
   { prop: "appearance", type: "\"default\" | \"soft\" | \"solid\" | \"glass\"", default: "default", description: "Surface skin from semantic tokens." },
   { prop: "duration", type: "number", default: "4000", description: "Default ms; Infinity persists. Loading defaults to Infinity." },
   { prop: "persist", type: "boolean", default: "false", description: "Stay open — no auto-dismiss (same as duration Infinity)." },

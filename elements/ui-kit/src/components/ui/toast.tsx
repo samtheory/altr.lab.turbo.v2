@@ -623,7 +623,6 @@ function ToastItem({
   const dragStart = React.useRef<number | null>(null);
   const [expanded, setExpanded] = React.useState(!visual.expandable);
   const [progressKey, setProgressKey] = React.useState(0);
-  const [liquidSettled, setLiquidSettled] = React.useState(false);
   const fromTop = isTop(position);
   const fromLeft = isLeft(position);
   const swipeSign = fromLeft ? -1 : 1;
@@ -633,7 +632,6 @@ function ToastItem({
     totalDuration.current = visual.duration;
     setProgressKey((k) => k + 1);
     setExpanded(!visual.expandable);
-    setLiquidSettled(false);
   }, [visual.duration, visual.expandable, t.variant, t.id]);
 
   React.useEffect(() => {
@@ -662,17 +660,14 @@ function ToastItem({
 
   const liquid = visual.animation === "liquid" && !reduced;
   const enterY = fromTop ? -16 : 16;
-  const dropY = fromTop ? -72 : 72;
+  const dropY = fromTop ? -36 : 36;
   const exitX = 40 * swipeSign;
-  const dropTilt = fromLeft ? -5 : position.endsWith("center") ? 0 : 5;
+  const dropTilt = fromLeft ? -3 : position.endsWith("center") ? 0 : 3;
   const liquidOrigin = liquidOriginFor(position);
   const visibleOpacity = depth > 2 && collapsed ? 0 : 1;
-
-  // Continuous drop → bloom (no hard land/expand seam).
-  const liquidTimes = [0, 0.22, 0.42, 0.68, 1] as const;
   const soft = [0.22, 1, 0.36, 1] as const;
-  const glide = [0.33, 1, 0.68, 1] as const;
 
+  // One-shot spring pour — no keyframe blur chain (that felt laggy).
   const initial = reduced
     ? { opacity: 0 }
     : liquid
@@ -680,60 +675,23 @@ function ToastItem({
           opacity: 0,
           x: 0,
           y: dropY,
-          scaleX: 0.2,
-          scaleY: 0.2,
+          scaleX: 0.78,
+          scaleY: 0.9,
           rotate: dropTilt,
-          borderRadius: 999,
-          filter: "blur(10px)",
+          borderRadius: 22,
         }
       : { opacity: 0, y: enterY, scale: 0.98 };
 
   const animate = liquid
-    ? liquidSettled
-      ? {
-          opacity: visibleOpacity,
-          x: dragX,
-          y: stackY,
-          scaleX: stackScale,
-          scaleY: stackScale,
-          rotate: 0,
-          borderRadius: 8,
-          filter: "blur(0px)",
-        }
-      : {
-          opacity: [0, 1, 1, 1, visibleOpacity],
-          x: 0,
-          y: [
-            dropY,
-            dropY * 0.45,
-            stackY + (fromTop ? 10 : -10),
-            stackY + (fromTop ? 2 : -2),
-            stackY,
-          ],
-          scaleX: [
-            0.2,
-            0.3,
-            0.58 * stackScale,
-            1.02 * stackScale,
-            stackScale,
-          ],
-          scaleY: [
-            0.2,
-            0.3,
-            0.58 * stackScale,
-            0.96 * stackScale,
-            stackScale,
-          ],
-          rotate: [dropTilt, dropTilt * 0.55, dropTilt * 0.2, 0, 0],
-          borderRadius: [999, 999, 36, 14, 8],
-          filter: [
-            "blur(10px)",
-            "blur(5px)",
-            "blur(2px)",
-            "blur(0px)",
-            "blur(0px)",
-          ],
-        }
+    ? {
+        opacity: visibleOpacity,
+        x: dragX,
+        y: stackY,
+        scaleX: stackScale,
+        scaleY: stackScale,
+        rotate: 0,
+        borderRadius: 8,
+      }
     : {
         opacity: visibleOpacity,
         y: stackY,
@@ -746,28 +704,27 @@ function ToastItem({
     : liquid
       ? {
           opacity: 0,
-          x: exitX * 0.2,
-          y: fromTop ? -20 : 20,
-          scaleX: 0.28,
-          scaleY: 0.28,
-          rotate: dropTilt * 0.4,
-          borderRadius: 999,
-          filter: "blur(8px)",
-          transition: { duration: 0.4, ease: soft },
+          x: exitX * 0.35,
+          y: fromTop ? -12 : 12,
+          scaleX: 0.86,
+          scaleY: 0.92,
+          rotate: dropTilt * 0.35,
+          borderRadius: 16,
+          transition: {
+            duration: 0.22,
+            ease: soft,
+          },
         }
       : { opacity: 0, x: exitX };
 
   const transition = liquid
-    ? liquidSettled
-      ? {
-          x: { type: "spring" as const, stiffness: 300, damping: 30, mass: 0.8 },
-          default: { duration: 0 },
-        }
-      : {
-          duration: 1.05,
-          times: [...liquidTimes],
-          ease: [glide, soft, soft, soft],
-        }
+    ? {
+        type: "spring" as const,
+        stiffness: 480,
+        damping: 32,
+        mass: 0.72,
+        opacity: { type: "tween" as const, duration: 0.18, ease: soft },
+      }
     : { duration: 0.2, ease: soft };
 
   return (
@@ -787,9 +744,6 @@ function ToastItem({
       animate={animate}
       exit={exit}
       transition={transition}
-      onAnimationComplete={() => {
-        if (liquid) setLiquidSettled(true);
-      }}
       style={{
         transformOrigin: liquid
           ? `${liquidOrigin.originX * 100}% ${liquidOrigin.originY * 100}%`

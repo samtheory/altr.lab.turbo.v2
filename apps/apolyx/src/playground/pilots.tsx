@@ -2262,6 +2262,15 @@ export const dialogPlayground: PlaygroundSchema = {
   },
 };
 
+const dropdownMenuLayoutLabels: Record<string, string> = {
+  account: "Account",
+  toolbar: "Actions",
+  context: "Open menu",
+  compact: "More",
+  card: "Workspace",
+  custom: "Compose",
+};
+
 export const dropdownMenuPlayground: PlaygroundSchema = {
   id: "dropdown-menu-demo",
   component: "DropdownMenu",
@@ -2277,6 +2286,8 @@ export const dropdownMenuPlayground: PlaygroundSchema = {
         { value: "toolbar", label: "toolbar" },
         { value: "context", label: "context" },
         { value: "compact", label: "compact" },
+        { value: "card", label: "card" },
+        { value: "custom", label: "custom" },
       ],
     },
     {
@@ -2341,19 +2352,10 @@ export const dropdownMenuPlayground: PlaygroundSchema = {
       | "left";
     const align = str(values, "align", "start") as "start" | "center" | "end";
 
-    const triggerLabel =
-      layout === "toolbar"
-        ? "Actions"
-        : layout === "context"
-          ? "Open menu"
-          : layout === "compact"
-            ? "More"
-            : "Account";
-
     return (
       <DropdownMenuPlaygroundPreview
         layout={layout}
-        triggerLabel={triggerLabel}
+        triggerLabel={dropdownMenuLayoutLabels[layout] ?? "Account"}
         variant={variant}
         size={size}
         motion={motion}
@@ -2364,17 +2366,15 @@ export const dropdownMenuPlayground: PlaygroundSchema = {
   },
   toJsx(values) {
     const defaults = dropdownMenuPlayground.defaults;
+    const layout = str(values, "layout", "account");
+    const label = dropdownMenuLayoutLabels[layout] ?? "Account";
+    const wide =
+      layout === "card" || layout === "custom"
+        ? ' className="min-w-72 overflow-hidden p-0"'
+        : "";
     return `<DropdownMenu>
   <DropdownMenuTrigger asChild>
-    <Button variant="outline">${
-      str(values, "layout") === "toolbar"
-        ? "Actions"
-        : str(values, "layout") === "context"
-          ? "Open menu"
-          : str(values, "layout") === "compact"
-            ? "More"
-            : "Account"
-    }</Button>
+    <Button variant="outline">${label}</Button>
   </DropdownMenuTrigger>
   <DropdownMenuContent${attr("variant", str(values, "variant"), defaults)}${attr(
     "size",
@@ -2384,8 +2384,14 @@ export const dropdownMenuPlayground: PlaygroundSchema = {
     "side",
     str(values, "side"),
     defaults,
-  )}${attr("align", str(values, "align"), defaults)}>
-    …
+  )}${attr("align", str(values, "align"), defaults)}${wide}>
+    ${
+      layout === "card"
+        ? "{/* Avatar header + descriptive card rows */}"
+        : layout === "custom"
+          ? "{/* Mixed kit parts: Avatar, Badge, Progress, items */}"
+          : "…"
+    }
   </DropdownMenuContent>
 </DropdownMenu>`;
   },
@@ -2410,6 +2416,8 @@ function DropdownMenuPlaygroundPreview({
 }) {
   const [statusBar, setStatusBar] = React.useState(true);
   const [density, setDensity] = React.useState("comfortable");
+  const [digest, setDigest] = React.useState(true);
+  const widePanel = layout === "card" || layout === "custom";
 
   return (
     <DropdownMenu>
@@ -2427,6 +2435,7 @@ function DropdownMenuPlaygroundPreview({
         motion={motion}
         side={side}
         align={align}
+        className={widePanel ? "min-w-72 overflow-hidden p-0" : undefined}
       >
         {layout === "toolbar" ? (
           <>
@@ -2459,6 +2468,104 @@ function DropdownMenuPlaygroundPreview({
             <DropdownMenuItem>Rename</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Archive</DropdownMenuItem>
+          </>
+        ) : layout === "card" ? (
+          <>
+            <div className="flex items-center gap-3 border-b border-border/60 bg-muted/25 px-3 py-3">
+              <Avatar size="md" appearance="ring">
+                <AvatarFallback>AL</AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-semibold tracking-tight">
+                  Ada Lovelace
+                </div>
+                <p className="truncate text-xs text-muted-foreground">
+                  ada@analytical.engine
+                </p>
+              </div>
+              <Badge appearance="soft" size="sm">
+                Pro
+              </Badge>
+            </div>
+            <div className="p-1.5">
+              <DropdownMenuItem className="items-start gap-3 py-2.5">
+                <Rocket className="mt-0.5 size-4 shrink-0 text-primary" />
+                <span className="min-w-0">
+                  <span className="block font-medium">Deploy workspace</span>
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    Ship the latest preview to production
+                  </span>
+                </span>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="items-start gap-3 py-2.5">
+                <Sparkles className="mt-0.5 size-4 shrink-0 text-warning" />
+                <span className="min-w-0">
+                  <span className="block font-medium">Invite collaborators</span>
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    Share edit access with your team
+                  </span>
+                </span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <Shield /> Security settings
+              </DropdownMenuItem>
+              <DropdownMenuItem>Billing & plans</DropdownMenuItem>
+            </div>
+          </>
+        ) : layout === "custom" ? (
+          <>
+            <div className="space-y-3 border-b border-border/60 bg-muted/20 px-3 py-3">
+              <div className="flex items-center gap-3">
+                <Avatar size="sm" appearance="soft">
+                  <AvatarFallback>JX</AvatarFallback>
+                  <AvatarBadge tone="success" />
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-medium">Nightly build</div>
+                  <p className="text-xs text-muted-foreground">Queue healthy</p>
+                </div>
+                <Badge variant="outline" size="sm">
+                  v2.4
+                </Badge>
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                  <span>Coverage</span>
+                  <span>78%</span>
+                </div>
+                <Progress value={78} className="h-1.5" aria-label="Coverage" />
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <Badge appearance="soft" size="sm">
+                  React
+                </Badge>
+                <Badge appearance="soft" size="sm">
+                  Motion
+                </Badge>
+                <Badge appearance="soft" size="sm">
+                  A11y
+                </Badge>
+              </div>
+            </div>
+            <div className="p-1.5">
+              <DropdownMenuCheckboxItem
+                checked={digest}
+                onCheckedChange={setDigest}
+              >
+                Email digest
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuItem>
+                <Bell /> Notification rules
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <Zap /> Run custom hook
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive">
+                Tear down sandbox
+              </DropdownMenuItem>
+            </div>
           </>
         ) : (
           <>
@@ -2563,12 +2670,12 @@ export const toastPlayground: PlaygroundSchema = {
   defaults: {
     position: "bottom-right",
     stack: "expanded",
-    animation: "default",
-    appearance: "default",
+    animation: "liquid",
+    appearance: "glass",
     duration: "4000",
     persist: false,
     closable: true,
-    progress: false,
+    progress: true,
     showIcon: true,
     showIndicator: false,
     expandable: false,
